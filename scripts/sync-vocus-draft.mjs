@@ -150,6 +150,7 @@ ${JSON.stringify(jsonLd, null, 2)}
         <a href="/articles/" aria-current="page">專欄文章</a>
         <a href="/papers/">研究發表</a>
         <a href="/about/">關於我</a>
+        <a class="nav-cta" href="/contact/">合作邀約</a>
       </nav>
     </div>
   </header>

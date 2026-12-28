@@ -23,7 +23,8 @@
 - [AI 實用工具](https://gogobrian888.github.io/tools/)：免費互動試算與決策輔助工具。
 - [自動化中心](https://gogobrian888.github.io/automation/)：每日大盤晨報與自動化工作流。
 - [專欄文章](https://gogobrian888.github.io/articles/)：《AI 複利進行曲》深讀長文與系統框架。
-- [研究發表典藏](https://gogobrian888.github.io/papers/)：Zenodo 預印本典藏。預設僅收錄 preprint；九玄法與九玄經固定置頂。
+- [研究發表典藏](https://gogobrian888.github.io/papers/)：ORCID 同步公開研究典藏（論文預印本、簡報、資料集與工具），保留正式 DOI。
+- [合作邀約](https://gogobrian888.github.io/contact/)：1 分鐘互動式合作邀約問卷（演講、企業內訓、顧問諮詢與跨界合作）。
 
 ## 本站專欄文章
 - [三張表看清現金流](https://gogobrian888.github.io/articles/three-statements-cashflow/)：以現金流量表、損益表與資產負債表，看清資金進出、損益與淨值。

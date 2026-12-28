@@ -17,6 +17,8 @@ const ROOT = path.resolve(__dirname, "..");
 const CHANNEL_ID = "UCKvm72S9CI06MGEZ1_70n7g";
 const CHANNEL_URL = `https://www.youtube.com/channel/${CHANNEL_ID}`;
 const FEED_URL = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
+// When 《AI 複利進行曲》 YouTube Shorts channel is live, set its UC... channel ID here (or via AI_YT_CHANNEL_ID env):
+const AI_CHANNEL_ID = process.env.AI_YT_CHANNEL_ID || "";
 const MAX_CARDS = 4;
 
 function escapeHtml(str) {
@@ -93,26 +95,38 @@ async function resolveThumb(videoId, isShort) {
   return `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
 }
 
-function renderSection(items) {
+function renderCards(items, channelLabel, indent = "        ") {
   const playSvg =
     '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
 
-  const cards = items
+  return items
     .map(
-      (item) => `        <a class="short-card" href="${escapeHtml(item.url)}" target="_blank" rel="noopener" aria-label="前往 YouTube 觀看《${escapeHtml(item.title)}》">
-          <img src="${escapeHtml(item.thumb)}" alt="${escapeHtml(item.title)} — 一起彈吉他 YouTube Shorts" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${escapeHtml(item.id)}/hqdefault.jpg'" />
-          <span class="short-play">${playSvg}</span>
-          <div class="short-meta">
-            <h3 class="short-title">${escapeHtml(item.title)}</h3>
-            <div class="short-subrow">
-              <span class="short-date">${escapeHtml(item.date)}</span>
-              <span class="short-badge">${item.isShort ? "Shorts" : "YouTube"}</span>
-            </div>
-          </div>
-        </a>`
+      (item) => `${indent}<a class="short-card" href="${escapeHtml(item.url)}" target="_blank" rel="noopener" aria-label="前往 YouTube 觀看《${escapeHtml(item.title)}》">
+${indent}  <img src="${escapeHtml(item.thumb)}" alt="${escapeHtml(item.title)} — ${escapeHtml(channelLabel)} YouTube Shorts" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${escapeHtml(item.id)}/hqdefault.jpg'" />
+${indent}  <span class="short-play">${playSvg}</span>
+${indent}  <div class="short-meta">
+${indent}    <h3 class="short-title">${escapeHtml(item.title)}</h3>
+${indent}    <div class="short-subrow">
+${indent}      <span class="short-date">${escapeHtml(item.date)}</span>
+${indent}      <span class="short-badge">${item.isShort ? "Shorts" : "YouTube"}</span>
+${indent}    </div>
+${indent}  </div>
+${indent}</a>`
     )
     .join("\n");
+}
 
+function renderGridBlock(items, startMarker, endMarker, channelLabel) {
+  const cards = renderCards(items, channelLabel, "          ");
+  return `        ${startMarker}
+        <div class="shorts-grid">
+${cards}
+        </div>
+        ${endMarker}`;
+}
+
+function renderSection(items) {
+  const cards = renderCards(items, "一起彈吉他", "        ");
   return `    <!-- YT-SHORTS:START -->
     <section class="section" id="guitar-shorts">
       <div class="section-head">
@@ -166,11 +180,11 @@ function replaceBlock(html, startMarker, endMarker, replacement) {
   return html.replace(re, replacement);
 }
 
-async function main() {
+async function fetchChannelShorts(feedUrl, label) {
   let xml;
   for (let attempt = 1; attempt <= 4; attempt++) {
     try {
-      const res = await fetch(FEED_URL, {
+      const res = await fetch(feedUrl, {
         headers: { "User-Agent": "Mozilla/5.0 (compatible; gogobrian888-yt-sync/1.0)" },
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -178,35 +192,75 @@ async function main() {
       break;
     } catch (err) {
       if (attempt < 4) {
-        console.warn(`[sync-youtube] Attempt ${attempt} failed (${err.message}), retrying...`);
+        console.warn(`[sync-youtube:${label}] Attempt ${attempt} failed (${err.message}), retrying...`);
         await new Promise((r) => setTimeout(r, attempt * 2000));
       } else {
-        console.warn(`[sync-youtube] Skipping update after 4 attempts: ${err.message}`);
-        process.exit(0);
+        console.warn(`[sync-youtube:${label}] Skipping update after 4 attempts: ${err.message}`);
+        return [];
       }
     }
   }
-
   const all = parseFeed(xml);
   const shorts = all.filter((e) => e.isShort);
   const chosen = (shorts.length >= MAX_CARDS ? shorts : all).slice(0, MAX_CARDS);
-  if (!chosen.length) {
-    console.warn("[sync-youtube] No entries found in RSS; skipping.");
-    process.exit(0);
-  }
-
   for (const item of chosen) {
     item.thumb = await resolveThumb(item.id, item.isShort);
   }
+  return chosen;
+}
+
+async function main() {
+  const chosen = await fetchChannelShorts(FEED_URL, "guitar");
+  if (!chosen.length) {
+    console.warn("[sync-youtube] No guitar entries found in RSS; skipping.");
+    process.exit(0);
+  }
 
   const sectionHtml = renderSection(chosen);
+  const guitarGridHtml = renderGridBlock(
+    chosen,
+    "<!-- YT-SHORTS-GUITAR-GRID:START -->",
+    "<!-- YT-SHORTS-GUITAR-GRID:END -->",
+    "一起彈吉他"
+  );
   const jsonLdHtml = renderJsonLd(chosen);
 
-  // Update index.html
+  // Update index.html (supports new dual-tabbed grid marker or legacy section marker)
   const idxPath = path.join(ROOT, "index.html");
   let idx = fs.readFileSync(idxPath, "utf8");
-  idx = replaceBlock(idx, "<!-- YT-SHORTS:START -->", "<!-- YT-SHORTS:END -->", sectionHtml);
+  if (idx.includes("<!-- YT-SHORTS-GUITAR-GRID:START -->")) {
+    idx = replaceBlock(
+      idx,
+      "<!-- YT-SHORTS-GUITAR-GRID:START -->",
+      "<!-- YT-SHORTS-GUITAR-GRID:END -->",
+      guitarGridHtml
+    );
+  } else {
+    idx = replaceBlock(idx, "<!-- YT-SHORTS:START -->", "<!-- YT-SHORTS:END -->", sectionHtml);
+  }
   idx = replaceBlock(idx, "<!-- YT-SHORTS-JSONLD:START -->", "<!-- YT-SHORTS-JSONLD:END -->", jsonLdHtml);
+
+  // Optional: sync 《AI 複利進行曲》 Shorts when AI_CHANNEL_ID is configured
+  if (AI_CHANNEL_ID && idx.includes("<!-- YT-SHORTS-AI-GRID:START -->")) {
+    const aiFeedUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${AI_CHANNEL_ID}`;
+    const aiChosen = await fetchChannelShorts(aiFeedUrl, "ai-compound");
+    if (aiChosen.length) {
+      const aiGridHtml = renderGridBlock(
+        aiChosen,
+        "<!-- YT-SHORTS-AI-GRID:START -->",
+        "<!-- YT-SHORTS-AI-GRID:END -->",
+        "AI 複利進行曲"
+      );
+      idx = replaceBlock(
+        idx,
+        "<!-- YT-SHORTS-AI-GRID:START -->",
+        "<!-- YT-SHORTS-AI-GRID:END -->",
+        aiGridHtml
+      );
+      console.log(`[sync-youtube] Synced ${aiChosen.length} AI Shorts into index.html.`);
+    }
+  }
+
   fs.writeFileSync(idxPath, idx, "utf8");
 
   // Update about/index.html
@@ -215,7 +269,7 @@ async function main() {
   abt = replaceBlock(abt, "<!-- YT-SHORTS:START -->", "<!-- YT-SHORTS:END -->", sectionHtml);
   fs.writeFileSync(abtPath, abt, "utf8");
 
-  console.log(`[sync-youtube] Synced ${chosen.length} Shorts into index.html & about/index.html:`);
+  console.log(`[sync-youtube] Synced ${chosen.length} Guitar Shorts into index.html & about/index.html:`);
   for (const it of chosen) {
     console.log(`  - [${it.date}] ${it.title} (${it.id}) -> ${it.thumb}`);
   }

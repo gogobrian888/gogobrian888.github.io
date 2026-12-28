@@ -335,6 +335,7 @@ function chrome(current) {
         ${item("/articles/", "專欄文章", "articles")}
         ${item("/papers/", "研究發表", "papers")}
         ${item("/about/", "關於我", "about")}
+        <a class="nav-cta" href="/contact/"${current === "contact" ? ' aria-current="page"' : ""}>合作邀約</a>
       </nav>
     </div>
   </header>`;
@@ -343,9 +344,13 @@ function chrome(current) {
 function footer() {
   return `
   <footer class="site-footer">
-    <div class="site-footer-inner">
-      <div>© 2026 ${AUTHOR_DISPLAY} ｜ <a href="/about/">關於我</a> <span hidden aria-hidden="true" style="display:none">｜ <a href="/sitemap.xml">sitemap.xml</a> ｜ <a href="/llms.txt">llms.txt</a> ｜ <a href="/llms-full.txt">llms-full.txt</a></span></div>
-      <div>研究發表典藏每日自 ORCID 同步，涵蓋論文預印本、簡報海報、公開資料集與開源工具，保留正式 DOI。</div>
+    <div class="site-footer-inner footer-clean">
+      <div>© 2026 ${AUTHOR_DISPLAY} <span hidden aria-hidden="true" style="display:none">｜ <a href="/sitemap.xml">sitemap.xml</a> ｜ <a href="/llms.txt">llms.txt</a> ｜ <a href="/llms-full.txt">llms-full.txt</a></span></div>
+      <div class="footer-links">
+        <a href="/about/">關於我</a>
+        <a href="/contact/">合作邀約</a>
+        <a href="https://orcid.org/0009-0001-7776-8742" target="_blank" rel="noopener">ORCID</a>
+      </div>
     </div>
   </footer>
   <script src="/assets/site.js"></script>`;
@@ -802,6 +807,7 @@ function updateLlms(papers) {
     `- [專欄文章](${SITE}/articles/)：《AI 複利進行曲》深讀長文與系統框架。`,
     `- [研究發表典藏](${SITE}/papers/)：ORCID 與 Zenodo 公開預印本典藏。`,
     `- [關於我](${SITE}/about/)：作者身分、學經歷與官方平台驗證頁。`,
+    `- [合作邀約](${SITE}/contact/)：1 分鐘互動式合作邀約問卷（演講、企業內訓、顧問諮詢與跨界合作）。`,
   ];
   for (const line of extraLinks) {
     if (!llms.includes(line)) {
@@ -815,6 +821,7 @@ function collectSiteUrls(papers) {
   const urls = [
     { loc: `${SITE}/`, priority: "1.0", changefreq: "weekly" },
     { loc: `${SITE}/about/`, priority: "0.9", changefreq: "monthly" },
+    { loc: `${SITE}/contact/`, priority: "0.8", changefreq: "monthly" },
     { loc: `${SITE}/tools/`, priority: "0.9", changefreq: "weekly" },
     { loc: `${SITE}/automation/`, priority: "0.8", changefreq: "weekly" },
     { loc: `${SITE}/market-brief/`, priority: "0.8", changefreq: "daily" },
