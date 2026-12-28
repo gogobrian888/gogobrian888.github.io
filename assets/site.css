@@ -960,3 +960,54 @@ pre, .prose pre {
     scroll-snap-align: start;
   }
 }
+
+/* Directory cross-linking footer CTA */
+.cross-cta {
+  margin-top: 44px;
+  padding: 28px 30px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(600px 220px at 100% 0%, rgba(180, 83, 9, 0.07), transparent 60%),
+    linear-gradient(135deg, #ffffff 0%, #f7f4ec 100%);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 28px;
+}
+.cross-cta-copy {
+  flex: 1 1 340px;
+  min-width: 0;
+}
+.cross-cta-copy h2 {
+  margin: 8px 0 8px;
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  color: var(--ink);
+}
+.cross-cta-copy p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.96rem;
+  line-height: 1.75;
+}
+.cross-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+@media (max-width: 640px) {
+  .cross-cta {
+    padding: 22px 20px;
+  }
+  .cross-cta-actions {
+    width: 100%;
+  }
+  .cross-cta-actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    text-align: center;
+  }
+}

@@ -1,15 +1,31 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6TL5PXCXC7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6TL5PXCXC7');
+</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A 324,000-Scenario Audited Benchmark for Cross-Lingual Legal Semantic Reversal, Traditional-Simplified Chinese Lexical Drift, and Multilingual LLM Prompt Constraint Decay (Data Descriptor for DS-7)｜學術研究典藏</title>
-  <meta name="description" content="Data Descriptor Preprint documenting the open benchmark dataset DS-7 ( 10.5281/zenodo.25636254 , Concept DOI: 10.5281/zenodo.25636253). Deploying larg" />
+  <title>A 324,000-Scenario Audited Benchmark for Cross-Lingual…｜研究發表典藏｜複利行動家 陳證安</title>
+  <meta name="description" content="Data Descriptor Preprint documenting the open benchmark dataset DS-7 ( 10.5281/zenodo.25636254 , Concept DOI: 10.5281/zenodo.25636253)…" />
+  <meta name="author" content="複利行動家 陳證安" />
   <link rel="canonical" href="https://gogobrian888.github.io/papers/25642375/" />
-  <meta property="og:title" content="A 324,000-Scenario Audited Benchmark for Cross-Lingual Legal Semantic Reversal, Traditional-Simplified Chinese Lexical Drift, and Multilingual LLM Prompt Constraint Decay (Data Descriptor for DS-7)｜學術研究典藏" />
-  <meta property="og:description" content="Data Descriptor Preprint documenting the open benchmark dataset DS-7 ( 10.5281/zenodo.25636254 , Concept DOI: 10.5281/zenodo.25636253). Deploying larg" />
+  <meta property="og:title" content="A 324,000-Scenario Audited Benchmark for Cross-Lingual…｜研究發表典藏｜複利行動家 陳證安" />
+  <meta property="og:description" content="Data Descriptor Preprint documenting the open benchmark dataset DS-7 ( 10.5281/zenodo.25636254 , Concept DOI: 10.5281/zenodo.25636253)…" />
   <meta property="og:url" content="https://gogobrian888.github.io/papers/25642375/" />
   <meta property="og:locale" content="zh_TW" />
+  <meta property="og:image" content="https://gogobrian888.github.io/assets/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://gogobrian888.github.io/assets/og-cover.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
@@ -23,7 +39,7 @@
   <meta name="citation_abstract_html_url" content="https://gogobrian888.github.io/papers/25642375/" />
   <meta name="citation_technical_report_institution" content="Zenodo" />
   <meta property="og:type" content="article" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"A 324,000-Scenario Audited Benchmark for Cross-Lingual Legal Semantic Reversal, Traditional-Simplified Chinese Lexical Drift, and Multilingual LLM Prompt Constraint Decay (Data Descriptor for DS-7)","name":"A 324,000-Scenario Audited Benchmark for Cross-Lingual Legal Semantic Reversal, Traditional-Simplified Chinese Lexical Drift, and Multilingual LLM Prompt Constraint Decay (Data Descriptor for DS-7)","author":{"@type":"Person","name":"陳證安","alternateName":"Chen, Cheng-An","identifier":"0009-0001-7776-8742","url":"https://gogobrian888.github.io/"},"datePublished":"2026-12-25","publisher":{"@type":"Organization","name":"Zenodo"},"identifier":"https://doi.org/10.5281/zenodo.25642375","sameAs":["https://doi.org/10.5281/zenodo.25642375","https://doi.org/10.5281/zenodo.25642374"],"url":"https://gogobrian888.github.io/papers/25642375/","description":"Data Descriptor Preprint documenting the open benchmark dataset DS-7 ( 10.5281/zenodo.25636254 , Concept DOI: 10.5281/zenodo.25636253). Deploying large language models (LLMs) in cross-lingual legal review, localized enterprise communication, and structured multi-constraint automation introduces silent semantic failure modes that standard fluency metrics overlook. This Data Descriptor documents DS-7, an open, dual-format ( .parquet and .csv ) benchmark comprising 324,000 deterministically audited scenarios (fixed seed 7001 ) across three evaluation tracks anchored to 484 programmatically verified textual fixtures: Track 7A (108,000 rows; 192 verified legal/license clause variants): Measures fatal modal (\"may\" vs. \"shall\"), negation, liability exemption-drop, and numeric reversals under summary compression (100% &rarr; 10%: fatal flip surges from 12.06% to 61.34%; exemption drops reach 41.60%) and multi-hop translation (0 &rarr; 3 hops: 25.24% to 42.85%). Track 7B (108,000 rows; 36 verified Taiwan Traditional vs. Mainland Simplified Chinese anchor pairs): Quantifies lexical leakage across model priors (13.03% to 48.77%), context sparsity (22.74% to 43.51%), and relay translation chains (up to 63.00% vs. 4.91% direct prompts). Track 7C (108,000 rows; 256 verified multilingual output templates across en, zh-TW, ja, ko): Tracks full-compliance decay under stacked verifiable constraints (k = 1 &rarr; 6: 86.68% to 35.86%), model scaling (Local 3B 33.53% &rarr; Frontier Cloud 85.62%), and cross-lingual prompt translation (67.30% &rarr; 51.22%). Technical Validation: 14/14 independent deterministic assertions in code/referee.py PASS with zero nulls, zero duplicates, and SHA-256 verification. Methodological provenance is explicitly disclosed: all 324,000 scenario rows are deterministically simulated around 484 real programmatically verified text fixtures.","inLanguage":"en"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"A 324,000-Scenario Audited Benchmark for Cross-Lingual Legal Semantic Reversal, Traditional-Simplified Chinese Lexical Drift, and Multilingual LLM Prompt Constraint Decay (Data Descriptor for DS-7)","name":"A 324,000-Scenario Audited Benchmark for Cross-Lingual Legal Semantic Reversal, Traditional-Simplified Chinese Lexical Drift, and Multilingual LLM Prompt Constraint Decay (Data Descriptor for DS-7)","author":{"@type":"Person","name":"陳證安","alternateName":"Chen, Cheng-An","identifier":"0009-0001-7776-8742","url":"https://gogobrian888.github.io/"},"datePublished":"2026-12-25","publisher":{"@type":"Organization","name":"Zenodo"},"identifier":"https://doi.org/10.5281/zenodo.25642375","sameAs":["https://doi.org/10.5281/zenodo.25642375","https://doi.org/10.5281/zenodo.25642374"],"url":"https://gogobrian888.github.io/papers/25642375/","description":"Data Descriptor Preprint documenting the open benchmark dataset DS-7 ( 10.5281/zenodo.25636254 , Concept DOI: 10.5281/zenodo.25636253)…","inLanguage":"en"}</script>
 </head>
 <body>
   
@@ -35,9 +51,10 @@
       </a>
       <nav class="site-nav" id="site-nav">
         <a href="/">首頁</a>
-        <a href="/tools/">入門小工具</a>
-        <a href="/articles/">進階文章</a>
-        <a href="/papers/" aria-current="page">學術研究</a>
+        <a href="/tools/">AI 實用工具</a>
+        <a href="/automation/">自動化中心</a>
+        <a href="/articles/">專欄文章</a>
+        <a href="/papers/" aria-current="page">研究發表</a>
         <a href="/about/">關於我</a>
       </nav>
     </div>
@@ -45,14 +62,14 @@
   <main id="main" class="wrap">
     <nav class="breadcrumb">
       <a href="/">首頁</a><span>／</span>
-      <a href="/papers/">學術研究</a><span>／</span>
+      <a href="/papers/">研究發表典藏</a><span>／</span>
       <span>25642375</span>
     </nav>
     <article class="paper-hero">
       <div class="badges">
         
         
-        <span class="badge teal">經典文化與身心</span>
+        <span class="badge teal">AI 系統與隱私</span>
         <span class="badge">2026-12-25</span>
         <span class="badge gold">Preprint</span>
       </div>
@@ -63,7 +80,7 @@
         <a class="btn" href="https://doi.org/10.5281/zenodo.25642374" target="_blank" rel="noopener">概念 DOI</a>
         <button class="btn gold" type="button" data-copy="#apa-citation">複製 APA</button>
         <button class="btn" type="button" data-copy="#bib-citation">複製 BibTeX</button>
-        <a class="btn" href="/papers/">返回典藏目錄</a>
+        <a class="btn" href="/papers/">返回研究發表典藏</a>
       </div>
     </article>
 
@@ -75,11 +92,11 @@
         <dt>發布日期</dt><dd>2026-12-25</dd>
         <dt>版本 DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25642375">10.5281/zenodo.25642375</a></dd>
         <dt>概念 DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25642374">10.5281/zenodo.25642374</a></dd>
-        <dt>主題</dt><dd>經典文化與身心</dd>
+        <dt>主題</dt><dd>AI 系統與隱私</dd>
         <dt>類型</dt><dd>Zenodo Preprint</dd>
       </dl>
       <div class="prose" style="margin-top:18px">
-        <p>Data Descriptor Preprint documenting the open benchmark dataset DS-7 ( 10.5281/zenodo.25636254 , Concept DOI: 10.5281/zenodo.25636253). Deploying large language models (LLMs) in cross-lingual legal review, localized enterprise communication, and structured multi-constraint automation introduces silent semantic failure modes that standard fluency metrics overlook. This Data Descriptor documents DS-7, an open, dual-format ( .parquet and .csv ) benchmark comprising 324,000 deterministically audited scenarios (fixed seed 7001 ) across three evaluation tracks anchored to 484 programmatically verified textual fixtures: Track 7A (108,000 rows; 192 verified legal/license clause variants): Measures fatal modal (&quot;may&quot; vs. &quot;shall&quot;), negation, liability exemption-drop, and numeric reversals under summary compression (100% &amp;rarr; 10%: fatal flip surges from 12.06% to 61.34%; exemption drops reach 41.60%) and multi-hop translation (0 &amp;rarr; 3 hops: 25.24% to 42.85%). Track 7B (108,000 rows; 36 verified Taiwan Traditional vs. Mainland Simplified Chinese anchor pairs): Quantifies lexical leakage across model priors (13.03% to 48.77%), context sparsity (22.74% to 43.51%), and relay translation chains (up to 63.00% vs. 4.91% direct prompts). Track 7C (108,000 rows; 256 verified multilingual output templates across en, zh-TW, ja, ko): Tracks full-compliance decay under stacked verifiable constraints (k = 1 &amp;rarr; 6: 86.68% to 35.86%), model scaling (Local 3B 33.53% &amp;rarr; Frontier Cloud 85.62%), and cross-lingual prompt translation (67.30% &amp;rarr; 51.22%). Technical Validation: 14/14 independent deterministic assertions in code/referee.py PASS with zero nulls, zero duplicates, and SHA-256 verification. Methodological provenance is explicitly disclosed: all 324,000 scenario rows are deterministically simulated around 484 real programmatically verified text fixtures.</p>
+        <p>Data Descriptor Preprint documenting the open benchmark dataset DS-7 ( 10.5281/zenodo.25636254 , Concept DOI: 10.5281/zenodo.25636253). Deploying large language models (LLMs) in cross-lingual legal review, localized enterprise communication, and structured multi-constraint automation introduces silent semantic failure modes that standard fluency metrics overlook. This Data Descriptor documents DS-7, an open, dual-format ( .parquet and .csv ) benchmark comprising 324,000 deterministically audited scenarios (fixed seed 7001 ) across three evaluation tracks anchored to 484 programmatically verified textual fixtures: Track 7A (108,000 rows; 192 verified legal/license clause variants): Measures fatal modal (&quot;may&quot; vs. &quot;shall&quot;), negation, liability exemption-drop, and numeric reversals under summary compression (100% → 10%: fatal flip surges from 12.06% to 61.34%; exemption drops reach 41.60%) and multi-hop translation (0 → 3 hops: 25.24% to 42.85%). Track 7B (108,000 rows; 36 verified Taiwan Traditional vs. Mainland Simplified Chinese anchor pairs): Quantifies lexical leakage across model priors (13.03% to 48.77%), context sparsity (22.74% to 43.51%), and relay translation chains (up to 63.00% vs. 4.91% direct prompts). Track 7C (108,000 rows; 256 verified multilingual output templates across en, zh-TW, ja, ko): Tracks full-compliance decay under stacked verifiable constraints (k = 1 → 6: 86.68% to 35.86%), model scaling (Local 3B 33.53% → Frontier Cloud 85.62%), and cross-lingual prompt translation (67.30% → 51.22%). Technical Validation: 14/14 independent deterministic assertions in code/referee.py PASS with zero nulls, zero duplicates, and SHA-256 verification. Methodological provenance is explicitly disclosed: all 324,000 scenario rows are deterministically simulated around 484 real programmatically verified text fixtures.</p>
       </div>
     </section>
 
@@ -102,7 +119,7 @@
   
   <footer class="site-footer">
     <div class="site-footer-inner">
-      <div>© 2026 複利行動家 陳證安 ｜ <a href="/about/">關於我</a> ｜ <a href="/sitemap.xml">sitemap.xml</a> ｜ <a href="/llms.txt">llms.txt</a> ｜ <a href="/llms-full.txt">llms-full.txt</a></div>
+      <div>© 2026 複利行動家 陳證安 ｜ <a href="/about/">關於我</a> <span hidden aria-hidden="true" style="display:none">｜ <a href="/sitemap.xml">sitemap.xml</a> ｜ <a href="/llms.txt">llms.txt</a> ｜ <a href="/llms-full.txt">llms-full.txt</a></span></div>
       <div>學術預印本每日自 ORCID 同步，僅收錄 preprint 並保留正式 DOI。</div>
     </div>
   </footer>

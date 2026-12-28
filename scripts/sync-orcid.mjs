@@ -24,6 +24,8 @@ const ORCID = "0009-0001-7776-8742";
 const SITE = "https://gogobrian888.github.io";
 const AUTHOR_DISPLAY = "複利行動家 陳證安";
 const AUTHOR_SCHOLAR = "Chen, Cheng-An";
+const GA_ID = "G-6TL5PXCXC7";
+const OG_IMAGE = `${SITE}/assets/og-cover.jpg`;
 const FLAGSHIP_CONCEPT_DOI = "10.5281/zenodo.25188906";
 const FLAGSHIP_VERSION_DOI = "10.5281/zenodo.25188907";
 const USER_AGENT = "gogobrian888-orcid-sync/1.0 (https://gogobrian888.github.io/)";
@@ -33,6 +35,7 @@ const CATEGORIES = [
   "九玄法與決策模型",
   "經典文化與身心",
   "AI 系統與隱私",
+  "系統模擬與資料基準",
 ];
 
 function log(...args) {
@@ -49,22 +52,117 @@ function escapeHtml(value) {
 }
 
 function decodeEntities(value) {
-  return String(value ?? "")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&mdash;/g, "—")
-    .replace(/&ndash;/g, "–")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&#39;/g, "'")
-    .replace(/&quot;/g, '"')
-    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)));
+  const named = {
+    nbsp: " ",
+    mdash: "—",
+    ndash: "–",
+    amp: "&",
+    lt: "<",
+    gt: ">",
+    quot: '"',
+    apos: "'",
+    pi: "π",
+    gamma: "γ",
+    lambda: "λ",
+    alpha: "α",
+    beta: "β",
+    Delta: "Δ",
+    delta: "δ",
+    rarr: "→",
+    larr: "←",
+    harr: "↔",
+    times: "×",
+    minus: "−",
+    plusmn: "±",
+    asymp: "≈",
+    le: "≤",
+    ge: "≥",
+    ne: "≠",
+    infin: "∞",
+    hellip: "…",
+    middot: "·",
+    isin: "∈",
+    cap: "∩",
+    cup: "∪",
+    bull: "•",
+    deg: "°",
+    sup2: "²",
+    sup3: "³",
+    rho: "ρ",
+    sigma: "σ",
+    mu: "μ",
+    tau: "τ",
+    omega: "ω",
+    Omega: "Ω",
+    part: "∂",
+    radic: "√",
+    prop: "∝",
+  };
+  let current = String(value ?? "");
+  for (let i = 0; i < 3; i += 1) {
+    const next = current
+      .replace(/&([a-zA-Z0-9]+);/g, (all, name) => named[name] ?? all)
+      .replace(/&#39;/g, "'")
+      .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+      .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCharCode(parseInt(n, 16)));
+    if (next === current) break;
+    current = next;
+  }
+  return current;
 }
 
 function stripHtml(value) {
   return decodeEntities(String(value ?? "").replace(/<[^>]+>/g, " "))
     .replace(/\s+/g, " ")
     .trim();
+}
+
+function cleanPaperMetaDescription(raw, fallback) {
+  let text = stripHtml(raw || "");
+  text = text
+    .replace(/^(中文摘要|摘要)\s*[（(]?\s*Abstract\s*[)）]?\s*[:：]?\s*/i, "")
+    .replace(/^(中文摘要|摘要)\s*[:：]\s*/i, "")
+    .replace(/^English Abstract\s*[:：]?\s*/i, "")
+    .replace(/^【(?:研究架構|研究性質揭露|研究動機|摘要)】\s*/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!text) text = fallback;
+  const hasCjk = /[\u4e00-\u9fff]/.test(text);
+  const maxLen = hasCjk ? 120 : 155;
+  if (text.length <= maxLen) return text;
+  const slice = text.slice(0, maxLen);
+  const punctIdx = Math.max(
+    slice.lastIndexOf("。"),
+    slice.lastIndexOf("；"),
+    slice.lastIndexOf(". "),
+    slice.lastIndexOf("，"),
+    slice.lastIndexOf(", ")
+  );
+  if (punctIdx >= Math.floor(maxLen * 0.55)) {
+    const head = slice.slice(0, punctIdx + (slice[punctIdx] === "。" ? 1 : 0)).trim();
+    return head.endsWith("。") ? head : `${head}…`;
+  }
+  const spaceIdx = !hasCjk ? slice.lastIndexOf(" ") : -1;
+  const cut = spaceIdx >= Math.floor(maxLen * 0.6) ? slice.slice(0, spaceIdx) : slice;
+  return `${cut.trim()}…`;
+}
+
+function formatPaperSeoTitle(rawTitle) {
+  const clean = stripHtml(rawTitle || "").replace(/_/g, " ");
+  const hasCjk = /[\u4e00-\u9fff]/.test(clean);
+  const maxLen = hasCjk ? 34 : 56;
+  let shortTitle = clean;
+  if (clean.length > maxLen) {
+    const slice = clean.slice(0, maxLen);
+    if (hasCjk) {
+      const cutIdx = Math.max(slice.lastIndexOf("："), slice.lastIndexOf(":"), slice.lastIndexOf("、"), slice.lastIndexOf("，"));
+      shortTitle = (cutIdx >= 18 ? slice.slice(0, cutIdx) : slice).trim() + "…";
+    } else {
+      const spaceIdx = slice.lastIndexOf(" ");
+      shortTitle = (spaceIdx >= 30 ? slice.slice(0, spaceIdx) : slice).trim() + "…";
+    }
+  }
+  return `${shortTitle}｜研究發表典藏｜${AUTHOR_DISPLAY}`;
 }
 
 function sleep(ms) {
@@ -124,14 +222,17 @@ function isPreprintRecord({ orcidType, zenodoType }) {
 
 function categorize(title, description) {
   const text = `${title} ${description}`.toLowerCase();
-  if (/zero-trust|de-identification|privacy|隱私|去識別/.test(text)) {
+  if (/zero-trust|de-identification|privacy|隱私|去識別|multilingual llm|cross-lingual legal|prompt constraint|lexical drift|local ai|vram|on-premises|dual-machine/.test(text)) {
     return "AI 系統與隱私";
   }
-  if (/九玄|jiu-xuan|jxf-|關注點分離/.test(text)) {
+  if (/九玄|jiu-xuan|jxf-|關注點分離|多系統傳統決策架構/.test(text)) {
     return "九玄法與決策模型";
   }
   if (/etf|0050|portfolio|dollar-cost|take-profit|定期定額|再平衡|出場|資產|投資|報酬|decumulation|現金流|lucky day/.test(text)) {
     return "投資理財與資產配置";
+  }
+  if (/data descriptor|visual chart deception|simpson|base-rate|sequential peeking|電動車充電站|充電樁|超時佔位費|離散事件模擬|ev\b/.test(text)) {
+    return "系統模擬與資料基準";
   }
   return "經典文化與身心";
 }
@@ -198,9 +299,10 @@ function chrome(current) {
       </a>
       <nav class="site-nav" id="site-nav">
         ${item("/", "首頁", "home")}
-        ${item("/tools/", "入門小工具", "tools")}
-        ${item("/articles/", "進階文章", "articles")}
-        ${item("/papers/", "學術研究", "papers")}
+        ${item("/tools/", "AI 實用工具", "tools")}
+        ${item("/automation/", "自動化中心", "automation")}
+        ${item("/articles/", "專欄文章", "articles")}
+        ${item("/papers/", "研究發表", "papers")}
         ${item("/about/", "關於我", "about")}
       </nav>
     </div>
@@ -211,7 +313,7 @@ function footer() {
   return `
   <footer class="site-footer">
     <div class="site-footer-inner">
-      <div>© 2026 ${AUTHOR_DISPLAY} ｜ <a href="/about/">關於我</a> ｜ <a href="/sitemap.xml">sitemap.xml</a> ｜ <a href="/llms.txt">llms.txt</a> ｜ <a href="/llms-full.txt">llms-full.txt</a></div>
+      <div>© 2026 ${AUTHOR_DISPLAY} ｜ <a href="/about/">關於我</a> <span hidden aria-hidden="true" style="display:none">｜ <a href="/sitemap.xml">sitemap.xml</a> ｜ <a href="/llms.txt">llms.txt</a> ｜ <a href="/llms-full.txt">llms-full.txt</a></span></div>
       <div>學術預印本每日自 ORCID 同步，僅收錄 preprint 並保留正式 DOI。</div>
     </div>
   </footer>
@@ -222,15 +324,31 @@ function headCommon({ title, description, canonical, extra = "" }) {
   return `<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', '${GA_ID}');
+</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}" />
+  <meta name="author" content="${escapeHtml(AUTHOR_DISPLAY)}" />
   <link rel="canonical" href="${escapeHtml(canonical)}" />
   <meta property="og:title" content="${escapeHtml(title)}" />
   <meta property="og:description" content="${escapeHtml(description)}" />
   <meta property="og:url" content="${escapeHtml(canonical)}" />
   <meta property="og:locale" content="zh_TW" />
+  <meta property="og:image" content="${OG_IMAGE}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="${OG_IMAGE}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
@@ -387,8 +505,8 @@ function renderPapersIndex(papers) {
     .join("\n");
 
   return `${headCommon({
-    title: "學術研究典藏｜複利行動家 陳證安",
-    description: "複利行動家 陳證安的 Zenodo 預印本典藏。可依主題篩選、搜尋，並複製 APA 與 BibTeX 引用。",
+    title: "研究發表典藏：Zenodo 預印本與實證論文｜複利行動家 陳證安",
+    description: "陳證安（Chen, Cheng-An）ORCID 與 Zenodo 公開研究典藏，收錄 ETF 量化實證、地端 AI 隱私架構與九玄法數理模型等預印本，支援主題篩選與一鍵複製 APA／BibTeX 引用。",
     canonical: `${SITE}/papers/`,
     extra: `<meta property="og:type" content="website" />
   <!-- GEO-JSONLD:START -->
@@ -419,6 +537,7 @@ function renderPapersIndex(papers) {
         inLanguage: "zh-Hant",
         publisher: { "@id": `${SITE}/#person` },
         author: { "@id": `${SITE}/#person` },
+        description: "整合 AI 實用工具、自動化中心、《AI 複利進行曲》專欄文章與 Zenodo 研究發表典藏的跨界知識基地。",
       },
     ],
   }, null, 2)}
@@ -428,10 +547,10 @@ function renderPapersIndex(papers) {
 <body>
   ${chrome("papers")}
   <main id="main" class="wrap">
-    <nav class="breadcrumb"><a href="/">首頁</a><span>／</span><span>學術研究</span></nav>
+    <nav class="breadcrumb"><a href="/">首頁</a><span>／</span><span>研究發表典藏</span></nav>
     <section class="hero">
-      <span class="kicker">第三層 ・ 學術研究</span>
-      <h1>預印本典藏</h1>
+      <span class="kicker">03 · 實證典藏 ・ 研究發表典藏</span>
+      <h1>研究發表典藏</h1>
       <p class="lead">此處收錄 ORCID 與 Zenodo 預印本。排序固定為：第一篇九玄法總綱、第二篇九玄經，其餘依發布日期排列。每篇皆有獨立典藏頁、Google Scholar 詮釋資料與引用格式。</p>
     </section>
     <div class="toolbar">
@@ -443,6 +562,17 @@ function renderPapersIndex(papers) {
       ${cards}
     </section>
     <p class="empty" data-paper-empty hidden>沒有符合條件的預印本，請改用其他關鍵字或主題。</p>
+    <section class="cross-cta" aria-label="站內延伸閱讀與工具導覽">
+      <div class="cross-cta-copy">
+        <span class="kicker">從研究走向實踐</span>
+        <h2>看完研究，想直接應用在日常工作與決策上？</h2>
+        <p>我把研究中的核心概念與模型，轉化成了可直接上手的線上工具與白話拆解。歡迎前往 <strong>AI 實用工具</strong> 實際操作試算，或逛逛 <strong>專欄文章</strong> 掌握系統化應用方法。</p>
+      </div>
+      <div class="cross-cta-actions">
+        <a class="btn primary" href="/tools/" data-cta-from="papers" data-cta-to="tools">前往 AI 實用工具 →</a>
+        <a class="btn" href="/articles/" data-cta-from="papers" data-cta-to="articles">瀏覽專欄文章 →</a>
+      </div>
+    </section>
   </main>
   ${footer()}
 </body>
@@ -452,7 +582,12 @@ function renderPapersIndex(papers) {
 
 function renderPaperPage(paper) {
   const canonical = `${SITE}/papers/${paper.zenodoId}/`;
-  const description = paper.description || `${paper.title}。${AUTHOR_DISPLAY} 發表於 Zenodo 的學術預印本。`;
+  const description = paper.description || `${paper.title}。${AUTHOR_DISPLAY} 發表於 Zenodo 的研究預印本。`;
+  const seoTitle = formatPaperSeoTitle(paper.title);
+  const seoDescription = cleanPaperMetaDescription(
+    paper.description,
+    `${paper.title}。${AUTHOR_DISPLAY}（${AUTHOR_SCHOLAR}）發表於 Zenodo 的公開研究預印本，附完整摘要與 APA／BibTeX 引用格式。`
+  );
   const apa = apaCitation(paper);
   const bib = bibtexCitation(paper);
   const jsonLd = {
@@ -472,7 +607,7 @@ function renderPaperPage(paper) {
     identifier: `https://doi.org/${paper.doi}`,
     sameAs: [`https://doi.org/${paper.doi}`, paper.conceptDoi ? `https://doi.org/${paper.conceptDoi}` : null].filter(Boolean),
     url: canonical,
-    description,
+    description: seoDescription,
     inLanguage: /[A-Za-z]{4,}/.test(paper.title) && !/[\u4e00-\u9fff]/.test(paper.title) ? "en" : "zh-Hant",
   };
 
@@ -488,8 +623,8 @@ function renderPaperPage(paper) {
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`;
 
   return `${headCommon({
-    title: `${paper.title}｜學術研究典藏`,
-    description: description.slice(0, 150),
+    title: seoTitle,
+    description: seoDescription,
     canonical,
     extra: scholar,
   })}
@@ -498,7 +633,7 @@ function renderPaperPage(paper) {
   <main id="main" class="wrap">
     <nav class="breadcrumb">
       <a href="/">首頁</a><span>／</span>
-      <a href="/papers/">學術研究</a><span>／</span>
+      <a href="/papers/">研究發表典藏</a><span>／</span>
       <span>${escapeHtml(paper.zenodoId)}</span>
     </nav>
     <article class="paper-hero">
@@ -516,7 +651,7 @@ function renderPaperPage(paper) {
         ${paper.conceptDoi ? `<a class="btn" href="https://doi.org/${escapeHtml(paper.conceptDoi)}" target="_blank" rel="noopener">概念 DOI</a>` : ""}
         <button class="btn gold" type="button" data-copy="#apa-citation">複製 APA</button>
         <button class="btn" type="button" data-copy="#bib-citation">複製 BibTeX</button>
-        <a class="btn" href="/papers/">返回典藏目錄</a>
+        <a class="btn" href="/papers/">返回研究發表典藏</a>
       </div>
     </article>
 
@@ -591,9 +726,11 @@ function updateLlms(papers) {
   }
 
   const extraLinks = [
-    `- [入門小工具](${SITE}/tools/)：互動試算與實作工具。`,
-    `- [進階文章](${SITE}/articles/)：深讀長文與框架。`,
-    `- [學術研究](${SITE}/papers/)：Zenodo 預印本典藏。`,
+    `- [AI 實用工具](${SITE}/tools/)：免費互動試算與決策輔助工具。`,
+    `- [自動化中心](${SITE}/automation/)：每日大盤晨報與自動化工作流。`,
+    `- [每日大盤晨報](${SITE}/market-brief/)：每日 08:30 自動更新的台美股與總經客觀數據晨報。`,
+    `- [專欄文章](${SITE}/articles/)：《AI 複利進行曲》深讀長文與系統框架。`,
+    `- [研究發表典藏](${SITE}/papers/)：ORCID 與 Zenodo 公開預印本典藏。`,
     `- [關於我](${SITE}/about/)：作者身分、學經歷與官方平台驗證頁。`,
   ];
   for (const line of extraLinks) {
@@ -609,6 +746,8 @@ function collectSiteUrls(papers) {
     { loc: `${SITE}/`, priority: "1.0", changefreq: "weekly" },
     { loc: `${SITE}/about/`, priority: "0.9", changefreq: "monthly" },
     { loc: `${SITE}/tools/`, priority: "0.9", changefreq: "weekly" },
+    { loc: `${SITE}/automation/`, priority: "0.8", changefreq: "weekly" },
+    { loc: `${SITE}/market-brief/`, priority: "0.8", changefreq: "daily" },
     { loc: `${SITE}/articles/`, priority: "0.9", changefreq: "weekly" },
     { loc: `${SITE}/papers/`, priority: "0.9", changefreq: "daily" },
   ];
@@ -707,7 +846,7 @@ function updateHomepageJsonLd(papers) {
         inLanguage: "zh-Hant",
         publisher: { "@id": `${SITE}/#person` },
         author: { "@id": `${SITE}/#person` },
-        description: "以三層架構整理入門小工具、進階文章與 Zenodo 學術預印本。",
+        description: "整合 AI 實用工具、自動化中心、《AI 複利進行曲》專欄文章與 Zenodo 研究發表典藏的跨界知識基地。",
       },
     ],
   };

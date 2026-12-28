@@ -116,7 +116,7 @@ function buildArticleHtml({ slug, id, title, abstract, desc, category, tags, dat
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${escapeHtml(title)}｜專欄文章｜複利行動家 陳證安</title>
+  <title>${escapeHtml(title)}${title.length > 18 ? "" : "｜專欄文章"}｜複利行動家 陳證安</title>
   <meta name="description" content="${escapeHtml(desc)}" />
   <link rel="canonical" href="${canonical}" />
   <meta name="author" content="複利行動家 陳證安" />
@@ -145,9 +145,10 @@ ${JSON.stringify(jsonLd, null, 2)}
       </a>
       <nav class="site-nav" aria-label="主導覽">
         <a href="/">首頁</a>
-        <a href="/tools/">AI 工具</a>
+        <a href="/tools/">AI 實用工具</a>
+        <a href="/automation/">自動化中心</a>
         <a href="/articles/" aria-current="page">專欄文章</a>
-        <a href="/papers/">研究典藏</a>
+        <a href="/papers/">研究發表</a>
         <a href="/about/">關於我</a>
       </nav>
     </div>

@@ -25,8 +25,8 @@ const SAME_AS = [
 const TOOLS = {
   "cashflow-gap": {
     name: "財務現金流與缺口分析系統",
-    headline: "財務現金流與缺口分析系統｜入門小工具",
-    description: "盤點收支、缺口與長期現金流路徑的互動工具。",
+    headline: "財務現金流與缺口分析系統｜AI 實用工具｜複利行動家 陳證安",
+    description: "免費線上盤點家庭收支、儲蓄率、緊急預備金與長期退休現金流路徑，快速檢視各階段資金缺口與壓力測試結果。",
     faqs: [
       {
         q: "這個工具在算什麼？",
@@ -48,8 +48,8 @@ const TOOLS = {
   },
   "wealth-ladder": {
     name: "財富階梯",
-    headline: "財富階梯｜入門小工具",
-    description: "財務盤點、階梯定位、抓漏診斷與情境推演的全景系統。",
+    headline: "財富階梯｜AI 實用工具｜複利行動家 陳證安",
+    description: "免費線上財務盤點與財富六階梯定位工具，結合帳面淨資產、扣除自住房體感現金流、0.01% 消費法則與抓漏情境推演。",
     faqs: [
       {
         q: "財富六階梯怎麼分？",
@@ -71,8 +71,8 @@ const TOOLS = {
   },
   "jiu-xuan-fa": {
     name: "九玄法決策系統",
-    headline: "九玄法決策系統｜入門小工具",
-    description: "九玄法全息決策與身心平衡系統。",
+    headline: "九玄法決策系統｜AI 實用工具｜複利行動家 陳證安",
+    description: "《九玄法》全息決策與身心平衡線上系統，結合四維度決策架構、定力係數與資源缺口檢視，協助你在高壓情境下理性校準下一步。",
     faqs: [
       {
         q: "九玄法決策系統在做什麼？",
@@ -94,8 +94,8 @@ const TOOLS = {
   },
   "qimen-tianji": {
     name: "奇門遁甲・天機問事決策系統",
-    headline: "奇門遁甲・天機問事決策系統｜入門小工具",
-    description: "時家轉盤拆補排盤、用神斷局與日常問事的互動決策工具。",
+    headline: "奇門遁甲・天機問事決策系統｜AI 實用工具｜複利行動家 陳證安",
+    description: "免費線上時家轉盤奇門遁甲排盤系統，支援茅山法、拆補法等五種定局與真太陽時校正，完整標示八門九星八神與 AI 結構化問事輸出。",
     faqs: [
       {
         q: "這個系統採用哪一種奇門？",
@@ -117,8 +117,8 @@ const TOOLS = {
   },
   "food-oracle": {
     name: "食卜算一下，百大名店指路去",
-    headline: "食卜算一下，百大名店指路去｜入門小工具",
-    description: "選擇困難時，以食卜抽籤從百大名店找出下一步去處。",
+    headline: "食卜算一下，百大名店指路去｜AI 實用工具｜複利行動家 陳證安",
+    description: "不知道今天吃什麼？用免費食卜抽籤系統從桃竹百大名店快速決定餐點，附同卦象替換、兩間備選與地圖一鍵導航。",
     faqs: [
       {
         q: "食卜算一下在做什麼？",
@@ -140,8 +140,8 @@ const TOOLS = {
   },
   "fire-calculator": {
     name: "FIRE 財務自由計算機",
-    headline: "FIRE 財務自由計算機｜入門小工具",
-    description: "以每月生活費、可投資資產、儲蓄與提領假設，試算財務自由目標、缺口與年期。",
+    headline: "FIRE 財務自由計算機｜AI 實用工具｜複利行動家 陳證安",
+    description: "免費線上 FIRE 財務自由試算工具，輸入每月生活費、現有資產、儲蓄與提領率，即時對照標準 FIRE、微 FIRE 與 Coast FIRE 目標與年期。",
     faqs: [
       {
         q: "標準 FIRE 目標資產怎麼算？",
@@ -163,8 +163,8 @@ const TOOLS = {
   },
   "asymmetric-recovery": {
     name: "資產修復非對稱理論（虧損回本試算）",
-    headline: "資產修復非對稱理論｜虧損回本試算",
-    description: "以本金、回撤幅度與修復報酬假設，試算虧損後回到原水位所需漲幅、金額與年期。",
+    headline: "資產修復非對稱理論：虧損回本試算｜AI 實用工具｜複利行動家 陳證安",
+    description: "免費線上虧損回本計算機，輸入本金、回撤幅度與年化修復報酬，即時算出虧損後回到原水位所需漲幅、金額差距與復原年期。",
     faqs: [
       {
         q: "為什麼虧 50% 需要再漲 100% 才能回本？",
@@ -186,8 +186,8 @@ const TOOLS = {
   },
   "wealth-transfer": {
     name: "傳承模擬系統（大繼承時代試算）",
-    headline: "傳承模擬系統｜大繼承時代試算",
-    description: "以民國 116 年公開稅額為預設，試算遺產稅、現金流動性缺口與分年贈與對照。",
+    headline: "傳承模擬系統：遺產稅與分年贈與試算｜AI 實用工具｜複利行動家 陳證安",
+    description: "預設採用民國 116 年（2027）最新遺產稅與贈與稅免稅額，免費線上試算遺產稅、現金流動性缺口與分年贈與節稅對照。",
     faqs: [
       {
         q: "2027 年（民國 116 年）遺產稅與贈與稅法定免稅額是多少？",
@@ -209,7 +209,7 @@ const TOOLS = {
   },
   "local-ai-roi": {
     name: "地端 AI 雙機配置 ROI 與損益平衡互動計算機",
-    headline: "地端 AI 雙機配置 ROI 與損益平衡互動計算機｜AI 實戰工具",
+    headline: "地端 AI 雙機配置 ROI 與損益平衡計算機｜AI 實用工具｜複利行動家 陳證安",
     description: "以 2026 真實硬體定價、台電累進電價與外包行情校準，即時試算 128GB 工作站＋64GB 筆電的回本月數、稼動率敏感度與 3 年累計淨損益。",
     faqs: [
       {
@@ -238,7 +238,7 @@ function log(...args) {
 
 function walkHtml(dir, files = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === ".git" || entry.name === "node_modules") continue;
+    if (entry.name === ".git" || entry.name === "node_modules" || entry.name === "private") continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) walkHtml(full, files);
     else if (entry.name.endsWith(".html")) files.push(full);
@@ -289,7 +289,7 @@ function entityGraph() {
         inLanguage: "zh-Hant",
         publisher: { "@id": PERSON_ID },
         author: { "@id": PERSON_ID },
-        description: "以三層架構整理入門小工具、進階文章與 Zenodo 學術預印本。",
+        description: "整合 AI 實用工具、自動化中心、《AI 複利進行曲》專欄文章與 Zenodo 研究發表典藏的跨界知識基地。",
       },
     ],
   };

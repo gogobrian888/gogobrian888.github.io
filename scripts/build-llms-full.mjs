@@ -110,6 +110,16 @@ const NATIVE_TOOLS = [
       "不動產稅基以公告現值／評定現值估算，市價僅供對照。死亡前 2 年內贈與繼承人的財產可能併入遺產，本工具未自動併計。",
     ],
   },
+  {
+    slug: "local-ai-roi",
+    name: "地端 AI 雙機配置 ROI 與損益平衡互動計算機",
+    purpose: "以 2026 真實硬體價格、台電累進電價與外包行情校準，即時試算 128GB 工作站＋64GB 筆電的回本月數、稼動率敏感度與 3 年累計淨損益。",
+    formulas: [
+      "預設硬體基準：Mac Studio M5 Max 128GB（NT$186,400）＋ MacBook Pro 16 吋 M5 Max 64GB（NT$183,900），合計 NT$370,300。",
+      "電費依台電住宅累進級距邊際函數試算（8h/日約 NT$185/月、24h/日約 NT$531/月）。",
+      "支援嚴格發票口徑與生產設備口徑（扣除筆電剛需與 3 年二手殘值）雙軌對照。",
+    ],
+  },
 ];
 
 function log(...args) {
@@ -171,7 +181,7 @@ function decodeEntities(value) {
   let current = String(value ?? "");
   for (let i = 0; i < 3; i += 1) {
     const next = current
-      .replace(/&([a-zA-Z]+);/g, (all, name) => named[name] ?? all)
+      .replace(/&([a-zA-Z0-9]+);/g, (all, name) => named[name] ?? all)
       .replace(/&#39;/g, "'")
       .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
       .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCharCode(parseInt(n, 16)));
@@ -434,8 +444,8 @@ function buildMarkdown() {
   if (articles.length < 36) {
     throw new Error(`Expected at least 36 articles, found ${articles.length}`);
   }
-  if (NATIVE_TOOLS.length !== 8) {
-    throw new Error(`Expected 8 native tools, found ${NATIVE_TOOLS.length}`);
+  if (NATIVE_TOOLS.length < 9) {
+    throw new Error(`Expected at least 9 native tools, found ${NATIVE_TOOLS.length}`);
   }
   if (externalTools.length !== 13) {
     throw new Error(`Expected 13 external tools, found ${externalTools.length}`);
@@ -447,7 +457,7 @@ function buildMarkdown() {
   const lines = [];
   lines.push(`# ${AUTHOR_DISPLAY}`);
   lines.push("");
-  lines.push(`> ${lead || "本站以三層架構整理入門小工具、進階文章與學術研究預印本。"}`);
+  lines.push(`> ${lead || "本站整合 AI 實用工具、自動化中心、專欄文章與研究發表典藏。"}`);
   lines.push("");
   lines.push("本檔為機器可讀完整索引，供生成式搜尋引擎發現、核對與引用本站內容。精簡導覽見 [llms.txt](https://gogobrian888.github.io/llms.txt)。");
   lines.push("");

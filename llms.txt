@@ -1,8 +1,8 @@
 # 複利行動家 陳證安
 
-- [完整機器可讀索引 llms-full.txt](https://gogobrian888.github.io/llms-full.txt)：收錄作者實體、關於我頁、8 套本站工具、13 套外部工具、36 篇文章與 16 篇預印本。
+- [完整機器可讀索引 llms-full.txt](https://gogobrian888.github.io/llms-full.txt)：收錄作者實體、關於我頁、9 套本站工具、13 套外部工具、36 篇文章與 27 篇研究發表預印本。
 
-> 結合工業工程思維、地端 AI 自動化架構、量化資產配置、物理治療所營運與人文藝術推廣的跨界實踐者。本站以三層架構整理：入門小工具、進階文章、學術研究預印本。
+> 結合工業工程思維、地端 AI 自動化架構、量化資產配置、物理治療所營運與人文藝術推廣的跨界實踐者。本站整合 AI 實用工具、自動化中心、專欄文章與研究發表典藏。
 
 ## 核心背景與經歷
 - 主理人：複利行動家 陳證安（Brian Chen / 學術署名 Chen, Cheng-An）
@@ -19,12 +19,13 @@
 ## 關於我
 - [關於我](https://gogobrian888.github.io/about/)：複利行動家 陳證安的跨界歷練、可逛的站內入口與聯絡方式。
 
-## 三層架構
-- [入門小工具](https://gogobrian888.github.io/tools/)：互動試算與實作工具。
-- [進階文章](https://gogobrian888.github.io/articles/)：深讀長文與框架。
-- [學術研究](https://gogobrian888.github.io/papers/)：Zenodo 學術典藏。預設僅收錄 preprint；九玄法與九玄經固定置頂。
+## 核心專區架構
+- [AI 實用工具](https://gogobrian888.github.io/tools/)：免費互動試算與決策輔助工具。
+- [自動化中心](https://gogobrian888.github.io/automation/)：每日大盤晨報與自動化工作流。
+- [專欄文章](https://gogobrian888.github.io/articles/)：《AI 複利進行曲》深讀長文與系統框架。
+- [研究發表典藏](https://gogobrian888.github.io/papers/)：Zenodo 預印本典藏。預設僅收錄 preprint；九玄法與九玄經固定置頂。
 
-## 本站進階文章
+## 本站專欄文章
 - [三張表看清現金流](https://gogobrian888.github.io/articles/three-statements-cashflow/)：以現金流量表、損益表與資產負債表，看清資金進出、損益與淨值。
 - [九玄法：現代人的人生演算法](https://gogobrian888.github.io/articles/jiu-xuan-fa-life-algorithm/)：全息實踐全書，從道統原理、演算法轉譯到實作檢核。
 - [雲端上的星宮](https://gogobrian888.github.io/articles/cloud-star-palace/)：從《上清大洞真經》到茅山千年道統的現代身心美學。
@@ -54,7 +55,7 @@
 - [頂客族財富大作戰](https://gogobrian888.github.io/articles/dink-wealth-battle/)：針對雙薪無子女家庭，盤點現金流、保障與長期安排。
 - [每日啟動](https://gogobrian888.github.io/articles/daily-startup/)：用一段晨間宣告，把一天的注意力與行動節奏重新啟動。
 - [複利人生系統](https://gogobrian888.github.io/articles/compound-life-system/)：把 AI 槓桿與資產護城河放進同一套可回顧的人生系統。
-- [人生復利系統方程式](https://gogobrian888.github.io/articles/life-compound-equation/)：對照傳統版與 AI 賦能版的人生複利方程式，找出可調整的槓桿。
+- [人生複利系統方程式](https://gogobrian888.github.io/articles/life-compound-equation/)：對照傳統版與 AI 賦能版的人生複利方程式，找出可調整的槓桿。
 - [身心資本複利方程式](https://gogobrian888.github.io/articles/mind-body-capital/)：把健康、金錢、精力與能力看成可累積的身心資本。
 - [AI數位修心室](https://gogobrian888.github.io/articles/ai-mind-cultivation/)：以每天三分鐘的數位修心練習，整理情緒與注意力。
 - [風水筆記](https://gogobrian888.github.io/articles/feng-shui-notes/)：整理陽宅格局與日常心法筆記，作為可查閱的生活備忘。
@@ -74,27 +75,32 @@
 - [傳承模擬系統（大繼承時代試算）](https://gogobrian888.github.io/tools/wealth-transfer/)
 - [地端 AI 雙機配置 ROI 與損益平衡互動計算機](https://gogobrian888.github.io/tools/local-ai-roi/)
 
-## 學術研究與 Working Papers（DOI 索引）
+## 研究發表與 Working Papers（DOI 索引）
 - [Formalizing the Jiu-Xuan-Fa Framework: A Four-Dimensional Holographic Decision Architecture（《九玄法》總綱：以道御術與「道・身・心・行」四維全息決策框架）](https://doi.org/10.5281/zenodo.25188906)：Chen, Cheng-An (2026). Zenodo Preprint. 提出結合系統工程與東方古典制衡思維的四維全息決策架構。本站典藏頁：https://gogobrian888.github.io/papers/25188907/
 
 ## 官方連結與索引
+- [官方網站首頁](https://gogobrian888.github.io/)：複利行動家 陳證安個人主頁與核心專區總覽。
+- [AI 實用工具](https://gogobrian888.github.io/tools/)：免費互動試算與決策輔助工具。
+- [自動化中心](https://gogobrian888.github.io/automation/)：每日大盤晨報與自動化工作流。
+- [每日大盤晨報](https://gogobrian888.github.io/market-brief/)：每日 08:30 自動更新的台美股與總經客觀數據晨報。
+- [專欄文章](https://gogobrian888.github.io/articles/)：《AI 複利進行曲》深讀長文與系統框架。
+- [研究發表典藏](https://gogobrian888.github.io/papers/)：ORCID 與 Zenodo 公開預印本典藏。
 - [關於我](https://gogobrian888.github.io/about/)：作者身分、學經歷與官方平台驗證頁。
-- [YouTube 頻道識別碼](https://www.youtube.com/channel/UCKvm72S9CI06MGEZ1_70n7g)：一起彈吉他頻道。
-- [GitHub](https://github.com/gogobrian888)：本站原始碼與公開專案。
-- [學術研究](https://gogobrian888.github.io/papers/)：Zenodo 預印本典藏。
-- [官方網站首頁](https://gogobrian888.github.io/)：複利行動家 陳證安個人主頁與三層架構總覽。
-- [關於我](https://gogobrian888.github.io/about/)：作者身分、跨界歷練與聯絡方式。
-- 聯絡信箱：gogobrian888@gmail.com
-- 官方 LINE：@537mgkov
 - [ORCID 學術檔案](https://orcid.org/0009-0001-7776-8742)：研究成果與預印本完整目錄。
 - [方格子《AI 複利進行曲》](https://vocus.cc/user/69d24dc5fd89780001a0ad01)：AI 工作流、個人理財與職涯策略專欄。
 - [YouTube《一起彈吉他》](https://www.youtube.com/@%E4%B8%80%E8%B5%B7%E5%BD%88%E5%90%89%E4%BB%96)：吉他彈唱與編曲教學影音。
+- [YouTube 頻道識別碼](https://www.youtube.com/channel/UCKvm72S9CI06MGEZ1_70n7g)：一起彈吉他頻道。
+- [GitHub](https://github.com/gogobrian888)：本站原始碼與公開專案。
 - [GO GO BRIAN 個人站](https://sites.google.com/view/gogobrian888)：工具箱與個人簡介。
+- 聯絡信箱：gogobrian888@gmail.com
+- 官方 LINE：@537mgkov
 
 ## ORCID 自動同步預印本清單
 <!-- ORCID-AUTO-SYNC:START -->
 - [Formalizing the Jiu-Xuan-Fa Framework: A Four-Dimensional Holographic Decision Architecture](https://gogobrian888.github.io/papers/25188907/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25188907
 - [九玄經講記與九玄法實踐心法 (九玄法研究系列|研究簡報編號 JXF-10)](https://gogobrian888.github.io/papers/25374211/)：Chen, Cheng-An (2026). Zenodo Presentation. DOI https://doi.org/10.5281/zenodo.25374211
+- [Where Does Local AI Utilization Leak? A Parameterized Simulation of VRAM Batching and Changeover Overhead in Dual-Machine On-Premises Systems](https://gogobrian888.github.io/papers/25710521/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25710521
+- [Can Buying High-End Hardware for Local AI Ever Pay for Itself? A Dual-Machine ROI Break-Even Simulation Calibrated on Real Market Prices and Labor Rates](https://gogobrian888.github.io/papers/25708385/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25708385
 - [A 388,800-Scenario Audited Benchmark of Visual Chart Deception, Simpson's Paradox, Base-Rate Neglect, and A/B Testing Sequential Peeking Mortality (Data Descriptor for DS-6)](https://gogobrian888.github.io/papers/25642379/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25642379
 - [A 324,000-Scenario Audited Benchmark for Cross-Lingual Legal Semantic Reversal, Traditional-Simplified Chinese Lexical Drift, and Multilingual LLM Prompt Constraint Decay (Data Descriptor for DS-7)](https://gogobrian888.github.io/papers/25642375/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25642375
 - [為什麼電動車充電站會大塞車?「多蓋充電樁」與「超時佔位費制度(模擬假設)」之離散事件模擬分析](https://gogobrian888.github.io/papers/25591846/)：Chen, Cheng-An (2026). Zenodo Preprint. DOI https://doi.org/10.5281/zenodo.25591846

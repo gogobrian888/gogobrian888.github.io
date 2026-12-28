@@ -15,6 +15,19 @@
     });
   });
 
+  document.querySelectorAll("[data-cta-from][data-cta-to]").forEach(function (link) {
+    link.addEventListener("click", function () {
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "cta_cross_nav", {
+          source_section: link.getAttribute("data-cta-from") || "",
+          target_section: link.getAttribute("data-cta-to") || "",
+          link_text: (link.textContent || "").trim(),
+          page_path: window.location.pathname,
+        });
+      }
+    });
+  });
+
   const search = document.querySelector("[data-paper-search]");
   const tabs = document.querySelectorAll("[data-paper-filter]");
   const cards = document.querySelectorAll("[data-paper-card]");

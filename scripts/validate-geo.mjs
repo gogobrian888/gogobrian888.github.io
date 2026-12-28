@@ -24,6 +24,7 @@ const NATIVE_TOOL_PATHS = [
   "/tools/fire-calculator/",
   "/tools/asymmetric-recovery/",
   "/tools/wealth-transfer/",
+  "/tools/local-ai-roi/",
 ];
 
 function walk(dir, files = []) {
@@ -104,7 +105,8 @@ function main() {
   }
 
   for (const file of htmlFiles) {
-    const rel = path.relative(ROOT, file);
+    const rel = path.relative(ROOT, file).replaceAll("\\", "/");
+    if (rel.startsWith("private/")) continue;
     const html = fs.readFileSync(file, "utf8");
     const expected = liveUrlFor(file);
     const canonical = extractCanonical(html);
