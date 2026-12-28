@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6TL5PXCXC7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6TL5PXCXC7');
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>地端 AI 雙機配置 ROI 與損益平衡互動計算機｜AI 實戰工具</title>
+  <meta name="description" content="以 2026 真實硬體價格、台電累進電價與外包行情校準，即時試算 128GB 工作站＋64GB 筆電的回本月數、稼動率敏感度與 3 年累計淨損益。" />
+  <link rel="canonical" href="https://gogobrian888.github.io/tools/local-ai-roi/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="地端 AI 雙機配置 ROI 與損益平衡互動計算機｜AI 實戰工具" />
+  <meta property="og:description" content="即時試算 128GB 工作站＋64GB 筆電的真實回本週期、自動化稼動率門檻與 3 年累計淨效益。" />
+  <meta property="og:url" content="https://gogobrian888.github.io/tools/local-ai-roi/" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:image" content="https://gogobrian888.github.io/assets/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://gogobrian888.github.io/assets/og-cover.jpg" />
+  <meta name="author" content="複利行動家 陳證安" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <!-- GEO-TOOL-JSONLD:START -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "https://gogobrian888.github.io/tools/local-ai-roi/#app",
+  "name": "地端 AI 雙機配置 ROI 與損益平衡互動計算機",
+  "headline": "地端 AI 雙機配置 ROI 與損益平衡互動計算機｜AI 實戰工具",
+  "description": "以 2026 真實硬體定價、台電累進電價與外包行情校準，即時試算 128GB 工作站＋64GB 筆電的回本月數、稼動率敏感度與 3 年累計淨損益。",
+  "url": "https://gogobrian888.github.io/tools/local-ai-roi/",
+  "inLanguage": "zh-Hant",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Web",
+  "author": {
+    "@id": "https://gogobrian888.github.io/#person"
+  },
+  "creator": {
+    "@id": "https://gogobrian888.github.io/#person"
+  },
+  "publisher": {
+    "@id": "https://gogobrian888.github.io/#person"
+  },
+  "isPartOf": {
+    "@id": "https://gogobrian888.github.io/#website"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://gogobrian888.github.io/tools/local-ai-roi/",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "為什麼只算「硬體總價 ÷ 雲端月費」會低估地端 AI 的投資報酬？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "單算聊天訂閱月費是消費者帳本，純對話輕度使用需約 273.8 個月（22.8 年）才能回本；若改採生產設備帳本，還原筆電剛需扣除、3 年二手殘值與自動化產出對外包與 API 的替代價值，標準自動化產出約 7.2 至 11.8 個月即可回本。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "自動化管線稼動率多重要？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "依據真實 Apple M5 Max 雙機（NT$370,300）校準模擬，稼動率跌至 20% 時嚴格口徑回本需 36.6 個月，恰落在 3 年折舊線上緣；因此會不會虧，關鍵在稼動率而非單純硬體發票價格。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "電費與硬體價格的預設值是怎麼來的？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "預設參數採 2026 年 12 月 28 日查證之公開市場數據：Mac Studio M5 Max 128GB（NT$186,400）、MacBook Pro 16 吋 M5 Max 64GB（NT$183,900），電費依台電 2025-10-01 生效之住宅累進級距邊際函數實算（8h/日約 NT$185/月、24h/日約 NT$531/月）。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "試算結果可以作為採購或投資保證嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不可以。本工具為參數化情境模擬，僅供採購前財務預演與教育參考；硬體價格、雲端 API 費率與外包行情會隨時間變動，請依個人實際產出節奏調整參數。"
+      }
+    }
+  ]
+}
+  </script>
+  <!-- GEO-TOOL-JSONLD:END -->
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 9999px;
+      background: #e2e8f0;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #4f46e5;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+      background: #4338ca;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #4f46e5;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    .emerald-slider::-webkit-slider-thumb {
+      background: #059669 !important;
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.35) !important;
+    }
+    .emerald-slider::-moz-range-thumb {
+      background: #059669 !important;
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.35) !important;
+    }
+    .amber-slider::-webkit-slider-thumb {
+      background: #d97706 !important;
+      box-shadow: 0 2px 6px rgba(217, 119, 6, 0.35) !important;
+    }
+    .amber-slider::-moz-range-thumb {
+      background: #d97706 !important;
+      box-shadow: 0 2px 6px rgba(217, 119, 6, 0.35) !important;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <div class="migrate-bar">
+    <a href="/">複利行動家 陳證安</a>
+    <nav>
+      <a href="/tools/">AI 實戰工具</a>
+      <a href="/automation/">自動化中心</a>
+      <a href="/articles/">專欄文章</a>
+      <a href="/papers/">研究發表</a>
+      <a href="/about/">關於我</a>
+      <a href="/tools/">返回 AI 實戰工具</a>
+    </nav>
+  </div>
+
+  <!-- Tool Header -->
+  <header class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-5">
+        <div class="max-w-2xl">
+          <div class="flex flex-wrap items-center gap-2 mb-2.5">
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">
+              地端 AI 算力投資評估
+            </span>
+            <a href="https://doi.org/10.5281/zenodo.25708385" target="_blank" rel="noopener" class="inline-flex items-center px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-xs font-semibold transition">
+              論文 DOI: 10.5281/zenodo.25708385
+            </a>
+            <a href="https://doi.org/10.5281/zenodo.25708387" target="_blank" rel="noopener" class="inline-flex items-center px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-semibold transition">
+              開源程式集 DOI: 10.5281/zenodo.25708387
+            </a>
+          </div>
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
+            雙機配置 ROI 與損益平衡計算機
+          </h1>
+          <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+            以 2026-12 真實市場價格與台電累進電價校準，即時試算 128GB 工作站 ＋ 64GB 筆電的真實回本週期、自動化稼動率門檻與 3 年累計淨效益。
+          </p>
+        </div>
+
+        <!-- Quick Presets -->
+        <div class="flex flex-col gap-2 lg:max-w-md">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">快速套用校準情境</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-preset="appleStrict" onclick="applyPreset('appleStrict')" class="preset-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition shadow-sm cursor-pointer">
+              真實 Apple 雙機（嚴格）
+            </button>
+            <button type="button" data-preset="applePractical" onclick="applyPreset('applePractical')" class="preset-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition shadow-sm cursor-pointer">
+              真實 Apple 雙機（實務）
+            </button>
+            <button type="button" data-preset="nvidiaStrict" onclick="applyPreset('nvidiaStrict')" class="preset-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition shadow-sm cursor-pointer">
+              NVIDIA DGX Spark
+            </button>
+            <button type="button" data-preset="default" onclick="applyPreset('default')" class="preset-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition shadow-sm cursor-pointer">
+              文章原估基準
+            </button>
+            <button type="button" data-preset="videoFactory" onclick="applyPreset('videoFactory')" class="preset-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition shadow-sm cursor-pointer">
+              影音工廠模式
+            </button>
+            <button type="button" data-preset="lightChat" onclick="applyPreset('lightChat')" class="preset-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-rose-700 border border-rose-200 hover:bg-rose-50 transition shadow-sm cursor-pointer">
+              純對話輕度使用
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- Top 4 KPI Cards -->
+    <section aria-label="核心財務指標" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-sm font-bold text-slate-500">預估回本時間</span>
+          <span id="kpiStatusBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+            1 年內達標
+          </span>
+        </div>
+        <div class="mt-3">
+          <div id="kpiBreakEven" class="text-3xl sm:text-4xl font-extrabold text-slate-900 tabular-nums">
+            11.8 個月
+          </div>
+          <p id="kpiBreakEvenSub" class="mt-1.5 text-sm text-slate-600 tabular-nums">
+            淨硬體投入 NT$370,300
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-sm font-bold text-slate-500">每月創造總價值</span>
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">產出＋省費</span>
+        </div>
+        <div class="mt-3">
+          <div id="kpiMonthlyValue" class="text-3xl sm:text-4xl font-extrabold text-indigo-600 tabular-nums">
+            NT$31,500
+          </div>
+          <p id="kpiMonthlyNetSub" class="mt-1.5 text-sm text-slate-600 tabular-nums">
+            扣電費後淨效益 NT$31,315／月
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-sm font-bold text-slate-500">1 年回本每月門檻</span>
+          <span id="kpiAchieveRateBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 tabular-nums">
+            達標率 101.5%
+          </span>
+        </div>
+        <div class="mt-3">
+          <div id="kpiYear1Threshold" class="text-3xl sm:text-4xl font-extrabold text-slate-900 tabular-nums">
+            NT$31,043
+          </div>
+          <p id="kpiYear1TotalSub" class="mt-1.5 text-sm text-slate-600 tabular-nums">
+            1 年總成本（含電費）NT$372,520
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-sm font-bold text-slate-500">3 年累計淨損益</span>
+          <span id="kpiRoiBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 tabular-nums">
+            ROI +204.4%
+          </span>
+        </div>
+        <div class="mt-3">
+          <div id="kpiYear3Profit" class="text-3xl sm:text-4xl font-extrabold text-emerald-600 tabular-nums">
+            +NT$757,040
+          </div>
+          <p class="mt-1.5 text-sm text-slate-600">
+            36 個月總淨效益扣除淨硬體投入
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Gap Analysis Banner -->
+    <section id="gapBanner" class="rounded-2xl p-5 sm:p-6 border bg-emerald-50 border-emerald-200 transition-colors">
+      <div class="flex items-start gap-4">
+        <div id="gapIcon" class="flex-shrink-0 w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-lg">
+          ✓
+        </div>
+        <div class="space-y-1">
+          <h2 id="gapTitle" class="text-lg sm:text-xl font-bold text-emerald-900">
+            已達成 1 年內回本目標！
+          </h2>
+          <p id="gapMessage" class="text-base text-emerald-800 leading-relaxed">
+            依照目前配置，第 1 年即可全額打平硬體與電費成本。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inputs Grid -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Left Column: Hardware & Ownership Cost -->
+      <div class="lg:col-span-5 bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-sm space-y-6">
+        <div class="border-b border-slate-100 pb-4">
+          <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+            <span class="w-2.5 h-6 rounded-full bg-indigo-600 inline-block"></span>
+            1. 硬體與持有成本
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">設定雙機實際購入金額、剛需扣除、殘值與台電邊際電費</p>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="workstationInput" class="text-base font-bold text-slate-800">128GB 工作站購入價格</label>
+            <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 focus-within:border-indigo-500">
+              <span class="text-sm font-semibold text-slate-500">NT$</span>
+              <input id="workstationInput" type="number" min="0" max="500000" step="1000" value="186400" class="w-24 text-right font-bold text-slate-900 bg-transparent outline-none tabular-nums" />
+            </div>
+          </div>
+          <input id="workstationSlider" type="range" min="0" max="500000" step="1000" value="186400" class="w-full" />
+          <div class="flex justify-between text-xs text-slate-400 tabular-nums">
+            <span>NT$0</span>
+            <span>Mac Studio: NT$186,400</span>
+            <span>NT$500,000</span>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="laptopInput" class="text-base font-bold text-slate-800">64GB 筆電購入價格</label>
+            <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 focus-within:border-indigo-500">
+              <span class="text-sm font-semibold text-slate-500">NT$</span>
+              <input id="laptopInput" type="number" min="0" max="300000" step="1000" value="183900" class="w-24 text-right font-bold text-slate-900 bg-transparent outline-none tabular-nums" />
+            </div>
+          </div>
+          <input id="laptopSlider" type="range" min="0" max="300000" step="1000" value="183900" class="w-full" />
+          <div class="flex justify-between text-xs text-slate-400 tabular-nums">
+            <span>NT$0</span>
+            <span>MBP 16 M5 Max: NT$183,900</span>
+            <span>NT$300,000</span>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+          <label class="flex items-start gap-3 cursor-pointer select-none">
+            <input id="deductCheckbox" type="checkbox" class="mt-1 w-5 h-5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
+            <div>
+              <span class="text-base font-bold text-slate-800">扣除基本工作筆電剛需</span>
+              <p class="text-xs text-slate-500 mt-0.5">不勾選為「最嚴格全額攤提」；勾選後僅計算升級 AI 算力的增量成本。</p>
+            </div>
+          </label>
+          <div id="deductAmountWrap" class="hidden pt-2 border-t border-slate-200 flex items-center justify-between gap-3">
+            <label for="deductAmountInput" class="text-sm font-semibold text-slate-700">剛需筆電扣除額</label>
+            <div class="flex items-center gap-1.5 bg-white border border-slate-300 rounded-xl px-3 py-1.5">
+              <span class="text-sm font-semibold text-slate-500">NT$</span>
+              <input id="deductAmountInput" type="number" min="0" max="150000" step="5000" value="50000" class="w-24 text-right font-bold text-slate-900 bg-transparent outline-none tabular-nums" />
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="residualInput" class="text-base font-bold text-slate-800">3 年後二手殘值率</label>
+            <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5">
+              <input id="residualInput" type="number" min="0" max="50" step="5" value="0" class="w-16 text-right font-bold text-slate-900 bg-transparent outline-none tabular-nums" />
+              <span class="text-sm font-semibold text-slate-500">%</span>
+            </div>
+          </div>
+          <input id="residualSlider" type="range" min="0" max="50" step="5" value="0" class="w-full" />
+          <div class="flex justify-between text-xs text-slate-400 tabular-nums">
+            <span>0% (嚴格全折舊)</span>
+            <span>30% (實務殘值)</span>
+            <span>50%</span>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="elecInput" class="text-base font-bold text-slate-800">雙機每月預估電費</label>
+            <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5">
+              <span class="text-sm font-semibold text-slate-500">NT$</span>
+              <input id="elecInput" type="number" min="0" max="3000" step="5" value="185" class="w-20 text-right font-bold text-slate-900 bg-transparent outline-none tabular-nums" />
+            </div>
+          </div>
+          <input id="elecSlider" type="range" min="0" max="3000" step="5" value="185" class="w-full" />
+          <div class="flex justify-between text-xs text-slate-400 tabular-nums">
+            <span>NT$185 (台電8h實算)</span>
+            <span>NT$531 (台電24h實算)</span>
+            <span>NT$3,000</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Monthly Value & Output -->
+      <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-sm space-y-5">
+        <div class="border-b border-slate-100 pb-4">
+          <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+            <span class="w-2.5 h-6 rounded-full bg-emerald-600 inline-block"></span>
+            2. 稼動率與每月產出配置
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">調整自動化管線稼動率、省下雲端費、產出數量與工時價值</p>
+        </div>
+
+        <!-- Utilization Slider -->
+        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <label for="utilInput" class="text-base font-bold text-amber-950">自動化管線稼動率 (u)</label>
+              <p class="text-xs text-amber-800">論文核心結論：稼動率跌破 20% 時，嚴格口徑回本將突破 3 年（36 個月）折舊上限。</p>
+            </div>
+            <div class="flex items-center gap-1 bg-white border border-amber-300 rounded-xl px-3 py-1.5">
+              <input id="utilInput" type="number" min="0" max="100" step="5" value="100" class="w-14 text-right font-extrabold text-amber-900 bg-transparent outline-none tabular-nums" />
+              <span class="text-xs font-bold text-amber-700">%</span>
+            </div>
+          </div>
+          <input id="utilSlider" type="range" min="0" max="100" step="5" value="100" class="w-full amber-slider" />
+          <div class="flex justify-between text-xs text-amber-700/90 tabular-nums">
+            <span>0% (閒置)</span>
+            <span>20% (3年折舊線)</span>
+            <span>50%</span>
+            <span>100% (穩定排程)</span>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="cloudInput" class="text-base font-bold text-slate-800">省下雲端訂閱與 API／算力月費</label>
+            <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5">
+              <span class="text-sm font-semibold text-slate-500">NT$</span>
+              <input id="cloudInput" type="number" min="0" max="50000" step="500" value="5000" class="w-24 text-right font-bold text-slate-900 bg-transparent outline-none tabular-nums" />
+            </div>
+          </div>
+          <input id="cloudSlider" type="range" min="0" max="50000" step="500" value="5000" class="w-full emerald-slider" />
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-base font-bold text-slate-800">9:16 短影音產出</span>
+              <span id="shortSubtotal" class="ml-2 text-sm font-bold text-emerald-700 tabular-nums">NT$15,000／月</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="flex items-center gap-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1">
+                <input id="shortCountInput" type="number" min="0" max="60" step="1" value="10" class="w-12 text-right font-bold text-slate-900 bg-transparent outline-none tabular-nums" />
+                <span class="text-xs font-semibold text-slate-500">支</span>
+              </div>
+              <span class="text-slate-400 font-bold">×</span>
+              <div class="flex items-center gap-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1">
+                <span class="text-xs font-semibold text-slate-500">NT$</span>
+                <input id="shortPriceInput" type="number" min="0" max="20000" step="100" value="1500" class="w-16 text-right font-bold text-slate-900 bg-transparent outline-none tabular-nums" />
+              </div>
+            </div>
+          </div>
+          <input id="shortCountSlider" type="range" min="0" max="60" step="1" value="10" class="w-full emerald-slider" />
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-base font-bold text-slate-800">16:9 長影片產出</span>
+              <span id="longSubtotal" class="ml-2 text-sm font-bold text-emerald-700 tabular-nums">NT$0／月</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="flex items-center gap-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1">
+                <input id="longCountInput" type="number" min="0" max="20" step="1" value="0" class="w-12 text-right font-bold text-slate-900 bg-transparent outline-none tabular-nums" />
+                <span class="text-xs font-semibold text-slate-500">支</span>
+              </div>
+              <span class="text-slate-400 font-bold">×</span>
+              <div class="flex items-center gap-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1">
+                <span class="text-xs font-semibold text-slate-500">NT$</span>
+                <input id="longPriceInput" type="number" min="0" max="50000" step="500" value="5000" class="w-16 text-right font-bold text-slate-900 bg-transparent outline-none tabular-nums" />
+              </div>
+            </div>
+          </div>
+          <input id="longCountSlider" type="range" min="0" max="20" step="1" value="0" class="w-full emerald-slider" />
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-base font-bold text-slate-800">深度長文／研究報告</span>
+              <span id="articleSubtotal" class="ml-2 text-sm font-bold text-emerald-700 tabular-nums">NT$8,000／月</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="flex items-center gap-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1">
+                <input id="articleCountInput" type="number" min="0" max="30" step="1" value="4" class="w-12 text-right font-bold text-slate-900 bg-transparent outline-none tabular-nums" />
+                <span class="text-xs font-semibold text-slate-500">篇</span>
+              </div>
+              <span class="text-slate-400 font-bold">×</span>
+              <div class="flex items-center gap-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1">
+                <span class="text-xs font-semibold text-slate-500">NT$</span>
+                <input id="articlePriceInput" type="number" min="0" max="20000" step="200" value="2000" class="w-16 text-right font-bold text-slate-900 bg-transparent outline-none tabular-nums" />
+              </div>
+            </div>
+          </div>
+          <input id="articleCountSlider" type="range" min="0" max="30" step="1" value="4" class="w-full emerald-slider" />
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-base font-bold text-slate-800">省下重複性工時</span>
+              <span id="hoursSubtotal" class="ml-2 text-sm font-bold text-emerald-700 tabular-nums">NT$3,500／月</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="flex items-center gap-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1">
+                <input id="hoursInput" type="number" min="0" max="80" step="0.5" value="3.5" class="w-14 text-right font-bold text-slate-900 bg-transparent outline-none tabular-nums" />
+                <span class="text-xs font-semibold text-slate-500">小時</span>
+              </div>
+              <span class="text-slate-400 font-bold">×</span>
+              <div class="flex items-center gap-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1">
+                <span class="text-xs font-semibold text-slate-500">時薪 NT$</span>
+                <input id="hourlyRateInput" type="number" min="196" max="5000" step="50" value="1000" class="w-16 text-right font-bold text-slate-900 bg-transparent outline-none tabular-nums" />
+              </div>
+            </div>
+          </div>
+          <input id="hoursSlider" type="range" min="0" max="80" step="0.5" value="3.5" class="w-full emerald-slider" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Charts Section -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <div class="mb-4">
+          <h3 class="text-lg font-extrabold text-slate-900">36 個月累計投入與創造價值走勢</h3>
+          <p class="text-sm text-slate-500">兩條線交叉點即為損益平衡（回本）月份</p>
+        </div>
+        <div class="relative h-72 sm:h-80 w-full">
+          <canvas id="cumulativeChart"></canvas>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <div class="mb-4">
+          <h3 class="text-lg font-extrabold text-slate-900">每月價值貢獻結構</h3>
+          <p class="text-sm text-slate-500">各項目依稼動率加權後佔每月總創造價值的金額與比例</p>
+        </div>
+        <div class="relative h-72 sm:h-80 w-full">
+          <canvas id="breakdownChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Action Bar -->
+    <section class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-sm text-slate-600 text-center sm:text-left">
+        需要留存試算結果至 Obsidian／Notion，或下載英文開源 Python 模擬套件？
+        <a href="https://github.com/gogobrian888/local-ai-dual-machine-roi-lab" target="_blank" rel="noopener" class="text-indigo-700 font-semibold hover:underline ml-1">GitHub 開源專案 ↗</a>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">
+        <button type="button" onclick="applyPreset('appleStrict')" class="px-5 py-3 rounded-xl text-sm font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
+          重設為 Apple 嚴格口徑
+        </button>
+        <button type="button" onclick="copySummary()" class="px-5 py-3 rounded-xl text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 transition shadow-sm cursor-pointer">
+          複製試算摘要文字
+        </button>
+      </div>
+    </section>
+
+    <!-- GEO-FAQ:START -->
+    <section class="geo-faq wrap" id="faq">
+      <h2>常見問題</h2>
+      <details class="geo-faq-item">
+        <summary>為什麼只算「硬體總價 ÷ 雲端月費」會低估地端 AI 的投資報酬？</summary>
+        <p>單算聊天訂閱月費是消費者帳本，純對話輕度使用需約 273.8 個月（22.8 年）才能回本；若改採生產設備帳本，還原筆電剛需扣除、3 年二手殘值與自動化產出對外包與 API 的替代價值，標準自動化產出約 7.2 至 11.8 個月即可回本。</p>
+      </details>
+      <details class="geo-faq-item">
+        <summary>自動化管線稼動率多重要？</summary>
+        <p>依據真實 Apple M5 Max 雙機（NT$370,300）校準模擬，稼動率跌至 20% 時嚴格口徑回本需 36.6 個月，恰落在 3 年折舊線上緣；因此會不會虧，關鍵在稼動率而非單純硬體發票價格。</p>
+      </details>
+      <details class="geo-faq-item">
+        <summary>電費與硬體價格的預設值是怎麼來的？</summary>
+        <p>預設參數採 2026 年 12 月 28 日查證之公開市場數據：Mac Studio M5 Max 128GB（NT$186,400）、MacBook Pro 16 吋 M5 Max 64GB（NT$183,900），電費依台電 2025-10-01 生效之住宅累進級距邊際函數實算（8h/日約 NT$185/月、24h/日約 NT$531/月）。</p>
+      </details>
+      <details class="geo-faq-item">
+        <summary>試算結果可以作為採購或投資保證嗎？</summary>
+        <p>不可以。本工具為參數化情境模擬，僅供採購前財務預演與教育參考；硬體價格、雲端 API 費率與外包行情會隨時間變動，請依個人實際產出節奏調整參數。</p>
+      </details>
+    </section>
+    <!-- GEO-FAQ:END -->
+
+    <p class="disclaimer">本工具為參數化情境模擬，數據採 2026 年 12 月 28 日查證之公開市場定價、台電累進電價與外包行情，僅供教育與採購前試算參考，不構成投資建議。硬體與雲端費率變動頻繁，請以官方最新公告為準。</p>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>© 2026 複利行動家 陳證安 ｜ <a href="/about/">關於我</a> ｜ <a href="/tools/">全部 AI 實戰工具</a> ｜ <a href="https://doi.org/10.5281/zenodo.25708385" target="_blank" rel="noopener">Zenodo 論文</a> ｜ <a href="https://doi.org/10.5281/zenodo.25708387" target="_blank" rel="noopener">Zenodo 開源程式集</a></div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-lg text-sm font-semibold flex items-center gap-2.5">
+      <span class="text-emerald-400 font-bold">✓</span>
+      <span id="toastText">已複製試算摘要至剪貼簿！</span>
+    </div>
+  </div>
+
+  <script>
+    function fmtNT(num) {
+      const rounded = Math.round(num);
+      const sign = rounded < 0 ? '-' : '';
+      return sign + 'NT$' + Math.abs(rounded).toLocaleString('en-US');
+    }
+
+    const els = {
+      workstationInput: document.getElementById('workstationInput'),
+      workstationSlider: document.getElementById('workstationSlider'),
+      laptopInput: document.getElementById('laptopInput'),
+      laptopSlider: document.getElementById('laptopSlider'),
+      deductCheckbox: document.getElementById('deductCheckbox'),
+      deductAmountWrap: document.getElementById('deductAmountWrap'),
+      deductAmountInput: document.getElementById('deductAmountInput'),
+      residualInput: document.getElementById('residualInput'),
+      residualSlider: document.getElementById('residualSlider'),
+      elecInput: document.getElementById('elecInput'),
+      elecSlider: document.getElementById('elecSlider'),
+      utilInput: document.getElementById('utilInput'),
+      utilSlider: document.getElementById('utilSlider'),
+
+      cloudInput: document.getElementById('cloudInput'),
+      cloudSlider: document.getElementById('cloudSlider'),
+      shortCountInput: document.getElementById('shortCountInput'),
+      shortCountSlider: document.getElementById('shortCountSlider'),
+      shortPriceInput: document.getElementById('shortPriceInput'),
+      longCountInput: document.getElementById('longCountInput'),
+      longCountSlider: document.getElementById('longCountSlider'),
+      longPriceInput: document.getElementById('longPriceInput'),
+      articleCountInput: document.getElementById('articleCountInput'),
+      articleCountSlider: document.getElementById('articleCountSlider'),
+      articlePriceInput: document.getElementById('articlePriceInput'),
+      hoursInput: document.getElementById('hoursInput'),
+      hoursSlider: document.getElementById('hoursSlider'),
+      hourlyRateInput: document.getElementById('hourlyRateInput'),
+
+      shortSubtotal: document.getElementById('shortSubtotal'),
+      longSubtotal: document.getElementById('longSubtotal'),
+      articleSubtotal: document.getElementById('articleSubtotal'),
+      hoursSubtotal: document.getElementById('hoursSubtotal'),
+
+      kpiBreakEven: document.getElementById('kpiBreakEven'),
+      kpiBreakEvenSub: document.getElementById('kpiBreakEvenSub'),
+      kpiStatusBadge: document.getElementById('kpiStatusBadge'),
+      kpiMonthlyValue: document.getElementById('kpiMonthlyValue'),
+      kpiMonthlyNetSub: document.getElementById('kpiMonthlyNetSub'),
+      kpiYear1Threshold: document.getElementById('kpiYear1Threshold'),
+      kpiYear1TotalSub: document.getElementById('kpiYear1TotalSub'),
+      kpiAchieveRateBadge: document.getElementById('kpiAchieveRateBadge'),
+      kpiYear3Profit: document.getElementById('kpiYear3Profit'),
+      kpiRoiBadge: document.getElementById('kpiRoiBadge'),
+
+      gapBanner: document.getElementById('gapBanner'),
+      gapIcon: document.getElementById('gapIcon'),
+      gapTitle: document.getElementById('gapTitle'),
+      gapMessage: document.getElementById('gapMessage'),
+    };
+
+    function bindPair(inputEl, sliderEl) {
+      inputEl.addEventListener('input', () => {
+        const val = parseFloat(inputEl.value);
+        if (!isNaN(val)) {
+          sliderEl.value = Math.min(Math.max(val, parseFloat(sliderEl.min)), parseFloat(sliderEl.max));
+        }
+        recalculate();
+      });
+      sliderEl.addEventListener('input', () => {
+        inputEl.value = sliderEl.value;
+        recalculate();
+      });
+    }
+
+    bindPair(els.workstationInput, els.workstationSlider);
+    bindPair(els.laptopInput, els.laptopSlider);
+    bindPair(els.residualInput, els.residualSlider);
+    bindPair(els.elecInput, els.elecSlider);
+    bindPair(els.utilInput, els.utilSlider);
+    bindPair(els.cloudInput, els.cloudSlider);
+    bindPair(els.shortCountInput, els.shortCountSlider);
+    bindPair(els.longCountInput, els.longCountSlider);
+    bindPair(els.articleCountInput, els.articleCountSlider);
+    bindPair(els.hoursInput, els.hoursSlider);
+
+    [
+      els.deductAmountInput,
+      els.shortPriceInput,
+      els.longPriceInput,
+      els.articlePriceInput,
+      els.hourlyRateInput
+    ].forEach(el => el.addEventListener('input', recalculate));
+
+    els.deductCheckbox.addEventListener('change', () => {
+      els.deductAmountWrap.classList.toggle('hidden', !els.deductCheckbox.checked);
+      recalculate();
+    });
+
+    const presets = {
+      appleStrict: {
+        workstation: 186400, laptop: 183900, deduct: false, deductAmt: 50000, residual: 0, elec: 185,
+        util: 100, cloud: 5000, shortCount: 10, shortPrice: 1500, longCount: 0, longPrice: 5000,
+        articleCount: 4, articlePrice: 2000, hours: 3.5, hourlyRate: 1000
+      },
+      applePractical: {
+        workstation: 186400, laptop: 183900, deduct: true, deductAmt: 50000, residual: 30, elec: 185,
+        util: 100, cloud: 5000, shortCount: 10, shortPrice: 1500, longCount: 0, longPrice: 5000,
+        articleCount: 4, articlePrice: 2000, hours: 3.5, hourlyRate: 1000
+      },
+      nvidiaStrict: {
+        workstation: 297000, laptop: 127183, deduct: false, deductAmt: 50000, residual: 0, elec: 531,
+        util: 100, cloud: 5000, shortCount: 10, shortPrice: 1500, longCount: 0, longPrice: 5000,
+        articleCount: 4, articlePrice: 2000, hours: 3.5, hourlyRate: 1000
+      },
+      default: {
+        workstation: 220000, laptop: 140000, deduct: false, deductAmt: 50000, residual: 0, elec: 185,
+        util: 100, cloud: 5000, shortCount: 10, shortPrice: 1500, longCount: 0, longPrice: 5000,
+        articleCount: 4, articlePrice: 2000, hours: 3.5, hourlyRate: 1000
+      },
+      videoFactory: {
+        workstation: 220000, laptop: 140000, deduct: true, deductAmt: 50000, residual: 30, elec: 531,
+        util: 100, cloud: 8000, shortCount: 15, shortPrice: 1500, longCount: 2, longPrice: 5000,
+        articleCount: 6, articlePrice: 2000, hours: 6.0, hourlyRate: 1000
+      },
+      lightChat: {
+        workstation: 220000, laptop: 140000, deduct: false, deductAmt: 50000, residual: 0, elec: 185,
+        util: 100, cloud: 1500, shortCount: 0, shortPrice: 1500, longCount: 0, longPrice: 5000,
+        articleCount: 0, articlePrice: 2000, hours: 0, hourlyRate: 1000
+      }
+    };
+
+    function applyPreset(key) {
+      const p = presets[key];
+      if (!p) return;
+      els.workstationInput.value = els.workstationSlider.value = p.workstation;
+      els.laptopInput.value = els.laptopSlider.value = p.laptop;
+      els.deductCheckbox.checked = p.deduct;
+      els.deductAmountWrap.classList.toggle('hidden', !p.deduct);
+      els.deductAmountInput.value = p.deductAmt;
+      els.residualInput.value = els.residualSlider.value = p.residual;
+      els.elecInput.value = els.elecSlider.value = p.elec;
+      els.utilInput.value = els.utilSlider.value = p.util;
+
+      els.cloudInput.value = els.cloudSlider.value = p.cloud;
+      els.shortCountInput.value = els.shortCountSlider.value = p.shortCount;
+      els.shortPriceInput.value = p.shortPrice;
+      els.longCountInput.value = els.longCountSlider.value = p.longCount;
+      els.longPriceInput.value = p.longPrice;
+      els.articleCountInput.value = els.articleCountSlider.value = p.articleCount;
+      els.articlePriceInput.value = p.articlePrice;
+      els.hoursInput.value = els.hoursSlider.value = p.hours;
+      els.hourlyRateInput.value = p.hourlyRate;
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        const active = btn.dataset.preset === key;
+        if (btn.dataset.preset === 'lightChat') {
+          btn.className = active
+            ? 'preset-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700 transition shadow-sm cursor-pointer'
+            : 'preset-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-rose-700 border border-rose-200 hover:bg-rose-50 transition shadow-sm cursor-pointer';
+        } else {
+          btn.className = active
+            ? 'preset-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition shadow-sm cursor-pointer'
+            : 'preset-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition shadow-sm cursor-pointer';
+        }
+      });
+
+      recalculate();
+      showToast('已套用情境參數');
+    }
+
+    let cumulativeChart = null;
+    let breakdownChart = null;
+
+    function initCharts() {
+      const ctx1 = document.getElementById('cumulativeChart').getContext('2d');
+      cumulativeChart = new Chart(ctx1, {
+        type: 'line',
+        data: {
+          labels: Array.from({ length: 37 }, (_, i) => `第 ${i} 月`),
+          datasets: [
+            {
+              label: '累計總投入成本（含電費）',
+              data: [],
+              borderColor: '#64748b',
+              backgroundColor: 'rgba(100, 116, 139, 0.08)',
+              borderWidth: 2.5,
+              borderDash: [6, 4],
+              pointRadius: 0,
+              pointHoverRadius: 5,
+              tension: 0.1,
+              fill: false
+            },
+            {
+              label: '累計創造總價值',
+              data: [],
+              borderColor: '#4f46e5',
+              backgroundColor: 'rgba(79, 70, 229, 0.10)',
+              borderWidth: 3,
+              pointRadius: 0,
+              pointHoverRadius: 6,
+              tension: 0.1,
+              fill: true
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              position: 'top',
+              labels: { font: { family: 'Inter, Noto Sans TC', size: 13, weight: '600' }, usePointStyle: true }
+            },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: ${fmtNT(ctx.parsed.y)}`
+              }
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { maxTicksLimit: 7, font: { size: 12 } } },
+            y: {
+              beginAtZero: true,
+              grid: { color: '#f1f5f9' },
+              ticks: { font: { size: 12 }, callback: (val) => 'NT$' + (val / 10000).toFixed(0) + '萬' }
+            }
+          }
+        }
+      });
+
+      const ctx2 = document.getElementById('breakdownChart').getContext('2d');
+      breakdownChart = new Chart(ctx2, {
+        type: 'bar',
+        data: {
+          labels: ['雲端省費', '9:16 短影音', '16:9 長影片', '深度長文', '省下工時'],
+          datasets: [{
+            label: '每月創造價值',
+            data: [0, 0, 0, 0, 0],
+            backgroundColor: ['#6366f1', '#10b981', '#0ea5e9', '#f59e0b', '#8b5cf6'],
+            borderRadius: 8,
+            barThickness: 26
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const val = ctx.parsed.x;
+                  const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
+                  const pct = total > 0 ? ((val / total) * 100).toFixed(1) : '0.0';
+                  return `${fmtNT(val)} (${pct}%)`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              grid: { color: '#f1f5f9' },
+              ticks: { font: { size: 12 }, callback: (val) => 'NT$' + val.toLocaleString('en-US') }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { font: { family: 'Inter, Noto Sans TC', size: 13, weight: '600' } }
+            }
+          }
+        }
+      });
+    }
+
+    let latestCalc = {};
+
+    function recalculate() {
+      const workstation = Math.max(0, parseFloat(els.workstationInput.value) || 0);
+      const laptop = Math.max(0, parseFloat(els.laptopInput.value) || 0);
+      const isDeduct = els.deductCheckbox.checked;
+      const deductAmt = isDeduct ? Math.max(0, parseFloat(els.deductAmountInput.value) || 0) : 0;
+      const residualRate = Math.min(50, Math.max(0, parseFloat(els.residualInput.value) || 0));
+      const monthlyElec = Math.max(0, parseFloat(els.elecInput.value) || 0);
+      const utilPct = Math.min(100, Math.max(0, parseFloat(els.utilInput.value) || 0));
+      const util = utilPct / 100;
+
+      const cloudSave = Math.max(0, parseFloat(els.cloudInput.value) || 0);
+      const shortCount = Math.max(0, parseFloat(els.shortCountInput.value) || 0);
+      const shortPrice = Math.max(0, parseFloat(els.shortPriceInput.value) || 0);
+      const longCount = Math.max(0, parseFloat(els.longCountInput.value) || 0);
+      const longPrice = Math.max(0, parseFloat(els.longPriceInput.value) || 0);
+      const articleCount = Math.max(0, parseFloat(els.articleCountInput.value) || 0);
+      const articlePrice = Math.max(0, parseFloat(els.articlePriceInput.value) || 0);
+      const savedHours = Math.max(0, parseFloat(els.hoursInput.value) || 0);
+      const hourlyRate = Math.max(0, parseFloat(els.hourlyRateInput.value) || 0);
+
+      const shortVal = shortCount * shortPrice * util;
+      const longVal = longCount * longPrice * util;
+      const articleVal = articleCount * articlePrice * util;
+      const hoursVal = savedHours * hourlyRate * util;
+
+      els.shortSubtotal.textContent = `${fmtNT(shortVal)}／月`;
+      els.longSubtotal.textContent = `${fmtNT(longVal)}／月`;
+      els.articleSubtotal.textContent = `${fmtNT(articleVal)}／月`;
+      els.hoursSubtotal.textContent = `${fmtNT(hoursVal)}／月`;
+
+      const netHardware = Math.max(0, (workstation + laptop - deductAmt) * (1 - residualRate / 100));
+      const year1TotalCost = netHardware + (monthlyElec * 12);
+      const monthlyTotalValue = cloudSave + shortVal + longVal + articleVal + hoursVal;
+      const monthlyNetBenefit = monthlyTotalValue - monthlyElec;
+      const breakEvenMonths = monthlyNetBenefit > 0 ? (netHardware / monthlyNetBenefit) : Infinity;
+      const year1Threshold = year1TotalCost / 12;
+      const year3NetProfit = (monthlyNetBenefit * 36) - netHardware;
+      const year3ROI = netHardware > 0 ? (year3NetProfit / netHardware) * 100 : 0;
+      const achieveRate = year1Threshold > 0 ? (monthlyTotalValue / year1Threshold) * 100 : 100;
+
+      latestCalc = {
+        workstation, laptop, isDeduct, deductAmt, residualRate, monthlyElec, utilPct,
+        netHardware, year1TotalCost, monthlyTotalValue, monthlyNetBenefit,
+        breakEvenMonths, year1Threshold, year3NetProfit, year3ROI,
+        cloudSave, shortCount, shortVal, longCount, longVal, articleCount, articleVal, savedHours, hourlyRate, hoursVal
+      };
+
+      if (!isFinite(breakEvenMonths)) {
+        els.kpiBreakEven.textContent = '無法回本';
+        els.kpiStatusBadge.textContent = '入不敷出';
+        els.kpiStatusBadge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800';
+      } else {
+        els.kpiBreakEven.textContent = `${breakEvenMonths.toFixed(1)} 個月`;
+        if (breakEvenMonths <= 12) {
+          els.kpiStatusBadge.textContent = '1 年內達標';
+          els.kpiStatusBadge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+        } else if (breakEvenMonths <= 36) {
+          els.kpiStatusBadge.textContent = '3 年折舊內';
+          els.kpiStatusBadge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+        } else {
+          els.kpiStatusBadge.textContent = '超過 3 年折舊';
+          els.kpiStatusBadge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800';
+        }
+      }
+      els.kpiBreakEvenSub.textContent = `淨硬體投入 ${fmtNT(netHardware)}`;
+
+      els.kpiMonthlyValue.textContent = fmtNT(monthlyTotalValue);
+      els.kpiMonthlyNetSub.textContent = `扣電費後淨效益 ${fmtNT(monthlyNetBenefit)}／月`;
+
+      els.kpiYear1Threshold.textContent = fmtNT(year1Threshold);
+      els.kpiYear1TotalSub.textContent = `1 年總成本（含電費）${fmtNT(year1TotalCost)}`;
+      els.kpiAchieveRateBadge.textContent = `達標率 ${achieveRate.toFixed(1)}%`;
+      els.kpiAchieveRateBadge.className = achieveRate >= 100
+        ? 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 tabular-nums'
+        : 'px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 tabular-nums';
+
+      const profitPrefix = year3NetProfit > 0 ? '+' : '';
+      els.kpiYear3Profit.textContent = profitPrefix + fmtNT(year3NetProfit);
+      els.kpiYear3Profit.className = `text-3xl sm:text-4xl font-extrabold tabular-nums ${year3NetProfit >= 0 ? 'text-emerald-600' : 'text-rose-600'}`;
+      const roiPrefix = year3ROI > 0 ? '+' : '';
+      els.kpiRoiBadge.textContent = `ROI ${roiPrefix}${year3ROI.toFixed(1)}%`;
+      els.kpiRoiBadge.className = `px-2.5 py-1 rounded-full text-xs font-bold tabular-nums ${year3ROI >= 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}`;
+
+      if (breakEvenMonths <= 12) {
+        els.gapBanner.className = 'rounded-2xl p-5 sm:p-6 border bg-emerald-50 border-emerald-200 transition-colors';
+        els.gapIcon.className = 'flex-shrink-0 w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-lg';
+        els.gapIcon.textContent = '✓';
+        els.gapTitle.className = 'text-lg sm:text-xl font-bold text-emerald-900';
+        els.gapTitle.textContent = '已達成 1 年內回本目標！';
+        els.gapMessage.className = 'text-base text-emerald-800 leading-relaxed';
+        els.gapMessage.innerHTML = `在 <strong>${utilPct}% 稼動率</strong>下，約 <strong class="tabular-nums">${breakEvenMonths.toFixed(1)} 個月</strong>即可全額打平硬體與電費，第 2 年起每月預估淨賺 <strong class="tabular-nums">${fmtNT(monthlyNetBenefit)}</strong>。`;
+      } else if (breakEvenMonths <= 36) {
+        const gap = Math.max(0, year1Threshold - monthlyTotalValue);
+        const refShortPrice = shortPrice > 0 ? shortPrice : 1500;
+        const refHourlyRate = hourlyRate > 0 ? hourlyRate : 1000;
+        const extraShorts = Math.ceil(gap / refShortPrice);
+        const extraWeeklyHours = (gap / refHourlyRate / 4.33).toFixed(1);
+
+        els.gapBanner.className = 'rounded-2xl p-5 sm:p-6 border bg-amber-50 border-amber-200 transition-colors';
+        els.gapIcon.className = 'flex-shrink-0 w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center font-bold text-lg';
+        els.gapIcon.textContent = '!';
+        els.gapTitle.className = 'text-lg sm:text-xl font-bold text-amber-900';
+        els.gapTitle.textContent = `3 年內可回本（${breakEvenMonths.toFixed(1)} 個月），距離 1 年達標每月還差 ${fmtNT(gap)}`;
+        els.gapMessage.className = 'text-base text-amber-900 leading-relaxed';
+        els.gapMessage.innerHTML = `若想壓縮至 12 個月內回本，可提高管線稼動率，或每月多產出約 <strong class="tabular-nums">${extraShorts} 支</strong> 9:16 短影音（單支 ${fmtNT(refShortPrice)}），或每週多省下 <strong class="tabular-nums">${extraWeeklyHours} 小時</strong>工時。`;
+      } else {
+        const yearsStr = isFinite(breakEvenMonths) ? `${(breakEvenMonths / 12).toFixed(1)} 年` : '永不回本';
+        els.gapBanner.className = 'rounded-2xl p-5 sm:p-6 border bg-rose-50 border-rose-200 transition-colors';
+        els.gapIcon.className = 'flex-shrink-0 w-10 h-10 rounded-xl bg-rose-600 text-white flex items-center justify-center font-bold text-lg';
+        els.gapIcon.textContent = '×';
+        els.gapTitle.className = 'text-lg sm:text-xl font-bold text-rose-900';
+        els.gapTitle.textContent = `超過 3 年硬體折舊上限（約 ${yearsStr}）——建議留在雲端`;
+        els.gapMessage.className = 'text-base text-rose-800 leading-relaxed';
+        els.gapMessage.innerHTML = `依目前稼動率（${utilPct}%）與產出配置，硬體在回本前即面臨世代折舊；除非建立穩定的夜間自動化排程將稼動率拉升至 20%–30% 以上，否則直接訂閱雲端方案更具效益。`;
+      }
+
+      if (cumulativeChart && breakdownChart) {
+        const costSeries = [];
+        const valSeries = [];
+        for (let m = 0; m <= 36; m++) {
+          costSeries.push(netHardware + monthlyElec * m);
+          valSeries.push(monthlyTotalValue * m);
+        }
+        cumulativeChart.data.datasets[0].data = costSeries;
+        cumulativeChart.data.datasets[1].data = valSeries;
+        cumulativeChart.update('none');
+
+        breakdownChart.data.datasets[0].data = [cloudSave, shortVal, longVal, articleVal, hoursVal];
+        breakdownChart.update('none');
+      }
+    }
+
+    function copySummary() {
+      const c = latestCalc;
+      const beText = isFinite(c.breakEvenMonths) ? `${c.breakEvenMonths.toFixed(1)} 個月` : '無法回本';
+      const summary = [
+        '【地端 AI 雙機配置 ROI 試算摘要】',
+        '工具網址：https://gogobrian888.github.io/tools/local-ai-roi/',
+        '論文 DOI：https://doi.org/10.5281/zenodo.25708385',
+        `• 128GB 工作站：${fmtNT(c.workstation)}`,
+        `• 64GB 筆電：${fmtNT(c.laptop)}${c.isDeduct ? `（扣除剛需 ${fmtNT(c.deductAmt)}）` : '（全額攤提）'}`,
+        `• 3 年後二手殘值率：${c.residualRate}%`,
+        `• 淨硬體投入成本：${fmtNT(c.netHardware)}`,
+        `• 雙機每月電費：${fmtNT(c.monthlyElec)}`,
+        `• 自動化管線稼動率：${c.utilPct}%`,
+        '---',
+        `• 每月創造總價值：${fmtNT(c.monthlyTotalValue)}（扣電費後淨效益 ${fmtNT(c.monthlyNetBenefit)}）`,
+        `  - 省下雲端／API 費：${fmtNT(c.cloudSave)}`,
+        `  - 9:16 短影音：${c.shortCount} 支（${fmtNT(c.shortVal)}）`,
+        `  - 16:9 長影片：${c.longCount} 支（${fmtNT(c.longVal)}）`,
+        `  - 深度長文／報告：${c.articleCount} 篇（${fmtNT(c.articleVal)}）`,
+        `  - 省下重複工時：${c.savedHours} 小時 × ${fmtNT(c.hourlyRate)}（${fmtNT(c.hoursVal)}）`,
+        '---',
+        `• 1 年回本每月門檻：${fmtNT(c.year1Threshold)}`,
+        `• 預估回本時間：${beText}`,
+        `• 3 年累計淨損益：${c.year3NetProfit > 0 ? '+' : ''}${fmtNT(c.year3NetProfit)}（ROI ${c.year3ROI > 0 ? '+' : ''}${c.year3ROI.toFixed(1)}%）`
+      ].join('\n');
+
+      const textarea = document.createElement('textarea');
+      textarea.value = summary;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製試算摘要至剪貼簿！');
+      } catch (err) {
+        showToast('複製失敗，請手動選取文字');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2400);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initCharts();
+      recalculate();
+    });
+  </script>
+</body>
+</html>
