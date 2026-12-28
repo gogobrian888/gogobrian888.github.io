@@ -881,7 +881,7 @@ function updateHomepageJsonLd(papers) {
         "@id": `${SITE}/#person`,
         name: "陳證安",
         alternateName: ["複利行動家 陳證安", "複利行動家 Brian", "Cheng-An Chen", "Brian Chen", "Chen, Cheng-An", "Chen, C.-A."],
-        jobTitle: "複利行動家 / 跨界系統架構師",
+        jobTitle: "複利行動家 / 獨立研究者",
         url: `${SITE}/`,
         email: "mailto:gogobrian888@gmail.com",
         identifier: {
