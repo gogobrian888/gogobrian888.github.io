@@ -1023,7 +1023,7 @@
               <AIAdvicePage states={allStates} chartData={chartData} />
             )}
 
-            {/* 底部免責聲明與官方 LINE 連結 (全局保留) */}
+            {/* 底部免責聲明與合作邀約連結 (全局保留) */}
             <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col md:flex-row items-center justify-between gap-6 mt-8">
               <div className="text-sm text-gray-500 leading-relaxed flex-1">
                 <p className="font-bold text-gray-700 mb-1 flex items-center gap-1">
@@ -1034,17 +1034,12 @@
               </div>
               <div className="flex-shrink-0 w-full md:w-auto mt-4 md:mt-0">
                 <a
-                  href="https://line.me/R/ti/p/@537mgkev" 
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 px-6 py-3 bg-[#06C755] hover:bg-[#05b34c] text-white font-bold rounded-xl transition-colors shadow-sm w-full md:w-auto"
+                  href="/contact/"
+                  className="flex items-center justify-center gap-2 px-6 py-3 bg-[#0f766e] hover:bg-[#115e59] text-white font-bold rounded-xl transition-colors shadow-sm w-full md:w-auto"
                 >
-                  <svg viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6">
-                    <path d="M24 10.304c0-5.369-5.383-9.738-12-9.738-6.616 0-12 4.369-12 9.738 0 4.814 4.269 8.846 10.036 9.608.391.084.922.258 1.057.592.122.303.079.778.039 1.085l-.171 1.027c-.053.303-.242 1.186 1.039.647 1.281-.54 6.911-4.069 9.428-6.967 1.739-1.907 2.572-3.843 2.572-5.992z"/>
-                  </svg>
-                  預約一對一深度健檢
+                  前往合作邀約 →
                 </a>
-                <p className="text-xs text-gray-400 text-center mt-2">量身打造落地 7 步閉環戰略</p>
+                <p className="text-xs text-gray-400 text-center mt-2">有任何合作或交流想法，歡迎透過 Email 聯繫</p>
               </div>
             </div>
 
@@ -1090,8 +1085,13 @@
     </section>
     <!-- GEO-FAQ:END -->
   <footer class="site-footer">
-    <div class="site-footer-inner">
-      <div>© 2026 複利行動家 陳證安 ｜ <a href="/about/">關於我</a> ・ 原文遷自 GO GO BRIAN Google Sites</div>
+    <div class="site-footer-inner footer-clean">
+      <div>© 2026 複利行動家 陳證安 <span hidden aria-hidden="true" style="display:none">｜ <a href="/sitemap.xml">sitemap.xml</a> ｜ <a href="/llms.txt">llms.txt</a> ｜ <a href="/llms-full.txt">llms-full.txt</a></span></div>
+      <div class="footer-links">
+        <a href="/about/">關於我</a>
+        <a href="/contact/">合作邀約</a>
+        <a href="https://orcid.org/0009-0001-7776-8742" target="_blank" rel="noopener">ORCID</a>
+      </div>
     </div>
   </footer>
 </body>

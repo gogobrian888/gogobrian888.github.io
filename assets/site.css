@@ -87,19 +87,6 @@ a:hover { color: var(--sea); }
   background: #e7f3f1;
   color: var(--teal);
 }
-.site-nav a.nav-cta {
-  border: 1px solid rgba(15, 118, 110, 0.35);
-  background: rgba(15, 118, 110, 0.06);
-  color: var(--teal);
-  font-weight: 700;
-  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
-}
-.site-nav a.nav-cta:hover,
-.site-nav a.nav-cta[aria-current="page"] {
-  background: var(--teal);
-  border-color: var(--teal);
-  color: #ffffff;
-}
 
 .wrap {
   max-width: var(--wide);
@@ -1533,13 +1520,19 @@ pre, .prose pre {
 }
 .form-step-head {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 14px;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
 }
 .form-step-head h2 {
   margin: 0;
   font-size: 1.2rem;
+}
+.form-step-head p {
+  margin: 4px 0 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.6;
 }
 .step-badge {
   display: inline-flex;
@@ -1547,6 +1540,7 @@ pre, .prose pre {
   justify-content: center;
   width: 28px;
   height: 28px;
+  margin-top: 2px;
   border-radius: 999px;
   background: var(--teal);
   color: #ffffff;

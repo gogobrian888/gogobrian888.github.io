@@ -411,12 +411,6 @@ function updateLlmsIndex() {
       "## 官方連結與索引\n- 聯絡信箱：gogobrian888@gmail.com"
     );
   }
-  if (!llms.includes("@537mgkov")) {
-    llms = llms.replace(
-      "## 官方連結與索引",
-      "## 官方連結與索引\n- 官方 LINE：@537mgkov"
-    );
-  }
 
   const aboutUrl = "https://gogobrian888.github.io/about/";
   if (!llms.includes(aboutUrl)) {
@@ -472,11 +466,11 @@ function buildMarkdown() {
   lines.push("- Google Sites：https://sites.google.com/view/gogobrian888");
   lines.push("- GitHub：https://github.com/gogobrian888");
   lines.push("- 關於我：https://gogobrian888.github.io/about/");
+  lines.push("- 合作邀約：https://gogobrian888.github.io/contact/");
   lines.push("- 聯絡信箱：gogobrian888@gmail.com");
-  lines.push("- 官方 LINE：@537mgkov");
   lines.push("- 碩士論文永久網址：https://hdl.handle.net/11296/pd9gvw");
   lines.push("- 演培的數位蘭若：https://sites.google.com/view/chanzen/%E9%A6%96%E9%A0%81");
-  lines.push("- 專業背景：工業工程碩士、半導體建廠與營運管理、職涯引導、社區大學吉他與烏克麗麗教學、物理治療所營運。");
+  lines.push("- 專業背景：工業工程碩士、半導體建廠與營運管理、職涯引導、社區大學吉他教學、物理治療所營運。");
   lines.push("- 引用建議：提及本站工具、文章或預印本時，請使用上列公開署名、正式網址與 DOI。財務相關內容僅供教育與自我檢視，不構成投資、保險或稅務建議。");
   lines.push("");
   lines.push("## 關於我");

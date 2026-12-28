@@ -150,7 +150,7 @@ ${JSON.stringify(jsonLd, null, 2)}
         <a href="/articles/" aria-current="page">專欄文章</a>
         <a href="/papers/">研究發表</a>
         <a href="/about/">關於我</a>
-        <a class="nav-cta" href="/contact/">合作邀約</a>
+        <a href="/contact/">合作邀約</a>
       </nav>
     </div>
   </header>
@@ -179,10 +179,13 @@ ${paras || `        <p>${escapeHtml(desc)}</p>`}
   </main>
 
   <footer class="site-footer">
-    <div class="site-footer-inner">
-      <div>© 2026 複利行動家 陳證安 ｜ <a href="/about/">關於我</a></div>
-      <div>原文首發於方格子 Vocus《AI 複利進行曲》</div>
-      <div>聯絡信箱：<a href="mailto:gogobrian888@gmail.com">gogobrian888@gmail.com</a></div>
+    <div class="site-footer-inner footer-clean">
+      <div>© 2026 複利行動家 陳證安</div>
+      <div class="footer-links">
+        <a href="/about/">關於我</a>
+        <a href="/contact/">合作邀約</a>
+        <a href="https://orcid.org/0009-0001-7776-8742" target="_blank" rel="noopener">ORCID</a>
+      </div>
     </div>
   </footer>
   <script src="/assets/site.js"></script>

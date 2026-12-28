@@ -335,7 +335,7 @@ function chrome(current) {
         ${item("/articles/", "專欄文章", "articles")}
         ${item("/papers/", "研究發表", "papers")}
         ${item("/about/", "關於我", "about")}
-        <a class="nav-cta" href="/contact/"${current === "contact" ? ' aria-current="page"' : ""}>合作邀約</a>
+        ${item("/contact/", "合作邀約", "contact")}
       </nav>
     </div>
   </header>`;
@@ -807,7 +807,7 @@ function updateLlms(papers) {
     `- [專欄文章](${SITE}/articles/)：《AI 複利進行曲》深讀長文與系統框架。`,
     `- [研究發表典藏](${SITE}/papers/)：ORCID 與 Zenodo 公開預印本典藏。`,
     `- [關於我](${SITE}/about/)：作者身分、學經歷與官方平台驗證頁。`,
-    `- [合作邀約](${SITE}/contact/)：1 分鐘互動式合作邀約問卷（演講、企業內訓、顧問諮詢與跨界合作）。`,
+    `- [合作邀約](${SITE}/contact/)：1 分鐘互動式合作邀約問卷，快速整理摘要並透過 Email 聯繫。`,
   ];
   for (const line of extraLinks) {
     if (!llms.includes(line)) {
@@ -911,7 +911,7 @@ function updateHomepageJsonLd(papers) {
           "資產配置與量化複利系統",
           "工業工程與營運標準化",
           "物理治療所營運管理",
-          "吉他與烏克麗麗教學",
+          "吉他教學",
           "人文藝術推廣",
         ],
       },
