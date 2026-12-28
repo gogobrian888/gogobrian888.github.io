@@ -29,11 +29,13 @@
   });
 
   const search = document.querySelector("[data-paper-search]");
+  const typeTabs = document.querySelectorAll("[data-paper-type-filter]");
   const tabs = document.querySelectorAll("[data-paper-filter]");
   const cards = document.querySelectorAll("[data-paper-card]");
   const empty = document.querySelector("[data-paper-empty]");
   if (!cards.length) return;
 
+  let activeType = "all";
   let active = "all";
   function apply() {
     const q = (search && search.value || "").trim().toLowerCase();
@@ -41,17 +43,28 @@
     cards.forEach(function (card) {
       const hay = (card.getAttribute("data-search") || "").toLowerCase();
       const cat = card.getAttribute("data-category") || "";
+      const wtype = card.getAttribute("data-type") || "";
+      const matchType = activeType === "all" || wtype === activeType;
       const matchCat = active === "all" || cat === active;
       const matchQ = !q || hay.includes(q);
-      const visible = matchCat && matchQ;
+      const visible = matchType && matchCat && matchQ;
       card.hidden = !visible;
       if (visible) shown += 1;
     });
     if (empty) empty.hidden = shown !== 0;
     const count = document.querySelector("[data-paper-count]");
-    if (count) count.textContent = "目前顯示 " + shown + " 篇。";
+    if (count) count.textContent = "目前顯示 " + shown + " 筆公開研究成果。";
   }
   if (search) search.addEventListener("input", apply);
+  typeTabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      activeType = tab.getAttribute("data-paper-type-filter") || "all";
+      typeTabs.forEach(function (other) {
+        other.setAttribute("aria-pressed", other === tab ? "true" : "false");
+      });
+      apply();
+    });
+  });
   tabs.forEach(function (tab) {
     tab.addEventListener("click", function () {
       active = tab.getAttribute("data-paper-filter") || "all";

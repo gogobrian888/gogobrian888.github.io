@@ -195,43 +195,71 @@ function doiList(externalIds) {
   return (externalIds?.["external-id"] || []).filter((item) => item["external-id-type"] === "doi");
 }
 
+const WORK_TYPES = [
+  "論文與預印本",
+  "研究簡報與海報",
+  "公開資料集",
+  "開源研究工具",
+];
+
 function zenodoIdFromDoi(doi) {
   const match = String(doi || "").match(/zenodo\.(\d+)/i);
   return match ? match[1] : null;
 }
 
-function isGenericOrcidType(type) {
-  if (!type) return true;
-  return ["other", "undefined", "work", "publication"].includes(String(type).toLowerCase());
+function slugFromDoi(doi) {
+  const z = zenodoIdFromDoi(doi);
+  if (z) return z;
+  const ssrn = String(doi || "").match(/ssrn\.(\d+)/i);
+  if (ssrn) return `ssrn-${ssrn[1]}`;
+  return String(doi || "")
+    .replace(/^https?:\/\/doi\.org\//i, "")
+    .replace(/[^a-zA-Z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .toLowerCase();
 }
 
-function isZenodoPreprint(resourceType) {
-  if (!resourceType) return false;
-  const subtype = String(resourceType.subtype || "").toLowerCase();
-  const title = String(resourceType.title || "").toLowerCase();
-  const type = String(resourceType.type || "").toLowerCase();
-  return subtype === "preprint" || title === "preprint" || (type === "publication" && title.includes("preprint"));
+function publisherFromDoi(doi) {
+  const lower = String(doi || "").toLowerCase();
+  if (lower.includes("zenodo.")) return "Zenodo";
+  if (lower.includes("ssrn.")) return "SSRN";
+  return "ORCID";
 }
 
-function isPreprintRecord({ orcidType, zenodoType }) {
-  const normalized = String(orcidType || "").toLowerCase();
-  if (normalized === "preprint") return true;
-  if (normalized && !isGenericOrcidType(normalized)) return false;
-  return isZenodoPreprint(zenodoType);
+function classifyWorkType(orcidType, zenodoType) {
+  const o = String(orcidType || "").toLowerCase();
+  const z = `${zenodoType?.type || ""} ${zenodoType?.subtype || ""} ${zenodoType?.title || ""}`.toLowerCase();
+  const combined = `${o} ${z}`;
+  if (/software/.test(combined)) {
+    return { group: "開源研究工具", badge: "Software", schemaType: "SoftwareSourceCode", bibType: "software" };
+  }
+  if (/data-set|dataset/.test(combined)) {
+    return { group: "公開資料集", badge: "Dataset", schemaType: "Dataset", bibType: "dataset" };
+  }
+  if (/poster/.test(combined)) {
+    return { group: "研究簡報與海報", badge: "Poster", schemaType: "CreativeWork", bibType: "misc" };
+  }
+  if (/presentation/.test(combined)) {
+    return { group: "研究簡報與海報", badge: "Presentation", schemaType: "PresentationDigitalDocument", bibType: "misc" };
+  }
+  if (/working-paper|working paper/.test(combined)) {
+    return { group: "論文與預印本", badge: "Working Paper", schemaType: "ScholarlyArticle", bibType: "article" };
+  }
+  return { group: "論文與預印本", badge: "Preprint", schemaType: "ScholarlyArticle", bibType: "article" };
 }
 
 function categorize(title, description) {
   const text = `${title} ${description}`.toLowerCase();
-  if (/zero-trust|de-identification|privacy|隱私|去識別|multilingual llm|cross-lingual legal|prompt constraint|lexical drift|local ai|vram|on-premises|dual-machine/.test(text)) {
+  if (/zero-trust|de-identification|privacy|隱私|去識別|multilingual llm|cross-lingual legal|prompt constraint|lexical drift|local ai|vram|on-premises|dual-machine|do ai systems dream|sleep-like replay|ai-dream-replay|bilingual cognitive routing|bcrp|雙語認知路由|edge llm/.test(text)) {
     return "AI 系統與隱私";
   }
-  if (/九玄|jiu-xuan|jxf-|關注點分離|多系統傳統決策架構/.test(text)) {
+  if (/九玄|jiu-xuan|jxf-|關注點分離|多系統傳統決策架構|非對稱全息共振|洛書九宮全息|單向門 vs\. 雙向門|從練心到煉心|三軸優化微積分|音樂 bpm 聽覺調頻/.test(text)) {
     return "九玄法與決策模型";
   }
-  if (/etf|0050|portfolio|dollar-cost|take-profit|定期定額|再平衡|出場|資產|投資|報酬|decumulation|現金流|lucky day/.test(text)) {
+  if (/etf|0050|0056|portfolio|dollar-cost|take-profit|定期定額|再平衡|扣款日|出場|資產|投資|報酬|decumulation|現金流|lucky day|fire 實戰|微 fire|coast fire|財務自由|personal finance actuarial|longevity|mortgage/.test(text)) {
     return "投資理財與資產配置";
   }
-  if (/data descriptor|visual chart deception|simpson|base-rate|sequential peeking|電動車充電站|充電樁|超時佔位費|離散事件模擬|ev\b/.test(text)) {
+  if (/visual chart deception|statistical fallacies|simpson|base-rate|sequential peeking|電動車充電站|充電樁|超時佔位費|離散事件模擬|ev dc fast-charging|tandem production line|kingman|conwip|mechanism design|goodhart|creator economy|algorithmic traffic|computational musicology|guitar biomechanics/.test(text)) {
     return "系統模擬與資料基準";
   }
   return "經典文化與身心";
@@ -270,18 +298,21 @@ function scholarDate(iso) {
 
 function apaCitation(paper) {
   const year = (paper.publicationDate || paper.year || "2026").slice(0, 4);
-  return `${AUTHOR_SCHOLAR} (${year}). ${paper.title}. Zenodo. https://doi.org/${paper.doi}`;
+  const pub = paper.publisher || "Zenodo";
+  return `${AUTHOR_SCHOLAR} (${year}). ${paper.title}. ${pub}. https://doi.org/${paper.doi}`;
 }
 
 function bibtexCitation(paper) {
   const year = (paper.publicationDate || paper.year || "2026").slice(0, 4);
-  const key = `chen${year}zenodo${paper.zenodoId}`;
+  const key = `chen${year}${String(paper.zenodoId).replace(/[^a-zA-Z0-9]/g, "")}`;
   const title = paper.title.replaceAll("{", "\\{").replaceAll("}", "\\}");
-  return `@article{${key},
+  const bibType = paper.bibType || "article";
+  const pub = paper.publisher || "Zenodo";
+  return `@${bibType}{${key},
   title={${title}},
   author={${AUTHOR_SCHOLAR}},
   year={${year}},
-  publisher={Zenodo},
+  publisher={${pub}},
   doi={${paper.doi}},
   url={https://doi.org/${paper.doi}}
 }`;
@@ -314,7 +345,7 @@ function footer() {
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div>© 2026 ${AUTHOR_DISPLAY} ｜ <a href="/about/">關於我</a> <span hidden aria-hidden="true" style="display:none">｜ <a href="/sitemap.xml">sitemap.xml</a> ｜ <a href="/llms.txt">llms.txt</a> ｜ <a href="/llms-full.txt">llms-full.txt</a></span></div>
-      <div>學術預印本每日自 ORCID 同步，僅收錄 preprint 並保留正式 DOI。</div>
+      <div>研究發表典藏每日自 ORCID 同步，涵蓋論文預印本、簡報海報、公開資料集與開源工具，保留正式 DOI。</div>
     </div>
   </footer>
   <script src="/assets/site.js"></script>`;
@@ -361,17 +392,15 @@ async function resolveZenodo(dois) {
   const ids = [...new Set(dois.map(zenodoIdFromDoi).filter(Boolean))].sort(
     (a, b) => Number(b) - Number(a)
   );
-  const records = [];
   for (const id of ids) {
-    const rec = await fetchJsonSafe(`https://zenodo.org/api/records/${id}`);
-    if (rec) {
-      records.push(rec);
-      // Highest id is usually the version record; one successful fetch is enough.
-      break;
+    let rec = await fetchJsonSafe(`https://zenodo.org/api/records/${id}`);
+    if (!rec) {
+      await sleep(700);
+      rec = await fetchJsonSafe(`https://zenodo.org/api/records/${id}`);
     }
+    if (rec) return rec;
   }
-  if (!records.length) return null;
-  return records[0];
+  return null;
 }
 
 async function collectWorks() {
@@ -404,10 +433,6 @@ async function collectWorks() {
 
     const zenodo = await resolveZenodo([...dois]);
     const zenodoType = zenodo?.metadata?.resource_type || null;
-    const preprint = isPreprintRecord({ orcidType, zenodoType });
-    // 九玄經 is pinned at #2 by editorial request. Include it even if ORCID/Zenodo
-    // currently classify JXF-10 as a presentation, and report that mismatch.
-    const keep = preprint || isJiuxuanjing({ title });
 
     const detail =
       putCode && !zenodo?.metadata?.description
@@ -416,7 +441,9 @@ async function collectWorks() {
 
     const versionDoi = zenodo?.doi || [...dois].sort().at(-1) || "";
     const conceptDoi = zenodo?.conceptdoi || "";
-    const zenodoId = String(zenodo?.id || zenodoIdFromDoi(versionDoi) || "");
+    const zenodoId = String(zenodo?.id || slugFromDoi(versionDoi) || "");
+    const publisher = publisherFromDoi(versionDoi);
+    const wt = classifyWorkType(orcidType, zenodoType);
     const description = stripHtml(
       zenodo?.metadata?.description || detail?.["short-description"] || ""
     );
@@ -429,7 +456,12 @@ async function collectWorks() {
     const record = {
       title: zenodo?.metadata?.title || detail?.title?.title?.value || title,
       orcidType,
-      zenodoType: zenodoType?.title || zenodoType?.subtype || "",
+      zenodoType: zenodoType?.title || zenodoType?.subtype || wt.badge,
+      workType: wt.group,
+      typeBadge: wt.badge,
+      schemaType: wt.schemaType,
+      bibType: wt.bibType,
+      publisher,
       putCode,
       doi: versionDoi,
       conceptDoi,
@@ -444,42 +476,59 @@ async function collectWorks() {
     };
     record.category = categorize(record.title, record.description);
 
-    if (!keep || !record.zenodoId || !record.doi) {
+    if (!record.zenodoId || !record.doi) {
       excluded.push(record);
-      log(`exclude [${orcidType || "unknown"}/${record.zenodoType || "n/a"}] ${record.title}`);
+      log(`exclude [missing DOI/slug] ${record.title}`);
       continue;
     }
 
     included.push(record);
-    const note = preprint ? "" : " [pinned 九玄經; ORCID/Zenodo type is not preprint]";
-    log(`include [${record.category}] ${record.zenodoId} ${record.title}${note}`);
+    log(`include [${record.workType} / ${record.category}] ${record.zenodoId} ${record.title}`);
   }
 
   included.sort((a, b) => {
     const rank = pinRank(a) - pinRank(b);
     if (rank !== 0) return rank;
-    return String(b.publicationDate).localeCompare(String(a.publicationDate)) || Number(b.zenodoId) - Number(a.zenodoId);
+    return (
+      String(b.publicationDate).localeCompare(String(a.publicationDate)) ||
+      String(b.zenodoId).localeCompare(String(a.zenodoId), undefined, { numeric: true })
+    );
   });
 
   return { included, excluded, totalGroups: groups.length };
 }
 
 function renderPapersIndex(papers) {
+  const typeCounts = Object.fromEntries(WORK_TYPES.map((t) => [t, 0]));
+  for (const p of papers) {
+    typeCounts[p.workType] = (typeCounts[p.workType] || 0) + 1;
+  }
+
   const cards = papers
     .map((paper, index) => {
       const summary = paper.description
         ? paper.description.slice(0, 180) + (paper.description.length > 180 ? "……" : "")
-        : "此預印本已於 Zenodo 發布，歡迎進入典藏頁閱讀摘要與引用格式。";
+        : `此公開研究成果已發表於 ${paper.publisher}，歡迎進入典藏頁閱讀摘要與引用格式。`;
       const pin = isFlagship(paper)
         ? `<span class="badge gold">九玄法旗艦・置頂</span>`
         : isJiuxuanjing(paper)
           ? `<span class="badge gold">九玄經・置頂</span>`
           : "";
-      const search = [paper.title, paper.doi, paper.conceptDoi, paper.category, paper.description, paper.year].join(" ");
+      const search = [
+        paper.title,
+        paper.doi,
+        paper.conceptDoi,
+        paper.workType,
+        paper.typeBadge,
+        paper.category,
+        paper.description,
+        paper.year,
+      ].join(" ");
       return `
-      <article class="paper-card" data-paper-card data-category="${escapeHtml(paper.category)}" data-search="${escapeHtml(search)}">
+      <article class="paper-card" data-paper-card data-type="${escapeHtml(paper.workType)}" data-category="${escapeHtml(paper.category)}" data-search="${escapeHtml(search)}">
         <div class="badges">
           ${pin}
+          <span class="badge">${escapeHtml(paper.workType)}</span>
           <span class="badge teal">${escapeHtml(paper.category)}</span>
           <span class="badge">${escapeHtml((paper.publicationDate || paper.year || "").slice(0, 4))}</span>
           <span class="badge gold">DOI ${escapeHtml(paper.doi)}</span>
@@ -489,13 +538,26 @@ function renderPapersIndex(papers) {
         <div class="badges">
           <span class="badge">#${index + 1}</span>
           <a class="btn" href="/papers/${escapeHtml(paper.zenodoId)}/">閱讀典藏頁</a>
-          <a class="btn gold" href="https://doi.org/${escapeHtml(paper.doi)}" target="_blank" rel="noopener">Zenodo DOI</a>
+          <a class="btn gold" href="https://doi.org/${escapeHtml(paper.doi)}" target="_blank" rel="noopener">${escapeHtml(paper.publisher)} DOI</a>
         </div>
       </article>`;
     })
     .join("\n");
 
-  const tabs = [`<button class="tab" type="button" data-paper-filter="all" aria-pressed="true">全部預印本</button>`]
+  const typeTabs = [
+    `<button class="tab type-tab" type="button" data-paper-type-filter="all" aria-pressed="true">全部類型（${papers.length}）</button>`,
+  ]
+    .concat(
+      WORK_TYPES.map(
+        (wt) =>
+          `<button class="tab type-tab" type="button" data-paper-type-filter="${escapeHtml(wt)}" aria-pressed="false">${escapeHtml(wt)}（${typeCounts[wt] || 0}）</button>`
+      )
+    )
+    .join("\n");
+
+  const topicTabs = [
+    `<button class="tab" type="button" data-paper-filter="all" aria-pressed="true">全部主題</button>`,
+  ]
     .concat(
       CATEGORIES.map(
         (cat) =>
@@ -504,9 +566,11 @@ function renderPapersIndex(papers) {
     )
     .join("\n");
 
+  const countSummary = `目前收錄 ${papers.length} 筆公開研究成果（論文與預印本 ${typeCounts["論文與預印本"]}・研究簡報與海報 ${typeCounts["研究簡報與海報"]}・公開資料集 ${typeCounts["公開資料集"]}・開源研究工具 ${typeCounts["開源研究工具"]}）。`;
+
   return `${headCommon({
-    title: "研究發表典藏：Zenodo 預印本與實證論文｜複利行動家 陳證安",
-    description: "陳證安（Chen, Cheng-An）ORCID 與 Zenodo 公開研究典藏，收錄 ETF 量化實證、地端 AI 隱私架構與九玄法數理模型等預印本，支援主題篩選與一鍵複製 APA／BibTeX 引用。",
+    title: "研究發表典藏：預印本、論文、資料集與開源工具｜複利行動家 陳證安",
+    description: "陳證安（Chen, Cheng-An）ORCID 全量公開研究典藏，收錄預印本與工作論文、研究簡報與海報、公開基準資料集與開源工具，支援類型與主題雙重篩選及一鍵複製 APA／BibTeX 引用。",
     canonical: `${SITE}/papers/`,
     extra: `<meta property="og:type" content="website" />
   <!-- GEO-JSONLD:START -->
@@ -537,7 +601,7 @@ function renderPapersIndex(papers) {
         inLanguage: "zh-Hant",
         publisher: { "@id": `${SITE}/#person` },
         author: { "@id": `${SITE}/#person` },
-        description: "整合 AI 實用工具、自動化中心、《AI 複利進行曲》專欄文章與 Zenodo 研究發表典藏的跨界知識基地。",
+        description: "整合 AI 實用工具、自動化中心、《AI 複利進行曲》專欄文章與 Zenodo／ORCID 研究發表典藏的跨界知識基地。",
       },
     ],
   }, null, 2)}
@@ -551,17 +615,24 @@ function renderPapersIndex(papers) {
     <section class="hero">
       <span class="kicker">03 · 實證典藏 ・ 研究發表典藏</span>
       <h1>研究發表典藏</h1>
-      <p class="lead">此處收錄 ORCID 與 Zenodo 預印本。排序固定為：第一篇九玄法總綱、第二篇九玄經，其餘依發布日期排列。每篇皆有獨立典藏頁、Google Scholar 詮釋資料與引用格式。</p>
+      <p class="lead">此處每日同步 ORCID 全量公開研究成果，涵蓋論文與預印本、研究簡報與海報、公開基準資料集與開源研究工具。排序固定為九玄法總綱與九玄經置頂，其餘依發布日期排列，每筆皆附獨立典藏頁、正式 DOI 與引用格式。</p>
     </section>
     <div class="toolbar">
-      <input class="search" data-paper-search type="search" placeholder="搜尋題名、DOI、摘要或主題…" />
-      <div class="tabs">${tabs}</div>
+      <input class="search" data-paper-search type="search" placeholder="搜尋題名、DOI、摘要、類型或主題…" />
+      <div class="filter-row">
+        <span class="filter-label">作品類型</span>
+        <div class="tabs">${typeTabs}</div>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">研究主題</span>
+        <div class="tabs">${topicTabs}</div>
+      </div>
     </div>
-    <p class="lead" data-paper-count>目前收錄 ${papers.length} 篇，其中 ORCID／Zenodo 預印本 ${papers.filter((paper) => String(paper.orcidType).toLowerCase() === "preprint").length} 篇。</p>
+    <p class="lead" data-paper-count>${countSummary}</p>
     <section class="paper-list">
       ${cards}
     </section>
-    <p class="empty" data-paper-empty hidden>沒有符合條件的預印本，請改用其他關鍵字或主題。</p>
+    <p class="empty" data-paper-empty hidden>沒有符合條件的研究成果，請改用其他關鍵字、類型或主題。</p>
     <section class="cross-cta" aria-label="站內延伸閱讀與工具導覽">
       <div class="cross-cta-copy">
         <span class="kicker">從研究走向實踐</span>
@@ -582,17 +653,17 @@ function renderPapersIndex(papers) {
 
 function renderPaperPage(paper) {
   const canonical = `${SITE}/papers/${paper.zenodoId}/`;
-  const description = paper.description || `${paper.title}。${AUTHOR_DISPLAY} 發表於 Zenodo 的研究預印本。`;
+  const description = paper.description || `${paper.title}。${AUTHOR_DISPLAY} 發表於 ${paper.publisher} 的公開研究成果（${paper.typeBadge}）。`;
   const seoTitle = formatPaperSeoTitle(paper.title);
   const seoDescription = cleanPaperMetaDescription(
     paper.description,
-    `${paper.title}。${AUTHOR_DISPLAY}（${AUTHOR_SCHOLAR}）發表於 Zenodo 的公開研究預印本，附完整摘要與 APA／BibTeX 引用格式。`
+    `${paper.title}。${AUTHOR_DISPLAY}（${AUTHOR_SCHOLAR}）發表於 ${paper.publisher} 的公開研究成果（${paper.workType}），附完整摘要與 APA／BibTeX 引用格式。`
   );
   const apa = apaCitation(paper);
   const bib = bibtexCitation(paper);
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "ScholarlyArticle",
+    "@type": paper.schemaType || "ScholarlyArticle",
     headline: paper.title,
     name: paper.title,
     author: {
@@ -603,7 +674,7 @@ function renderPaperPage(paper) {
       url: `${SITE}/`,
     },
     datePublished: paper.publicationDate,
-    publisher: { "@type": "Organization", name: "Zenodo" },
+    publisher: { "@type": "Organization", name: paper.publisher || "Zenodo" },
     identifier: `https://doi.org/${paper.doi}`,
     sameAs: [`https://doi.org/${paper.doi}`, paper.conceptDoi ? `https://doi.org/${paper.conceptDoi}` : null].filter(Boolean),
     url: canonical,
@@ -618,7 +689,7 @@ function renderPaperPage(paper) {
   <meta name="citation_online_date" content="${escapeHtml(scholarDate(paper.publicationDate))}" />
   <meta name="citation_doi" content="${escapeHtml(paper.doi)}" />
   <meta name="citation_abstract_html_url" content="${escapeHtml(canonical)}" />
-  <meta name="citation_technical_report_institution" content="Zenodo" />
+  <meta name="citation_technical_report_institution" content="${escapeHtml(paper.publisher || "Zenodo")}" />
   <meta property="og:type" content="article" />
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`;
 
@@ -640,14 +711,15 @@ function renderPaperPage(paper) {
       <div class="badges">
         ${isFlagship(paper) ? '<span class="badge gold">九玄法旗艦</span>' : ""}
         ${isJiuxuanjing(paper) ? '<span class="badge gold">九玄經</span>' : ""}
+        <span class="badge">${escapeHtml(paper.workType)}</span>
         <span class="badge teal">${escapeHtml(paper.category)}</span>
         <span class="badge">${escapeHtml(paper.publicationDate || paper.year)}</span>
-        <span class="badge gold">Preprint</span>
+        <span class="badge gold">${escapeHtml(paper.typeBadge)}</span>
       </div>
       <h1>${escapeHtml(paper.title)}</h1>
       <p class="lead">${AUTHOR_DISPLAY} ・ ${AUTHOR_SCHOLAR} ・ ORCID ${ORCID}</p>
       <div class="actions">
-        <a class="btn primary" href="https://doi.org/${escapeHtml(paper.doi)}" target="_blank" rel="noopener">開啟 Zenodo DOI</a>
+        <a class="btn primary" href="https://doi.org/${escapeHtml(paper.doi)}" target="_blank" rel="noopener">開啟 ${escapeHtml(paper.publisher)} DOI</a>
         ${paper.conceptDoi ? `<a class="btn" href="https://doi.org/${escapeHtml(paper.conceptDoi)}" target="_blank" rel="noopener">概念 DOI</a>` : ""}
         <button class="btn gold" type="button" data-copy="#apa-citation">複製 APA</button>
         <button class="btn" type="button" data-copy="#bib-citation">複製 BibTeX</button>
@@ -663,8 +735,9 @@ function renderPaperPage(paper) {
         <dt>發布日期</dt><dd>${escapeHtml(paper.publicationDate || paper.year)}</dd>
         <dt>版本 DOI</dt><dd><a href="https://doi.org/${escapeHtml(paper.doi)}">${escapeHtml(paper.doi)}</a></dd>
         <dt>概念 DOI</dt><dd>${paper.conceptDoi ? `<a href="https://doi.org/${escapeHtml(paper.conceptDoi)}">${escapeHtml(paper.conceptDoi)}</a>` : "—"}</dd>
+        <dt>作品類型</dt><dd>${escapeHtml(paper.workType)}（${escapeHtml(paper.typeBadge)}）</dd>
         <dt>主題</dt><dd>${escapeHtml(paper.category)}</dd>
-        <dt>類型</dt><dd>Zenodo Preprint</dd>
+        <dt>發布平台</dt><dd>${escapeHtml(paper.publisher)}</dd>
       </dl>
       <div class="prose" style="margin-top:18px">
         <p>${escapeHtml(description)}</p>
@@ -678,7 +751,7 @@ function renderPaperPage(paper) {
       <p class="tag">BibTeX</p>
       <pre id="bib-citation" class="prose">${escapeHtml(bib)}</pre>
     </section>
-    <p class="disclaimer">本頁為預印本典藏與引用輔助，內容以 Zenodo 正式紀錄為準。若主題涉及財務或決策，僅供研究與教育參考，不構成投資、保險或稅務建議。</p>
+    <p class="disclaimer">本頁為公開研究成果典藏與引用輔助，內容以 ${escapeHtml(paper.publisher)} 正式紀錄為準。若主題涉及財務或決策，僅供研究與教育參考，不構成投資、保險或稅務建議。</p>
   </main>
   ${footer()}
 </body>
@@ -712,17 +785,14 @@ function updateLlms(papers) {
   const end = "<!-- ORCID-AUTO-SYNC:END -->";
   const lines = papers.map((paper) => {
     const year = (paper.publicationDate || paper.year || "2026").slice(0, 4);
-    const kind =
-      String(paper.orcidType).toLowerCase() === "preprint"
-        ? "Zenodo Preprint"
-        : `Zenodo ${paper.zenodoType || paper.orcidType}`;
+    const kind = `${paper.publisher || "Zenodo"} ${paper.typeBadge || paper.zenodoType || paper.orcidType}`;
     return `- [${paper.title}](${paper.landing})：${AUTHOR_SCHOLAR} (${year}). ${kind}. DOI https://doi.org/${paper.doi}`;
   });
   const block = `${start}\n${lines.join("\n")}\n${end}`;
   if (llms.includes(start) && llms.includes(end)) {
     llms = llms.replace(new RegExp(`${start}[\\s\\S]*?${end}`), block);
   } else {
-    llms += `\n\n## ORCID 自動同步預印本清單\n${block}\n`;
+    llms += `\n\n## ORCID 自動同步研究發表清單\n${block}\n`;
   }
 
   const extraLinks = [
@@ -821,12 +891,12 @@ function updateHomepageJsonLd(papers) {
           flagship ? `https://doi.org/${flagship.conceptDoi || flagship.doi}` : null,
         ].filter(Boolean),
         subjectOf: papers.map((paper) => ({
-          "@type": "ScholarlyArticle",
+          "@type": paper.schemaType || "ScholarlyArticle",
           name: paper.title,
           identifier: `https://doi.org/${paper.doi}`,
           url: paper.landing,
           datePublished: paper.publicationDate,
-          publisher: { "@type": "Organization", name: "Zenodo" },
+          publisher: { "@type": "Organization", name: paper.publisher || "Zenodo" },
         })),
         knowsAbout: [
           "Jiu-Xuan-Fa Four-Dimensional Holographic Decision Architecture",
@@ -846,7 +916,7 @@ function updateHomepageJsonLd(papers) {
         inLanguage: "zh-Hant",
         publisher: { "@id": `${SITE}/#person` },
         author: { "@id": `${SITE}/#person` },
-        description: "整合 AI 實用工具、自動化中心、《AI 複利進行曲》專欄文章與 Zenodo 研究發表典藏的跨界知識基地。",
+        description: "整合 AI 實用工具、自動化中心、《AI 複利進行曲》專欄文章與 Zenodo／ORCID 研究發表典藏的跨界知識基地。",
       },
     ],
   };

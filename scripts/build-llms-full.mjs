@@ -316,7 +316,7 @@ function parseExternalTools() {
 function parsePaperOrder() {
   const html = read(path.join(ROOT, "papers/index.html"));
   const ids = [];
-  const re = /href="\/papers\/(\d+)\/"/g;
+  const re = /href="\/papers\/([a-z0-9-]+)\/"/gi;
   let match;
   while ((match = re.exec(html))) {
     if (!ids.includes(match[1])) ids.push(match[1]);

@@ -1011,3 +1011,26 @@ pre, .prose pre {
     text-align: center;
   }
 }
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  width: 100%;
+}
+.filter-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  min-width: 4.5rem;
+}
+.tab.type-tab[aria-pressed="true"] {
+  background: var(--sea);
+  border-color: var(--sea);
+  color: #fff;
+}
+.paper-card[hidden] {
+  display: none !important;
+}

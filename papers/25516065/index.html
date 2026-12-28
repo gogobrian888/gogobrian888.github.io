@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6TL5PXCXC7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6TL5PXCXC7');
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>紫微斗數 144 基礎命盤格局的向量化、PCA 降維與聚類檢定…｜研究發表典藏｜複利行動家 陳證安</title>
+  <meta name="description" content="傳統紫微斗數習慣將 144 張基礎命盤歸納為「機月同梁」、「殺破狼」、「紫府武相」與「巨日」四大星系格局,惟此一經驗分類法究竟屬於真實存在於高維星曜特徵空間的幾何聚類,抑或人為附會的標籤切割,歷來缺乏客觀的無監督統計檢定。" />
+  <meta name="author" content="複利行動家 陳證安" />
+  <link rel="canonical" href="https://gogobrian888.github.io/papers/25516065/" />
+  <meta property="og:title" content="紫微斗數 144 基礎命盤格局的向量化、PCA 降維與聚類檢定…｜研究發表典藏｜複利行動家 陳證安" />
+  <meta property="og:description" content="傳統紫微斗數習慣將 144 張基礎命盤歸納為「機月同梁」、「殺破狼」、「紫府武相」與「巨日」四大星系格局,惟此一經驗分類法究竟屬於真實存在於高維星曜特徵空間的幾何聚類,抑或人為附會的標籤切割,歷來缺乏客觀的無監督統計檢定。" />
+  <meta property="og:url" content="https://gogobrian888.github.io/papers/25516065/" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:image" content="https://gogobrian888.github.io/assets/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://gogobrian888.github.io/assets/og-cover.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  
+  <meta name="citation_title" content="紫微斗數 144 基礎命盤格局的向量化、PCA 降維與聚類檢定:無監督機器學習對「機月同梁、殺破狼、紫府武相、巨日」四大星系分類之實證" />
+  <meta name="citation_author" content="Chen, Cheng-An" />
+  <meta name="citation_publication_date" content="2026/12/22" />
+  <meta name="citation_online_date" content="2026/12/22" />
+  <meta name="citation_doi" content="10.5281/zenodo.25516065" />
+  <meta name="citation_abstract_html_url" content="https://gogobrian888.github.io/papers/25516065/" />
+  <meta name="citation_technical_report_institution" content="Zenodo" />
+  <meta property="og:type" content="article" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"PresentationDigitalDocument","headline":"紫微斗數 144 基礎命盤格局的向量化、PCA 降維與聚類檢定:無監督機器學習對「機月同梁、殺破狼、紫府武相、巨日」四大星系分類之實證","name":"紫微斗數 144 基礎命盤格局的向量化、PCA 降維與聚類檢定:無監督機器學習對「機月同梁、殺破狼、紫府武相、巨日」四大星系分類之實證","author":{"@type":"Person","name":"陳證安","alternateName":"Chen, Cheng-An","identifier":"0009-0001-7776-8742","url":"https://gogobrian888.github.io/"},"datePublished":"2026-12-22","publisher":{"@type":"Organization","name":"Zenodo"},"identifier":"https://doi.org/10.5281/zenodo.25516065","sameAs":["https://doi.org/10.5281/zenodo.25516065","https://doi.org/10.5281/zenodo.25516064"],"url":"https://gogobrian888.github.io/papers/25516065/","description":"傳統紫微斗數習慣將 144 張基礎命盤歸納為「機月同梁」、「殺破狼」、「紫府武相」與「巨日」四大星系格局,惟此一經驗分類法究竟屬於真實存在於高維星曜特徵空間的幾何聚類,抑或人為附會的標籤切割,歷來缺乏客觀的無監督統計檢定。","inLanguage":"zh-Hant"}</script>
+</head>
+<body>
+  
+  <a class="skip" href="#main">跳至主要內容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/">
+        <strong>複利行動家 陳證安</strong>
+      </a>
+      <nav class="site-nav" id="site-nav">
+        <a href="/">首頁</a>
+        <a href="/tools/">AI 實用工具</a>
+        <a href="/automation/">自動化中心</a>
+        <a href="/articles/">專欄文章</a>
+        <a href="/papers/" aria-current="page">研究發表</a>
+        <a href="/about/">關於我</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <nav class="breadcrumb">
+      <a href="/">首頁</a><span>／</span>
+      <a href="/papers/">研究發表典藏</a><span>／</span>
+      <span>25516065</span>
+    </nav>
+    <article class="paper-hero">
+      <div class="badges">
+        
+        
+        <span class="badge">研究簡報與海報</span>
+        <span class="badge teal">經典文化與身心</span>
+        <span class="badge">2026-12-22</span>
+        <span class="badge gold">Presentation</span>
+      </div>
+      <h1>紫微斗數 144 基礎命盤格局的向量化、PCA 降維與聚類檢定:無監督機器學習對「機月同梁、殺破狼、紫府武相、巨日」四大星系分類之實證</h1>
+      <p class="lead">複利行動家 陳證安 ・ Chen, Cheng-An ・ ORCID 0009-0001-7776-8742</p>
+      <div class="actions">
+        <a class="btn primary" href="https://doi.org/10.5281/zenodo.25516065" target="_blank" rel="noopener">開啟 Zenodo DOI</a>
+        <a class="btn" href="https://doi.org/10.5281/zenodo.25516064" target="_blank" rel="noopener">概念 DOI</a>
+        <button class="btn gold" type="button" data-copy="#apa-citation">複製 APA</button>
+        <button class="btn" type="button" data-copy="#bib-citation">複製 BibTeX</button>
+        <a class="btn" href="/papers/">返回研究發表典藏</a>
+      </div>
+    </article>
+
+    <section class="meta-card">
+      <h2>摘要與書目資料</h2>
+      <dl class="meta-grid">
+        <dt>作者</dt><dd>複利行動家 陳證安（Chen, Cheng-An）</dd>
+        <dt>ORCID</dt><dd><a href="https://orcid.org/0009-0001-7776-8742">0009-0001-7776-8742</a></dd>
+        <dt>發布日期</dt><dd>2026-12-22</dd>
+        <dt>版本 DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25516065">10.5281/zenodo.25516065</a></dd>
+        <dt>概念 DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25516064">10.5281/zenodo.25516064</a></dd>
+        <dt>作品類型</dt><dd>研究簡報與海報（Presentation）</dd>
+        <dt>主題</dt><dd>經典文化與身心</dd>
+        <dt>發布平台</dt><dd>Zenodo</dd>
+      </dl>
+      <div class="prose" style="margin-top:18px">
+        <p>中文摘要: 【研究架構】傳統紫微斗數習慣將 144 張基礎命盤歸納為「機月同梁」、「殺破狼」、「紫府武相」與「巨日」四大星系格局,惟此一經驗分類法究竟屬於真實存在於高維星曜特徵空間的幾何聚類,抑或人為附會的標籤切割,歷來缺乏客觀的無監督統計檢定。本研究採「玄科合流雙層架構」,將全部 144 張基礎命盤之命宮三方四正 14 主星編碼為 144 × 14 特徵矩陣 X (命宮權重 1.0 、三合與對宮權重 0.6 ),在不輸入任何傳統標籤的條件下,執行主成分分析( PCA )、 K-Means 聚類與 Ward 階層式聚類( K = 2..8 ),並以輪廓係數、 Calinski-Harabasz 、 Davies-Bouldin 及調整蘭德指數( ARI )進行全面幾何驗證。【實證與模擬實驗】針對 144 盤全樣本執行無監督檢定與權重敏感度掃描( w triad ∈ {0.4, 0.6, 0.8, 1.0} ),結果顯示:(一) PCA 前兩主成分即擷取 59.05% 總變異量( PC1 = 48.0% , PC2 = 11.1% ),在二維平面上自然將「機月同梁/巨日( PC1 &lt; 0 )」與「殺破狼( PC1 &gt; 0 , PC2 &gt; 0 )」及「紫府武相( PC1 &gt; 0 , PC2 &lt; 0 )」清晰分離;(二) K-Means 與 Ward 階層聚類高度一致:輪廓係數於 K = 2 達全域高峰( 0.4084 , CHI = 119.97 , DBI = 1.0718 ), K = 3 居次( 0.3783 ),且 K = 3 與傳統格局之調整蘭德指數高達 ARI = 0.9706 ,但至 K = 4 輪廓係數驟降 -0.0961 (跌至 0.2822 );(三)此「 K = 2 領先、 K = 3 次之、 K = 4 驟降」結構在全部四組權重下 100% 不變。【核心結論】紫微斗數 144 基礎命盤的真實數學幾何本質為「雙峰結構(靜態分析型 vs. 動態開創/管理型)」,細分解析度下則精確收斂為「機月同梁(含巨日)、殺破狼、紫府武相」三大星系;將「巨日」硬拆為獨立第四大群會造成幾何過度切割。 關鍵詞: 紫微斗數、 144 基礎命盤、主成分分析、 K-Means 聚類、輪廓係數、調整蘭德指數</p>
+      </div>
+    </section>
+
+    <section class="meta-card">
+      <h2>引用格式</h2>
+      <p class="tag">APA</p>
+      <pre id="apa-citation" class="prose">Chen, Cheng-An (2026). 紫微斗數 144 基礎命盤格局的向量化、PCA 降維與聚類檢定:無監督機器學習對「機月同梁、殺破狼、紫府武相、巨日」四大星系分類之實證. Zenodo. https://doi.org/10.5281/zenodo.25516065</pre>
+      <p class="tag">BibTeX</p>
+      <pre id="bib-citation" class="prose">@misc{chen202625516065,
+  title={紫微斗數 144 基礎命盤格局的向量化、PCA 降維與聚類檢定:無監督機器學習對「機月同梁、殺破狼、紫府武相、巨日」四大星系分類之實證},
+  author={Chen, Cheng-An},
+  year={2026},
+  publisher={Zenodo},
+  doi={10.5281/zenodo.25516065},
+  url={https://doi.org/10.5281/zenodo.25516065}
+}</pre>
+    </section>
+    <p class="disclaimer">本頁為公開研究成果典藏與引用輔助，內容以 Zenodo 正式紀錄為準。若主題涉及財務或決策，僅供研究與教育參考，不構成投資、保險或稅務建議。</p>
+  </main>
+  
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>© 2026 複利行動家 陳證安 ｜ <a href="/about/">關於我</a> <span hidden aria-hidden="true" style="display:none">｜ <a href="/sitemap.xml">sitemap.xml</a> ｜ <a href="/llms.txt">llms.txt</a> ｜ <a href="/llms-full.txt">llms-full.txt</a></span></div>
+      <div>研究發表典藏每日自 ORCID 同步，涵蓋論文預印本、簡報海報、公開資料集與開源工具，保留正式 DOI。</div>
+    </div>
+  </footer>
+  <script src="/assets/site.js"></script>
+</body>
+</html>

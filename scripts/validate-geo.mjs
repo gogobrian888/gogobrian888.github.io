@@ -179,7 +179,8 @@ function main() {
     if (paperDirs.length < 16) fail(errors, `Expected at least 16 paper folders, found ${paperDirs.length}`);
     for (const id of paperDirs) {
       if (!text.includes(`${SITE}/papers/${id}/`)) fail(errors, `llms-full.txt missing paper ${id}`);
-      if (!text.includes(`10.5281/zenodo.${id}`)) fail(errors, `llms-full.txt missing DOI for paper ${id}`);
+      const expectedDoi = id.startsWith("ssrn-") ? `10.2139/ssrn.${id.slice(5)}` : `10.5281/zenodo.${id}`;
+      if (!text.includes(expectedDoi)) fail(errors, `llms-full.txt missing DOI for paper ${id}`);
     }
     for (const required of [
       "複利行動家 陳證安",
