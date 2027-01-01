@@ -392,3 +392,12 @@ body.rd .book{width:calc(var(--bw,46px) + 8px)}
   body.rd .hero-portrait figcaption{font-size:13.5px;letter-spacing:.12em}
   body.rd .book .spine{font-size:16px}
 }
+
+/* 平板寬度：七個導覽項目維持單行 */
+@media (min-width:761px) and (max-width:960px){
+  body.rd .site-head .wrap, body.rd-chrome .site-head .wrap{padding-left:20px;padding-right:20px;gap:16px}
+  body.rd .site-head .brand, body.rd-chrome .site-head .brand{font-size:17px;flex-shrink:0}
+  body.rd .site-head .nav, body.rd-chrome .site-head .nav{gap:12px;font-size:14px;letter-spacing:.02em;flex-shrink:0}
+  body.rd .site-head .nav a, body.rd-chrome .site-head .nav a{white-space:nowrap}
+  body.rd .site-head .nav .nav-cta, body.rd-chrome .site-head .nav .nav-cta{padding:7px 10px!important}
+}

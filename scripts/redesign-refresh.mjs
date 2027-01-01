@@ -32,7 +32,7 @@ function write(p, s) {
 const log = (...a) => console.log("[redesign-refresh]", ...a);
 
 function headerHtml(cur) {
-  const items = [["/", "首頁"], ["/articles/", "專欄文章"], ["/papers/", "典藏研究"], ["/tools/", "AI 小工具"], ["/#show", "Shorts"], ["/contact/", "合作邀約"]];
+  const items = [["/", "首頁"], ["/articles/", "專欄文章"], ["/papers/", "典藏研究"], ["/tools/", "AI 小工具"], ["/automation/", "自動化中心"], ["/#show", "Shorts"], ["/contact/", "合作邀約"]];
   const nav = items.map(([h, t]) => `<a href="${h}"${h === "/contact/" ? ' class="nav-cta"' : ""}${h === cur ? ' aria-current="page"' : ""}>${t}</a>`).join("");
   return `<header class="site-head"><div class="wrap">\n    <a class="brand" href="/">複利行動家 陳證安</a>\n    <button class="menu-btn" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="nav">☰</button>\n    <nav class="nav" id="nav">${nav}</nav>\n  </div></header>`;
 }
@@ -58,6 +58,7 @@ function sectionOf(rel) {
   if (rel.startsWith("articles/")) return "/articles/";
   if (rel.startsWith("papers/")) return "/papers/";
   if (rel.startsWith("tools/")) return "/tools/";
+  if (rel.startsWith("automation/")) return "/automation/";
   if (rel === "about/index.html") return "/about/";
   return null;
 }
