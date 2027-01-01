@@ -7691,7 +7691,7 @@ class="w-64 sm:w-80 px-3.5 py-2 rounded-xl bg-gray-950 border border-gray-700 te
       basemapMode: 'nlsc', // 'nlsc' | 'esri' | 'sat'
       isSatellite: false,
       overlayGroup: null,
-      origin: { lat: 24.91427, lng: 121.14637, label: '桃園市楊梅區' },
+      origin: { lat: 24.91427, lng: 121.14637, label: '楊梅區' },
       dest: null,
       radiusMeters: 1200,
       clickMode: 'dest', // 'dest' | 'origin'
@@ -9079,7 +9079,7 @@ class="w-64 sm:w-80 px-3.5 py-2 rounded-xl bg-gray-950 border border-gray-700 te
       if (found.length === 0) {
         resultsBox.innerHTML = `
           <div class="p-3 text-xs text-rose-400 flex items-center justify-between gap-2">
-            <span>找不到「${escapeHtml(query)}」，請嘗試加上縣市名稱（例如：桃園中壢夜市、台北101）或直接貼上經緯度。</span>
+            <span>找不到「${escapeHtml(query)}」，請嘗試加上縣市名稱（例如：台灣中壢夜市、台北101）或直接貼上經緯度。</span>
             <button type="button" onclick="closeMapSearchResults()" class="px-2 py-0.5 rounded bg-gray-800 text-gray-300">關閉</button>
           </div>
         `;

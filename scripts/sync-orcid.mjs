@@ -776,12 +776,38 @@ function writePapers(papers) {
     }
   }
 
-  fs.writeFileSync(path.join(papersDir, "index.html"), renderPapersIndex(papers), "utf8");
+  // 研究清單：重寫列表頁，但保留既有的結構化資料（JSON-LD），不讓舊範本洗掉後來補的欄位。
+  const indexPath = path.join(papersDir, "index.html");
+  const prevIndex = fs.existsSync(indexPath) ? fs.readFileSync(indexPath, "utf8") : "";
+  fs.writeFileSync(indexPath, preserveJsonLd(prevIndex, renderPapersIndex(papers)), "utf8");
   for (const paper of papers) {
     const dir = path.join(papersDir, paper.zenodoId);
+    const file = path.join(dir, "index.html");
+    // 既有研究內頁不重寫，保留後來補上的內容與結構化資料；只有新研究才用範本產生。
+    if (fs.existsSync(file)) continue;
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, "index.html"), renderPaperPage(paper), "utf8");
+    fs.writeFileSync(file, renderPaperPage(paper), "utf8");
+    log("new archive page:", paper.zenodoId);
   }
+}
+
+const LD_RE = /<script type="application\/ld\+json">[\s\S]*?<\/script>/g;
+
+/** 把 prevHtml 裡的 JSON-LD 區塊依序放回 nextHtml；既有區塊比範本多時，多出的接在最後一個之後。 */
+function preserveJsonLd(prevHtml, nextHtml) {
+  if (!prevHtml) return nextHtml;
+  const prev = prevHtml.match(LD_RE) || [];
+  const next = nextHtml.match(LD_RE) || [];
+  if (!prev.length) return nextHtml;
+  if (!next.length) return nextHtml.replace("</head>", `${prev.join("\n")}\n</head>`);
+  let i = 0;
+  return nextHtml.replace(LD_RE, (m) => {
+    if (i >= prev.length) return m;
+    const isLast = i === next.length - 1;
+    const out = isLast ? prev.slice(i).join("\n") : prev[i];
+    i++;
+    return out;
+  });
 }
 
 function updateLlms(papers) {
@@ -928,9 +954,26 @@ function updateHomepageJsonLd(papers) {
       },
     ],
   };
+  let output = jsonLd;
+  const existing = html.includes(start) && html.includes(end) ? html.slice(html.indexOf(start) + start.length, html.indexOf(end)) : "";
+  const existingScript = existing.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  if (existingScript) {
+    try {
+      const prev = JSON.parse(existingScript[1]);
+      const person = Array.isArray(prev["@graph"]) ? prev["@graph"].find((n) => n && n["@type"] === "Person") : null;
+      const fresh = jsonLd["@graph"].find((n) => n["@type"] === "Person");
+      if (person && fresh) {
+        person.subjectOf = fresh.subjectOf; // 只更新研究清單，其餘欄位（jobTitle、email、knowsAbout 等）保留
+        output = prev;
+      }
+    } catch (err) {
+      log("warning: existing homepage JSON-LD is not valid JSON; keeping it unchanged:", err.message);
+      return;
+    }
+  }
   const block = `${start}
   <script type="application/ld+json">
-  ${JSON.stringify(jsonLd, null, 2)}
+  ${JSON.stringify(output, null, 2)}
   </script>
   ${end}`;
   if (html.includes(start) && html.includes(end)) {

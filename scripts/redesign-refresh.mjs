@@ -296,8 +296,43 @@ function convertShortBlock(h, name, tag) {
   if (!cards.length) return h;
   return h.slice(0, a + s.length) + "\n" + cards.join("\n") + "\n        " + h.slice(b);
 }
+// 首頁區塊順序（Brian 2027-01-01 定）：AI 小工具 → 專欄文章 → 典藏研究 → Show；索引列同順序，編號跟著排。
+const HOME_ORDER = [["tools", "AI 小工具"], ["articles", "專欄文章"], ["papers", "典藏研究"], ["show", "Show"]];
+function enforceHomeOrder(h) {
+  const secs = {};
+  const spans = [];
+  for (const [k] of HOME_ORDER) {
+    const s = h.indexOf(`<section class="shelf-sec" id="${k}">`);
+    if (s < 0) return h;
+    const e = h.indexOf("</section>", s) + "</section>".length;
+    secs[k] = h.slice(s, e);
+    spans.push([s, e]);
+  }
+  spans.sort((a, b) => a[0] - b[0]);
+  const first = spans[0][0], last = spans[spans.length - 1][1];
+  const between = h.slice(first, last);
+  const currentOrder = [...HOME_ORDER].map(([k]) => k).sort((a, b) => h.indexOf(`<section class="shelf-sec" id="${a}">`) - h.indexOf(`<section class="shelf-sec" id="${b}">`));
+  const expected = currentOrder.map((k) => secs[k]).join("\n");
+  if (between.trim() === expected.trim()) h = h.slice(0, first) + HOME_ORDER.map(([k]) => secs[k]).join("\n") + h.slice(last);
+  HOME_ORDER.forEach(([k, label], i) => {
+    h = h.replace(new RegExp(`<div class="lbl">\\d\\d / ${label}</div>`), `<div class="lbl">${String(i + 1).padStart(2, "0")} / ${label}</div>`);
+  });
+  const a = h.indexOf('<nav class="index-strip"');
+  const b = a < 0 ? -1 : h.indexOf("</nav>", a);
+  if (a >= 0 && b > a) {
+    const links = {};
+    for (const m of h.slice(a, b).matchAll(/<a href="#(\w+)"><span class="n">\d\d<\/span>([\s\S]*?)<\/a>/g)) links[m[1]] = m[2];
+    if (HOME_ORDER.every(([k]) => links[k] !== undefined)) {
+      const strip = '<nav class="index-strip" aria-label="內容索引"><div class="wrap">\n' + HOME_ORDER.map(([k], i) => `  <a href="#${k}"><span class="n">${String(i + 1).padStart(2, "0")}</span>${links[k]}</a>`).join("\n") + "\n</div>";
+      h = h.slice(0, a) + strip + h.slice(b);
+    }
+  }
+  return h;
+}
+
 function refreshHome(articles, papers, tools) {
   let h = read("index.html");
+  h = enforceHomeOrder(h);
   h = convertShortBlock(h, "YT-SHORTS-GUITAR-GRID", "一起彈吉他");
   h = convertShortBlock(h, "YT-SHORTS-AI-GRID", "AI 複利進行曲");
   const block = (name) => { const a = h.indexOf(`<!-- ${name}:START -->`), b = h.indexOf(`<!-- ${name}:END -->`); return a < 0 || b < 0 ? "" : h.slice(a, b); };
