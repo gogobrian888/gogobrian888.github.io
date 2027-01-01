@@ -32,6 +32,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="stylesheet" href="/assets/redesign.css" />
 
   <!-- ORCID-JSONLD:START -->
   <script type="application/ld+json">
@@ -1492,510 +1493,648 @@
   </script>
   <!-- YT-SHORTS-JSONLD:END -->
 </head>
-<body>
+<body class="rd">
   <a class="skip" href="#main">跳至主要內容</a>
-  <header class="site-header">
-    <div class="site-header-inner">
-      <a class="brand" href="/">
-        <strong>複利行動家 陳證安</strong>
-      </a>
-      <nav class="site-nav" id="site-nav">
-        <a href="/" aria-current="page">首頁</a>
-        <a href="/tools/">AI 實用工具</a>
-        <a href="/automation/">自動化中心</a>
-        <a href="/articles/">專欄文章</a>
-        <a href="/papers/">研究發表</a>
-        <a href="/about/">關於我</a>
-        <a href="/contact/">合作邀約</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main" class="wrap">
-    <!-- 1. Hero -->
-    <section class="hero hero-with-portrait hero-home">
-      <div class="hero-copy">
-        <span class="kicker">AI 實戰應用 × 量化複利 × 人文音樂</span>
-        <h1>化行動為複利，加倍實踐你我的夢想。</h1>
-        <p class="lead">結合半導體營運、財務複利、地端 AI 實作與人文音樂歷練，把抽象想法打造成可直接上手的試算工具、深度專欄與公開研究，陪你照著自己的節奏累積長期複利。</p>
-        <div class="hero-actions">
-          <a class="btn primary" href="/tools/">免費試算 AI 實用工具 →</a>
-          <a class="btn" href="/contact/">合作邀約</a>
-        </div>
-        <div class="hero-stats" aria-label="站內實作規模一覽">
-          <a class="hero-stat" href="/tools/">
-            <strong>22 套</strong>
-            <span>AI 實用與試算工具</span>
-          </a>
-          <a class="hero-stat" href="/articles/">
-            <strong>36+ 篇</strong>
-            <span>深度系統專欄文章</span>
-          </a>
-          <a class="hero-stat" href="/papers/">
-            <strong>68 筆</strong>
-            <span>ORCID 公開研究發表</span>
-          </a>
-          <a class="hero-stat" href="/market-brief/">
-            <strong>每日 08:30</strong>
-            <span>自動化大盤晨報</span>
-          </a>
-        </div>
-      </div>
-      <figure class="hero-portrait">
-        <img src="/assets/portrait-chen.jpg" alt="複利行動家 陳證安" width="900" height="1125" loading="eager" />
-      </figure>
-    </section>
-
-    <!-- 2. Expertise First (Clickable 6 Pillars) -->
-    <section class="section" id="expertise" style="margin-top:0">
-      <div class="section-head">
-        <div>
-          <span class="kicker">專業領域</span>
-          <h2>六大實踐方向</h2>
-        </div>
-        <p><a href="/about/">完整背景與履歷 →</a></p>
-      </div>
-      <div class="expertise-grid">
-        <a class="expertise-card" href="/tools/">
-          <span class="tag">理財與人生決策</span>
-          <h3>量化複利與決策系統</h3>
-          <p>結合半導體營運、工業工程與金融風險管理經驗，打造個人現金流、退休與人生決策的實戰試算工具。</p>
-          <span class="expertise-link">體驗互動試算工具 →</span>
-        </a>
-        <a class="expertise-card" href="/tools/local-ai-roi/">
-          <span class="tag">AI 研發與專利</span>
-          <h3>地端 AI 自動化架構</h3>
-          <p>開發地端隱私去識別化與雙角色代理決策系統（發明專利申請案 115152071）及自動化工作流。</p>
-          <span class="expertise-link">試算地端 AI 回本模型 →</span>
-        </a>
-        <a class="expertise-card" href="/articles/">
-          <span class="tag">專欄與內容創作</span>
-          <h3>《AI 複利進行曲》</h3>
-          <p>於方格子（Vocus）與本站持續撰寫 AI 實戰工作流、理財策略、職涯轉型與東方經典現代轉譯。</p>
-          <span class="expertise-link">瀏覽專欄文章目錄 →</span>
-        </a>
-        <a class="expertise-card" href="/papers/">
-          <span class="tag">跨領域研究與實證</span>
-          <h3>公開研究發表典藏</h3>
-          <p>於 Zenodo 與 SSRN 公開 68 筆預印本、研究資料與簡報，涵蓋九玄法、AI 硬體 ROI 與 ETF 實證。</p>
-          <span class="expertise-link">檢索 68 筆研究檔案 →</span>
-        </a>
-        <a class="expertise-card" href="/about/">
-          <span class="tag">營運管理與人文公益</span>
-          <h3>物理治療所創辦人・協會理事長</h3>
-          <p>深耕健康產業營運與物理治療所管理，同時推動在地人文藝術交流並擔任中生代職涯引導師。</p>
-          <span class="expertise-link">了解跨界經歷與理念 →</span>
-        </a>
-        <a class="expertise-card" href="#shorts-hub">
-          <span class="tag">音樂教學與短影音</span>
-          <h3>《一起彈吉他》與短影音頻道</h3>
-          <p>自 2008 年起投入吉他教學與彈唱編曲，並持續籌備《AI 複利進行曲》短影音，把系統化練習帶入日常。</p>
-          <span class="expertise-link">觀看最新短影音現場 →</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- 3. Three-Layer Knowledge Hub + Daily Brief Strip -->
-    <section class="section" aria-label="三層知識基地與每日自動化">
-      <div class="section-head">
-        <div>
-          <span class="kicker">探索路徑</span>
-          <h2>三層複利知識架構</h2>
-        </div>
-        <p>從動手試算、框架閱讀到嚴謹實證，依需求自由切換</p>
-      </div>
-      <div class="layer-grid">
-        <a class="layer-card" href="/tools/">
-          <div class="layer-top">
-            <span class="num">01 · 動手試算</span>
-            <span class="layer-count">22 套工具</span>
-          </div>
-          <h2>AI 實用工具</h2>
-          <p>互動試算與實作工具，協助把現金流、地端 AI 投資與日常選擇攤開來看。</p>
-          <span class="layer-arrow">前往工具目錄 →</span>
-        </a>
-        <a class="layer-card" href="/articles/">
-          <div class="layer-top">
-            <span class="num">02 · 深度閱讀</span>
-            <span class="layer-count">36+ 篇專欄</span>
-          </div>
-          <h2>專欄文章</h2>
-          <p>涵蓋 AI 實戰、理財複利、職涯系統與東方經典轉譯，建立可反覆複習的思維模型。</p>
-          <span class="layer-arrow">前往專欄目錄 →</span>
-        </a>
-        <a class="layer-card" href="/papers/">
-          <div class="layer-top">
-            <span class="num">03 · 實證典藏</span>
-            <span class="layer-count">68 筆 DOI</span>
-          </div>
-          <h2>研究發表典藏</h2>
-          <p>每日自動同步自 ORCID 的 Zenodo 與 SSRN 公開研究，附正式 DOI 與引用格式。</p>
-          <span class="layer-arrow">前往研究典藏 →</span>
-        </a>
-      </div>
-
-      <div class="brief-strip" role="region" aria-label="每日大盤晨報與自動化中心">
-        <div class="brief-strip-copy">
-          <span class="brief-live-pill">每日 08:30 自動更新</span>
-          <strong>每日大盤晨報</strong>
-          <span>盤前 3 分鐘掌握美股重點、台股籌碼與關鍵總經訊號，零廣告純資訊。</span>
-        </div>
-        <div class="brief-strip-actions">
-          <a class="btn primary" href="/market-brief/">看今日晨報 →</a>
-          <a class="btn" href="/automation/">自動化中心</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Tabbed Interactive Featured Showcase -->
-    <section class="section" id="featured-showcase">
-      <div class="section-head">
-        <div>
-          <span class="kicker">精選現場</span>
-          <h2>先試工具，再讀長文與研究</h2>
-        </div>
-        <div class="showcase-tabs" role="tablist" aria-label="精選內容分類切換">
-          <button class="showcase-tab" type="button" role="tab" id="tab-tools" aria-selected="true" aria-controls="panel-tools" data-showcase-tab="tools">熱門互動工具</button>
-          <button class="showcase-tab" type="button" role="tab" id="tab-articles" aria-selected="false" aria-controls="panel-articles" data-showcase-tab="articles">必讀深度專欄</button>
-          <button class="showcase-tab" type="button" role="tab" id="tab-papers" aria-selected="false" aria-controls="panel-papers" data-showcase-tab="papers">代表研究發表</button>
-        </div>
-      </div>
-
-      <!-- Panel 1: Tools -->
-      <div class="showcase-panel" id="panel-tools" role="tabpanel" aria-labelledby="tab-tools">
-        <div class="card-grid">
-          <a class="layer-card media-card" href="/tools/local-ai-roi/">
-            <span class="media-thumb">
-              <img src="/assets/thumbs/tool-local-ai-roi.png" alt="地端 AI 雙機硬體投資回本試算器畫面預覽" width="1280" height="800" loading="lazy" />
-              <span class="media-pill">AI 系統試算</span>
-            </span>
-            <span class="media-body">
-              <span class="num">AI 實用工具</span>
-              <h3>地端 AI 雙機投資回本試算器</h3>
-              <p>用真實硬體售價、電費與雲端 API 費率，試算自建地端算力的損益兩平點。</p>
-            </span>
-          </a>
-          <a class="layer-card media-card" href="/tools/cashflow-gap/">
-            <span class="media-thumb">
-              <img src="/assets/thumbs/tool-cashflow-gap.png" alt="財務現金流與缺口分析系統畫面預覽" width="1280" height="800" loading="lazy" />
-              <span class="media-pill">理財核心工具</span>
-            </span>
-            <span class="media-body">
-              <span class="num">AI 實用工具</span>
-              <h3>財務現金流與缺口分析系統</h3>
-              <p>盤點每月收支、風險緩衝與未來缺口，把模糊焦慮化為清楚的財務路徑。</p>
-            </span>
-          </a>
-          <a class="layer-card media-card" href="/tools/fire-calculator/">
-            <span class="media-thumb">
-              <img src="/assets/thumbs/tool-fire-calculator.png" alt="FIRE 財務自由計算機畫面預覽" width="1280" height="800" loading="lazy" />
-              <span class="media-pill">退休路徑模擬</span>
-            </span>
-            <span class="media-body">
-              <span class="num">AI 實用工具</span>
-              <h3>FIRE 財務自由計算機</h3>
-              <p>輸入儲蓄率、預期報酬與通膨假設，即時推演財務自由目標金額與時間表。</p>
-            </span>
-          </a>
-        </div>
-        <p class="shorts-sub-note"><a href="/tools/">查看全部 22 套 AI 實用與理財工具 →</a></p>
-      </div>
-
-      <!-- Panel 2: Articles -->
-      <div class="showcase-panel" id="panel-articles" role="tabpanel" aria-labelledby="tab-articles" hidden>
-        <div class="card-grid">
-          <a class="layer-card media-card" href="/articles/three-statements-cashflow/">
-            <span class="media-thumb">
-              <img src="/assets/thumbs/article-three-statements-cashflow.png" alt="三張表看清現金流文章畫面預覽" width="1280" height="800" loading="lazy" />
-              <span class="media-pill gold">理財複利</span>
-            </span>
-            <span class="media-body">
-              <span class="num">專欄文章</span>
-              <h3>三張表看清現金流</h3>
-              <p>借鏡企業財報三表邏輯，一次理清家庭資金進出、真實損益與長期淨值結構。</p>
-            </span>
-          </a>
-          <a class="layer-card media-card" href="/articles/jiu-xuan-fa-life-algorithm/">
-            <span class="media-thumb">
-              <img src="/assets/thumbs/article-jiu-xuan-fa.png" alt="九玄法人生演算法文章畫面預覽" width="1280" height="800" loading="lazy" />
-              <span class="media-pill gold">東方經典轉譯</span>
-            </span>
-            <span class="media-body">
-              <span class="num">專欄文章</span>
-              <h3>九玄法：人生決策演算法</h3>
-              <p>把傳統東方哲學轉譯為現代人可執行的四維決策與身心校準框架。</p>
-            </span>
-          </a>
-          <a class="layer-card media-card" href="/articles/afraid-to-invest/">
-            <span class="media-thumb">
-              <img src="/assets/thumbs/article-afraid-to-invest.png" alt="為什麼你一直不敢開始投資文章畫面預覽" width="1280" height="800" loading="lazy" />
-              <span class="media-pill gold">行為財務</span>
-            </span>
-            <span class="media-body">
-              <span class="num">專欄文章</span>
-              <h3>為什麼你一直不敢開始投資？</h3>
-              <p>拆解損失趨避與決策癱瘓，用可控風險建立邁出第一步的行動紀律。</p>
-            </span>
-          </a>
-        </div>
-        <p class="shorts-sub-note"><a href="/articles/">瀏覽全部 36+ 篇深度專欄文章 →</a></p>
-      </div>
-
-      <!-- Panel 3: Papers -->
-      <div class="showcase-panel" id="panel-papers" role="tabpanel" aria-labelledby="tab-papers" hidden>
-        <div class="card-grid">
-          <a class="paper-showcase-card" href="/papers/25708385/">
-            <div>
-              <div class="badges">
-                <span class="badge teal">地端 AI × 硬體經濟學</span>
-                <span class="badge">Zenodo Preprint</span>
-              </div>
-              <h3>地端高階硬體跑 AI 真的能回本嗎？雙機 ROI 損益兩平實證模擬</h3>
-              <p>以台灣實際硬體報價、電價與人力成本校準，量化個人與小型團隊建置地端 AI 的投資回收門檻。</p>
-            </div>
-            <div class="paper-showcase-foot">
-              <span>DOI: 10.5281/zenodo.25708385</span>
-              <span>閱讀論文 →</span>
-            </div>
-          </a>
-          <a class="paper-showcase-card" href="/papers/25408385/">
-            <div>
-              <div class="badges">
-                <span class="badge gold">量化理財實證</span>
-                <span class="badge">Zenodo Preprint</span>
-              </div>
-              <h3>漲了就賣、跌了再買真的比較賺嗎？ETF 0050 單筆投資二十年再平衡實證</h3>
-              <p>回測 0050 二十年真實歷史序列，驗證不同停利與再平衡門檻在報酬、波動與最大回撤上的取捨。</p>
-            </div>
-            <div class="paper-showcase-foot">
-              <span>DOI: 10.5281/zenodo.25408385</span>
-              <span>閱讀論文 →</span>
-            </div>
-          </a>
-          <a class="paper-showcase-card" href="/papers/25188907/">
-            <div>
-              <div class="badges">
-                <span class="badge">決策架構 × 九玄法</span>
-                <span class="badge">Zenodo Preprint</span>
-              </div>
-              <h3>九玄法形式化框架：四維全息決策系統架構研究</h3>
-              <p>將跨領域決策脈絡轉化為結構化四維評估模型，銜接哲學洞察、AI 輔助推理與日常行動檢核。</p>
-            </div>
-            <div class="paper-showcase-foot">
-              <span>DOI: 10.5281/zenodo.25188907</span>
-              <span>閱讀論文 →</span>
-            </div>
-          </a>
-        </div>
-        <p class="shorts-sub-note"><a href="/papers/">前往研究發表典藏，依類型與主題檢索全部 68 筆作品 →</a></p>
-      </div>
-    </section>
-
-    <!-- 5. Multi-Channel Dual-Tab Shorts Hub -->
-    <section class="section" id="shorts-hub">
-      <div class="section-head">
-        <div>
-          <span class="kicker">跨界短影音現場</span>
-          <h2>雙頻道 YouTube Shorts</h2>
-        </div>
-        <div class="shorts-tabs" role="tablist" aria-label="短影音頻道切換">
-          <button class="shorts-tab" type="button" role="tab" id="tab-shorts-guitar" aria-selected="true" aria-controls="panel-shorts-guitar" data-shorts-tab="guitar">《一起彈吉他》Shorts</button>
-          <button class="shorts-tab" type="button" role="tab" id="tab-shorts-ai" aria-selected="false" aria-controls="panel-shorts-ai" data-shorts-tab="ai">《AI 複利進行曲》Shorts</button>
-        </div>
-      </div>
-
-      <!-- Guitar Shorts Panel (Auto-Synced 2x daily by sync-youtube-shorts.mjs) -->
-      <div class="shorts-panel" id="panel-shorts-guitar" role="tabpanel" aria-labelledby="tab-shorts-guitar">
+  <header class="site-head"><div class="wrap">
+    <a class="brand" href="/"><span class="mark">複</span>複利行動家 陳證安</a>
+    <button class="menu-btn" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="nav">☰</button>
+    <nav class="nav" id="nav"><a href="/" aria-current="page">首頁</a><a href="/articles/">專欄文章</a><a href="/papers/">典藏研究</a><a href="/tools/">AI 小工具</a><a href="/#show">Show</a><a class="nav-cta" href="/contact/">合作邀約</a></nav>
+  </div></header>
+  <main id="main">
+<section class="hero"><div class="hero-wm" aria-hidden="true">複利</div><div class="wrap">
+  <div class="hero-copy">
+    <div class="kicker"><span>複利行動家</span><span class="no">AI 實戰 × 量化複利 × 人文音樂</span></div>
+    <p class="eyebrow">複利行動家：</p>
+    <h1>化行動為<span class="gold">複利</span>，<br><span class="nw">加倍實踐你我的夢想。</span></h1>
+    <div class="rule"></div>
+    <p class="lead">結合半導體營運、財務複利、地端 AI 實作與人文音樂歷練，把抽象想法打造成可直接上手的試算工具、深度專欄與公開研究，陪你照著自己的節奏累積長期複利。</p>
+    <div class="hero-actions"><a class="btn primary" href="/tools/">探索 AI 小工具 →</a><a class="btn ghost" href="/contact/">合作邀約</a></div>
+    <div class="sign">複利行動家 陳證安</div>
+  </div>
+  <figure class="hero-portrait" style="margin:0">
+    <div class="frame"><img src="/assets/portrait-chen.jpg" alt="複利行動家 陳證安" width="900" height="1125"></div>
+    <div class="tag">吉他 · <span>寫作</span> · 研究</div>
+    <figcaption><span>GO GO BRIAN</span><span>COMPOUND IN ACTION</span></figcaption>
+  </figure>
+</div></section>
+<nav class="index-strip" aria-label="內容索引"><div class="wrap">
+  <a href="#articles"><span class="n">01</span><span class="t">專欄文章</span><span class="c">39 篇</span></a>
+  <a href="#papers"><span class="n">02</span><span class="t">典藏研究</span><span class="c">119 筆</span></a>
+  <a href="#tools"><span class="n">03</span><span class="t">AI 小工具</span><span class="c">22 套</span></a>
+  <a href="#show"><span class="n">04</span><span class="t">Show</span><span class="c">7 則</span></a>
+</div></nav>
+<section class="shelf-sec" id="articles"><div class="wrap"><div class="sec-head">
+  <div><div class="lbl">01 / 專欄文章</div><h2>專欄文章<span class="total" data-count="articles">39 篇</span><small>《AI 複利進行曲》</small></h2></div>
+  <div class="sec-tools"><a class="more" href="/articles/">走進書櫃看全部 →</a>
+    <div class="arrows"><button class="arrow" type="button" data-dir="-1" data-target="c-articles" aria-label="向左">‹</button><button class="arrow" type="button" data-dir="1" data-target="c-articles" aria-label="向右">›</button></div></div></div>
+</div>
+  <div class="carousel"><div class="track" id="c-articles"><a class="card" href="/articles/three-statements-cashflow/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">理財與現金流</span><span class="kind">專欄文章 · 《AI 複利進行曲》</span></div><span class="idx">01</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">理財與現金流</span></div>
+  <h3>三張表看清現金流</h3><p>以現金流量表、損益表與資產負債表，看清資金進出、損益與淨值。</p><span class="go">閱讀文章 →</span></div></a><a class="card" href="/articles/jiu-xuan-fa-life-algorithm/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">心理覺察與決策</span><span class="kind">專欄文章 · 《AI 複利進行曲》</span></div><span class="idx light">02</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">心理覺察與決策</span></div>
+  <h3>九玄法：現代人的人生演算法</h3><p>全息實踐全書，從道統原理、演算法轉譯到實作檢核。</p><span class="go">閱讀文章 →</span></div></a><a class="card" href="/articles/cloud-star-palace/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">經典與身心美學</span><span class="kind">專欄文章 · 《AI 複利進行曲》</span></div><span class="idx">03</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">經典與身心美學</span></div>
+  <h3>雲端上的星宮</h3><p>從《上清大洞真經》到茅山千年道統的現代身心美學。</p><span class="go">閱讀文章 →</span></div></a><a class="card" href="/articles/career-ceiling-human-nature/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">AI 與職涯系統</span><span class="kind">專欄文章 · 《AI 複利進行曲》</span></div><span class="idx">04</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">AI 與職涯系統</span></div>
+  <h3>突破職涯天花板的決勝機制：高手洞悉人性的6大破局心法</h3><p>從人性觀察切入職涯天花板，整理可練習的破局心法。</p><span class="go">閱讀文章 →</span></div></a><a class="card" href="/articles/avoid-peter-principle/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">AI 與職涯系統</span><span class="kind">專欄文章 · 《AI 複利進行曲》</span></div><span class="idx light">05</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">AI 與職涯系統</span></div>
+  <h3>如何避開「彼得原理」升遷陷阱，成為超級個體</h3><p>避開升遷後能力錯位的陷阱，改以超級個體方式累積可攜帶的能力。</p><span class="go">閱讀文章 →</span></div></a><a class="card" href="/articles/resume-guide/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">AI 與職涯系統</span><span class="kind">專欄文章 · 《AI 複利進行曲》</span></div><span class="idx">06</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">AI 與職涯系統</span></div>
+  <h3>最新履歷全攻略</h3><p>把履歷寫成清楚的價值提案，避開常見格式與表述地雷。</p><span class="go">閱讀文章 →</span></div></a><a class="card" href="/articles/career-strategy-plan/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">AI 與職涯系統</span><span class="kind">專欄文章 · 《AI 複利進行曲》</span></div><span class="idx">07</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">AI 與職涯系統</span></div>
+  <h3>全方位生涯戰略規劃書</h3><p>以生涯五事檢核，把長期方向、資源與下一步對齊。</p><span class="go">閱讀文章 →</span></div></a><a class="card" href="/articles/be-your-own-ceo/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">AI 與職涯系統</span><span class="kind">專欄文章 · 《AI 複利進行曲》</span></div><span class="idx light">08</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">AI 與職涯系統</span></div>
+  <h3>大 AI 時代做自己的CEO</h3><p>把個人工作系統當成一家公司來經營，保留可轉換的能力。</p><span class="go">閱讀文章 →</span></div></a><a class="card" href="/articles/ai-career-rebuild/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">AI 與職涯系統</span><span class="kind">專欄文章 · 《AI 複利進行曲》</span></div><span class="idx">09</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">AI 與職涯系統</span></div>
+  <h3>拒絕被AI淘汰！6大核心法則帶你重構職涯</h3><p>用六大核心法則重整職涯節奏，降低被工具浪潮推著走的風險。</p><span class="go">閱讀文章 →</span></div></a><a class="card" href="/articles/life-not-early-logout/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">理財與現金流</span><span class="kind">專欄文章 · 《AI 複利進行曲》</span></div><span class="idx">10</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">理財與現金流</span></div>
+  <h3>別為了財富自由提早登出人生</h3><p>提醒財富目標與身心節奏之間的取捨，避免只追求提早離場。</p><span class="go">閱讀文章 →</span></div></a><a class="card" href="/articles/micro-fire-blueprint/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">理財與現金流</span><span class="kind">專欄文章 · 《AI 複利進行曲》</span></div><span class="idx light">11</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">理財與現金流</span></div>
+  <h3>微 FIRE 實踐與加速藍圖</h3><p>以較小步的財務自由路徑，搭配 AI 工作流加速日常累積。</p><span class="go">閱讀文章 →</span></div></a><a class="card" href="/articles/asset-repair-asymmetry/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">理財與現金流</span><span class="kind">專欄文章 · 《AI 複利進行曲》</span></div><span class="idx">12</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">理財與現金流</span></div>
+  <h3>資產修復非對稱理論</h3><p>從修復與風險不對稱的角度，檢視資產波動後如何回到可承受範圍。</p><span class="go">閱讀文章 →</span></div></a><a class="card" href="/articles/cycle-survival/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">理財與現金流</span><span class="kind">專欄文章 · 《AI 複利進行曲》</span></div><span class="idx">13</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">理財與現金流</span></div>
+  <h3>週期生存法則</h3><p>把市場、工作與人生起伏看成週期，練習在不同階段調整節奏。</p><span class="go">閱讀文章 →</span></div></a><a class="card" href="/articles/existential-consumption/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">理財與現金流</span><span class="kind">專欄文章 · 《AI 複利進行曲》</span></div><span class="idx light">14</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">理財與現金流</span></div>
+  <h3>存在性消費</h3><p>在需要與想要之外，辨識那些支撐自我認同的消費選擇。</p><span class="go">閱讀文章 →</span></div></a><a class="card" href="/articles/savings-habit-upgrade/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">理財與現金流</span><span class="kind">專欄文章 · 《AI 複利進行曲》</span></div><span class="idx">15</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">理財與現金流</span></div>
+  <h3>儲蓄習慣的動態升級策略</h3><p>把儲蓄從一次性意志力，升級成可重複執行的動態策略。</p><span class="go">閱讀文章 →</span></div></a><a class="card" href="/articles/quantitative-wealth-discipline/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">理財與現金流</span><span class="kind">專欄文章 · 《AI 複利進行曲》</span></div><span class="idx">16</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">理財與現金流</span></div>
+  <h3>用量化紀律最佳化財富期望值</h3><p>用紀律與回測思維看待財富期望值，減少情緒化進出。</p><span class="go">閱讀文章 →</span></div></a><a class="card" href="/articles/ninety-seconds-brain-science/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">心理覺察與決策</span><span class="kind">專欄文章 · 《AI 複利進行曲》</span></div><span class="idx light">17</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">心理覺察與決策</span></div>
+  <h3>撐過90秒、做對3件事：用腦科學破關</h3><p>用腦科學拆解衝動與拖延，練習在關鍵九十秒做對下一步。</p><span class="go">閱讀文章 →</span></div></a><a class="card" href="/articles/not-ai-porter/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">AI 與職涯系統</span><span class="kind">專欄文章 · 《AI 複利進行曲》</span></div><span class="idx">18</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">AI 與職涯系統</span></div>
+  <h3>別再當 AI 的搬運工</h3><p>把重複搬運交給工具，把判斷、提問與決策留在自己手上。</p><span class="go">閱讀文章 →</span></div></a><a class="card" href="/articles/fatty-acid-wealth/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">理財與現金流</span><span class="kind">專欄文章 · 《AI 複利進行曲》</span></div><span class="idx">19</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">理財與現金流</span></div>
+  <h3>財富的生化代謝：從脂肪酸氧化看投資理財</h3><p>以脂肪酸代謝作比喻，說明收入、消耗與長期累積的節奏。</p><span class="go">閱讀文章 →</span></div></a><a class="card" href="/articles/vanishing-harvest/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">心理覺察與決策</span><span class="kind">專欄文章 · 《AI 複利進行曲》</span></div><span class="idx light">20</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">心理覺察與決策</span></div>
+  <h3>為什麼辛苦累積的果實，總在不經意間消逝？</h3><p>找出人生藍圖裡常被忽略的核心變數，避免成果在不知不覺中流失。</p><span class="go">閱讀文章 →</span></div></a><a class="card" href="/articles/parkinson-money-trap/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">理財與現金流</span><span class="kind">專欄文章 · 《AI 複利進行曲》</span></div><span class="idx">21</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">理財與現金流</span></div>
+  <h3>擺脫「賺多少花多少」的魔咒：結合帕金森定律的理財規劃指南</h3><p>結合帕金森定律，拆解收入上升後支出同步膨脹的理財慣性。</p><span class="go">閱讀文章 →</span></div></a><a class="card" href="/articles/afraid-to-invest/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">理財與現金流</span><span class="kind">專欄文章 · 《AI 複利進行曲》</span></div><span class="idx">22</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">理財與現金流</span></div>
+  <h3>為什麼你看了一堆理財文，卻遲遲不敢進場？</h3><p>梳理看了很多理財內容卻遲遲不敢行動的心理卡點。</p><span class="go">閱讀文章 →</span></div></a><a class="card" href="/articles/money-scripts/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">心理覺察與決策</span><span class="kind">專欄文章 · 《AI 複利進行曲》</span></div><span class="idx light">23</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">心理覺察與決策</span></div>
+  <h3>破除金錢腳本的枷鎖：運用心理學與 AI 重塑財富潛意識</h3><p>辨識金錢腳本與心理帳戶，再用心理學與 AI 重整財富潛意識。</p><span class="go">閱讀文章 →</span></div></a><a class="card" href="/articles/luck-free-wealth/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">理財與現金流</span><span class="kind">專欄文章 · 《AI 複利進行曲》</span></div><span class="idx">24</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">理財與現金流</span></div>
+  <h3>如何不靠運氣致富？從納瓦爾的智慧看真正的財富自由</h3><p>從納瓦爾的財富觀出發，區分運氣、技能與可累積的長期資產。</p><span class="go">閱讀文章 →</span></div></a><a class="card" href="/articles/reclaim-optionality/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">心理覺察與決策</span><span class="kind">專欄文章 · 《AI 複利進行曲》</span></div><span class="idx">25</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">心理覺察與決策</span></div>
+  <h3>找回理財與生涯的「選擇權」</h3><p>把理財與生涯選擇權找回來，降低被單一路徑綁住的焦慮。</p><span class="go">閱讀文章 →</span></div></a><a class="card" href="/articles/great-inheritance/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">理財與現金流</span><span class="kind">專欄文章 · 《AI 複利進行曲》</span></div><span class="idx light">26</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">理財與現金流</span></div>
+  <h3>大繼承時代：財富傳承解方</h3><p>整理大繼承時代的家庭財務風險，以及可先做好的傳承準備。</p><span class="go">閱讀文章 →</span></div></a><a class="card" href="/articles/dink-wealth-battle/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">理財與現金流</span><span class="kind">專欄文章 · 《AI 複利進行曲》</span></div><span class="idx">27</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">理財與現金流</span></div>
+  <h3>頂客族財富大作戰</h3><p>針對雙薪無子女家庭，盤點現金流、保障與長期安排。</p><span class="go">閱讀文章 →</span></div></a><a class="card" href="/articles/daily-startup/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">心理覺察與決策</span><span class="kind">專欄文章 · 《AI 複利進行曲》</span></div><span class="idx">28</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">心理覺察與決策</span></div>
+  <h3>每日啟動</h3><p>用一段晨間宣告，把一天的注意力與行動節奏重新啟動。</p><span class="go">閱讀文章 →</span></div></a><a class="card" href="/articles/compound-life-system/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">心理覺察與決策</span><span class="kind">專欄文章 · 《AI 複利進行曲》</span></div><span class="idx light">29</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">心理覺察與決策</span></div>
+  <h3>複利人生系統</h3><p>把 AI 槓桿與資產護城河放進同一套可回顧的人生系統。</p><span class="go">閱讀文章 →</span></div></a><a class="card" href="/articles/life-compound-equation/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">心理覺察與決策</span><span class="kind">專欄文章 · 《AI 複利進行曲》</span></div><span class="idx">30</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">心理覺察與決策</span></div>
+  <h3>人生複利系統方程式</h3><p>對照傳統版與 AI 賦能版的人生複利方程式，找出可調整的槓桿。</p><span class="go">閱讀文章 →</span></div></a><a class="card" href="/articles/mind-body-capital/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">經典與身心美學</span><span class="kind">專欄文章 · 《AI 複利進行曲》</span></div><span class="idx">31</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">經典與身心美學</span></div>
+  <h3>身心資本複利方程式</h3><p>把健康、金錢、精力與能力看成可累積的身心資本。</p><span class="go">閱讀文章 →</span></div></a><a class="card" href="/articles/ai-mind-cultivation/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">經典與身心美學</span><span class="kind">專欄文章 · 《AI 複利進行曲》</span></div><span class="idx light">32</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">經典與身心美學</span></div>
+  <h3>AI數位修心室</h3><p>以每天三分鐘的數位修心練習，整理情緒與注意力。</p><span class="go">閱讀文章 →</span></div></a><a class="card" href="/articles/feng-shui-notes/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">經典與身心美學</span><span class="kind">專欄文章 · 《AI 複利進行曲》</span></div><span class="idx">33</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">經典與身心美學</span></div>
+  <h3>風水筆記</h3><p>整理陽宅格局與日常心法筆記，作為可查閱的生活備忘。</p><span class="go">閱讀文章 →</span></div></a><a class="card" href="/articles/zhong-kui-odyssey/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">經典與身心美學</span><span class="kind">專欄文章 · 《AI 複利進行曲》</span></div><span class="idx">34</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">經典與身心美學</span></div>
+  <h3>鍾馗的千年奇幻漂流</h3><p>追溯鍾馗形象在東亞流轉與改寫的千年路徑。</p><span class="go">閱讀文章 →</span></div></a><a class="card" href="/articles/ai-mind-decision-system/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">經典與身心美學</span><span class="kind">專欄文章 · 《AI 複利進行曲》</span></div><span class="idx light">35</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">經典與身心美學</span></div>
+  <h3>AI時代的心智能量與決策系統</h3><p>從禪宗、內丹與心學走到個人 AI 知識庫的心智與決策手冊。</p><span class="go">閱讀文章 →</span></div></a><a class="card" href="/articles/dao-emptiness-four-dimensions/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">經典與身心美學</span><span class="kind">專欄文章 · 《AI 複利進行曲》</span></div><span class="idx">36</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">經典與身心美學</span></div>
+  <h3>道法自然、空性體觀與四維視界猜想</h3><p>以道法自然與空性體觀，整理四維視界的心智作業假設。</p><span class="go">閱讀文章 →</span></div></a></div></div>
+</section>
+<section class="shelf-sec" id="papers"><div class="wrap"><div class="sec-head">
+  <div><div class="lbl">02 / 典藏研究</div><h2>典藏研究<span class="total" data-count="papers">119 筆</span><small>Zenodo 與 SSRN 公開研究</small></h2></div>
+  <div class="sec-tools"><a class="more" href="/papers/">走進書櫃看全部 →</a>
+    <div class="arrows"><button class="arrow" type="button" data-dir="-1" data-target="c-papers" aria-label="向左">‹</button><button class="arrow" type="button" data-dir="1" data-target="c-papers" aria-label="向右">›</button></div></div></div>
+</div>
+  <div class="carousel"><div class="track" id="c-papers"><a class="card" href="/papers/25188907/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">九玄法與決策模型</span><span class="kind">論文與預印本</span></div><span class="idx light">01</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Formalizing the Jiu-Xuan-Fa Framework: A Four-Dimensional Holographic Decision Architecture</h3><p>傳統東方「五術」(山、醫、命、相、卜)歷經數百年至數千年演化,各自在不同的歷史脈絡與應用場景中發展出深厚的專業切角;然而,現代決策者在面對高波動、高不確定性的商業與生活環境時,若缺乏統一的觀看視角與高維度心法統攝,極易陷入「見盤不見人(主客倒置)」或「反覆重占成癮(噪聲放大)」的系統性困境。本文提出原創跨界決策架構——《九玄法》(Jiu-Xuan-Fa, J……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25374211/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">九玄法與決策模型</span><span class="kind">研究簡報與海報</span></div><span class="idx">02</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">研究簡報與海報</span><span class="tag">2026</span></div>
+  <h3>九玄經講記與九玄法實踐心法 (九玄法研究系列|研究簡報編號 JXF-10)</h3><p>This document presents the original text, commentary, and contemporary practical guide for the Jiu Xuan Jing ( Nine Profound Classic ) and the Jiu Xuan Method . It bridges traditio……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25836247/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">論文與預印本</span></div><span class="idx light">03</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Publication Figures: Staying Invested versus Cash-Exit Timing - In-Sample versus Out-of-Sample Wealth Across 55 Pre-Registered Equity Rules, Cash-Exit Overlay Costs, Family Distributions, and Cost-Turnover Frontier (TWSE Large-Cap Stocks, 2008-2026)</h3><p>Question: What do the four publication figures of the 55-rule pre-registered study show? Answer: Figure 1 maps in-sample vs out-of-sample ending wealth for all 55 rules (the primar……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25836236/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">公開資料集</span></div><span class="idx">04</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">公開資料集</span><span class="tag">2026</span></div>
+  <h3>Derived Results Dataset: Staying Invested versus Cash-Exit Timing - Pre-Registered Out-of-Sample Evidence on 55 Systematic Equity Rules in TWSE Large-Cap Stocks (2008-2026)</h3><p>Question: What are the derived results behind the 55-rule pre-registered horse race on 15 TWSE large-cap stocks (2008-2026)? Answer: This dataset contains every derived table and t……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25836227/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">開源研究工具</span></div><span class="idx light">05</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">開源研究工具</span><span class="tag">2026</span></div>
+  <h3>Reproducible Backtesting Engine and Verification Suite: Staying Invested versus Cash-Exit Timing - Pre-Registered Out-of-Sample Evidence on 55 Systematic Equity Rules in TWSE Large-Cap Stocks (2008-2026)</h3><p>Question: Can independent researchers reproduce the frozen pre-registered results of the 55-rule horse race? Answer: Yes. This MIT-licensed package bundles the v2 simulation engine……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25836219/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">論文與預印本</span></div><span class="idx">06</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>After Data-Snooping Corrections, Is Any of the 55 Rules Statistically Superior to Buy-and-Hold? White Reality Check, Hansen SPA, and Holm-Bonferroni Evidence (2008-2026)</h3><p>Question: After data-snooping corrections, is any of the 55 rules statistically superior to Buy-and-Hold? Answer: No. White Reality Check p = 0.7216 (log returns) / 0.4610 (arithme……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25836213/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">論文與預印本</span></div><span class="idx light">07</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>What Does the Cash-Exit Overlay Cost? Identical Momentum Rules With and Without a 200-Day Trend Filter in TWSE Large-Cap Stocks (2008-2026)</h3><p>Question: What does the cash-exit overlay cost? Answer: a large, regime-dependent amount. Comparing identical 12-1 top-3 monthly momentum rules that differ only by a 200-day-sMA ca……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25836209/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">論文與預印本</span></div><span class="idx">08</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Can the Pre-Registered In-Sample Winner Beat Buy-and-Hold Out-of-Sample? A Single-Shot Out-of-Sample Test of 55 Systematic Equity Rules in TWSE Large-Cap Stocks (2008-2026)</h3><p>Question: Can the pre-registered in-sample winner beat Buy-and-Hold out-of-sample in TWSE large-cap equities? Answer: No. The primary rule E_MomTrend_12-1m_K3_SMA200_M won 2008-201……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25836204/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">論文與預印本</span></div><span class="idx light">09</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Staying Invested vs. Cash-Exit Timing: Pre-Registered Out-of-Sample Evidence on Systematic Equity Rules in Taiwan</h3><p>Question: Can systematic long-only equity rules beat Buy-and-Hold after costs in the 15 largest TWSE stocks? Answer: The pre-registered primary rule - monthly 12-1 momentum that mo……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25833869/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">論文與預印本</span></div><span class="idx">10</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Publication Figures: DCA Wealth Paths and Cash-Drag Decomposition, In-Sample vs. Out-of-Sample Regime Breakdown, Lump-Sum Risk-Return Frontier, and 31-Day Debit-Date Tests (TWSE Equity ETFs, 2007-2026)</h3><p>Four 300-DPI publication PNG figures visualizing the core results of the P3 companion preprint: Figure 1 compares 0050 cumulative wealth paths (plain DCA NT$17.95 million vs traili……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25833865/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">公開資料集</span></div><span class="idx light">11</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">公開資料集</span><span class="tag">2026</span></div>
+  <h3>Derived Results Dataset: Dollar-Cost Averaging vs. Rally-Selling, Lump-Sum Rebalancing, and Monthly Debit-Date Tests Across Six TWSE Equity ETFs (2007-2026)</h3><p>Question: Where are the machine-readable derived tables behind the P3 companion preprint on dollar-cost averaging versus rally-selling? Answer: This CC BY 4.0 dataset bundles 8 rea……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25833852/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">開源研究工具</span></div><span class="idx">12</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">開源研究工具</span><span class="tag">2026</span></div>
+  <h3>Reproducible Backtesting Engine and Verification Suite: Dollar-Cost Averaging vs. Rally-Selling, Lump-Sum Rebalancing, and Debit-Date Tests in Six TWSE Equity ETFs (2007-2026)</h3><p>Question: Can every table and number in the P3 companion preprint be reproduced with a single command? Answer: Yes. Running `python3 run_all.py --verify-only` executes 10/10 pre-da……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25833844/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">論文與預印本</span></div><span class="idx light">13</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Does the Monthly Debit Date Matter in Dollar-Cost Averaging? 31-Day Calendar and Turn-of-the-Month Evidence from TWSE Equity ETFs (2007-2026)</h3><p>Question: Can retail investors meaningfully boost long-term dollar-cost averaging returns by scheduling automated ETF debits on a specific &quot;lucky&quot; calendar date or turn-of-the-mont……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25833794/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">論文與預印本</span></div><span class="idx">14</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Lump-Sum Investing in TWSE Equity ETFs (2007-2026): Why Semi-Annual Stock-Deposit Rebalancing Dominates Active Rally-Selling on the Risk-Return Frontier</h3><p>Question: For a NT$1,000,000 lump sum invested in 0050 from January 2, 2007 through November 30, 2026, how do 100% Buy-and-Hold, semi-annual stock-deposit rebalancing, and 24 activ……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25833750/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">論文與預印本</span></div><span class="idx light">15</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Rally-Selling and Dip-Buying vs. Plain Monthly Dollar-Cost Averaging Across Six TWSE Equity ETFs: Cash-Drag Decomposition, Sale-Price Anchoring, and Decade Regime Dependence (2007-2026)</h3><p>Question: How much of the wealth gap between active rally-selling (take-profit then dip re-entry) and plain monthly dollar-cost averaging comes from explicit transaction costs vers……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25833744/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">論文與預印本</span></div><span class="idx">16</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Does Selling After Rallies and Buying Back on Dips Beat Dollar-Cost Averaging? Evidence from TWSE Equity ETFs, 2007-2026</h3><p>Question: Does selling after rallies and buying back on dips, timing lump-sum exits, or chasing a &quot;lucky&quot; monthly debit date beat plain dollar-cost averaging (DCA) across 6 TWSE eq……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25831762/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">論文與預印本</span></div><span class="idx light">17</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Publication Figures: Real Equity-Deposit Co-Movement Regimes, CRRA Consumption Welfare Trade-Offs, Capital Multipliers, and Taiwan Stress Bootstrap</h3><p>Four 300-DPI publication PNG figures visualizing every core empirical and simulation result of Pure Withdrawal-Side Guardrails Under Changing Real Equity-Deposit Co-Movement: Track……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25831758/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">公開資料集</span></div><span class="idx">18</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">公開資料集</span><span class="tag">2026</span></div>
+  <h3>Derived Results Dataset: Pure Withdrawal-Side Guardrails, Real Equity-Deposit Co-Movement, and CRRA Consumption Welfare (Taiwan, United States, Global Developed)</h3><p>Machine-readable derived results dataset (7 CSV files + master JSON + README + CITATION.cff + CC BY 4.0 LICENSE) tabulating Tables 1-4, required capital multipliers (Table 5), text……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25831752/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">開源研究工具</span></div><span class="idx light">19</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">開源研究工具</span><span class="tag">2026</span></div>
+  <h3>Reproducible Verification, Table 1 Audit, and Independent Simulation Code for Pure Withdrawal-Side Guardrails Under Changing Real Equity-Deposit Co-Movement</h3><p>MIT-licensed Python verification and independent simulation suite for Pure Withdrawal-Side Guardrails Under Changing Real Equity-Deposit Co-Movement. Passes 12/12 synthetic known-a……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25831744/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">論文與預印本</span></div><span class="idx">20</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Retirement Capital Multipliers Under Positive Co-Movement and Taiwan -3.0% De-Drifted Stress Bootstrap for Equity-Deposit Guardrails</h3><p>Under positive real equity-deposit co-movement (rho = +0.5), Bounded Guardrails [85%, 120%] reduce required starting capital by 12.0% at 90% survival (108.50 vs. 123.30; implied w0……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25831741/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">論文與預印本</span></div><span class="idx light">21</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Bounded vs. Unbounded Guyton-Klinger Guardrails in Retirement Decumulation: CRRA Certainty-Equivalent Welfare and the Indispensability of the 85% Spending Floor</h3><p>With static 60/40 allocation and zero market timing, Bounded Guyton-Klinger guardrails [85%, 120%] raise 30-year survival by +13.33 pp in Track A (rho = +0.5) and +12.31 to +14.09 ……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25831737/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">論文與預印本</span></div><span class="idx">22</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Inflation-Regime Real Equity-Deposit Co-Movement Across Taiwan, the United States, and Global Developed Markets: Empirical Evidence and Parametric Survival Drag</h3><p>Monthly real equity-deposit correlation increases in top-quartile inflation months across Taiwan (+0.039 to +0.124), the United States (-0.038 to +0.081; annual +0.133), and Global……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25831726/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">論文與預印本</span></div><span class="idx light">23</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Pure Withdrawal-Side Guardrails Under Changing Real Equity-Deposit Co-Movement: CRRA Consumption Welfare and Cross-Market Evidence</h3><p>Bounded Guyton-Klinger withdrawal guardrails ([85%, 120%] of initial real spending) sustain 83.61% 30-year survival under positive real equity-deposit co-movement (rho = +0.5, +13.……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25831129/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">論文與預印本</span></div><span class="idx">24</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Publication Figures: Wealth Paths, Crisis Drawdowns, and Critical Volatility of Leveraged ETF-Cash Portfolios in Taiwan</h3><p>Question: Which figures visualize the cumulative wealth paths, crisis drawdowns, and critical volatility threshold of 50/50 leveraged ETF-cash portfolios versus 100% 0050 in Taiwan……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25831119/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">公開資料集</span></div><span class="idx light">25</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">公開資料集</span><span class="tag">2026</span></div>
+  <h3>Derived Results Dataset: Leveraged ETFs Combined with Cash vs. Market Index in Taiwan (00631L, 00675L, 0050, 2003-2026)</h3><p>Question: Where are the machine-readable derived tables for Taiwan 50/50 leveraged ETF-cash backtests, crisis drawdowns, 00675L/TAIEX robustness, and volatility-drag parameters? An……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25831114/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">開源研究工具</span></div><span class="idx">26</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">開源研究工具</span><span class="tag">2026</span></div>
+  <h3>Reproducible Backtest and Verification Code: Leveraged ETFs Combined with Cash vs. Market Index in Taiwan (00631L, 00675L, 0050)</h3><p>Question: Can every backtest number, crisis drawdown, 00675L/TAIEX robustness check, critical volatility estimate, and figure in the Taiwan leveraged ETF-cash series be reproduced ……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25831106/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">論文與預印本</span></div><span class="idx light">27</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Volatility Drag, Critical Volatility Threshold, and Implied Futures Roll Cost in Taiwan 2x Leveraged ETFs</h3><p>Question: Above what critical volatility sigma* does volatility drag cause a 2x daily leveraged ETF to underperform the 1x index in long-run geometric growth, and did Taiwan&#x27;s 0063……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25831102/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">論文與預印本</span></div><span class="idx">28</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Crisis Drawdowns, Recovery Times, and Index Robustness of 50/50 Leveraged ETF-Cash Portfolios in Taiwan (2003-2026)</h3><p>Question: Does holding 50% cash alongside a 2x leveraged ETF cushion severe crisis drawdowns, speed up recovery, and hold under 00675L and the TAIEX total-return index? Answer: Onl……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25831094/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">論文與預印本</span></div><span class="idx light">29</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Can 50% 2x Leveraged ETF Plus 50% Cash Replace a Market Index ETF? Terminal Wealth, Sharpe Ratio, and Rebalancing in Taiwan</h3><p>Question: Can a quarterly rebalanced portfolio of 50% daily 2x leveraged equity ETF (00631L / synthetic 2x) plus 50% cash replace a 100% buy-and-hold 0050 index ETF on terminal wea……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25830975/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">論文與預印本</span></div><span class="idx">30</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Publication Figures: After-Tax Performance, Tax Brackets, and Drawdown of Taiwan High-Dividend ETFs vs. 0050</h3><p>Three 300-DPI publication PNG figures visualizing the verified backtest results for Taiwan ETFs 0050, 0056, 00878, and 00919 over Window 1 (2022-11-01 to 2026-12-29, W0 = TWD 1,000……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25830964/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">公開資料集</span></div><span class="idx light">31</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">公開資料集</span><span class="tag">2026</span></div>
+  <h3>Derived Results Dataset: After-Tax Performance of High-Dividend ETFs vs. Market-Cap Index ETFs in Taiwan (0050, 0056, 00878, 00919)</h3><p>Question: Where are the machine-readable derived tables for Taiwan ETF after-tax total returns, Sharpe ratios, tax-drag decompositions, and principal-size cap effects? Answer: This……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25830956/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">開源研究工具</span></div><span class="idx">32</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">開源研究工具</span><span class="tag">2026</span></div>
+  <h3>Reproducible Backtest and Verification Code: After-Tax Performance of High-Dividend ETFs vs. Market-Cap Index ETFs in Taiwan</h3><p>Question: Can every after-tax backtest number, Sharpe ratio, tax-drag decomposition, and figure in the Taiwan ETF series (0050, 0056, 00878, 00919) be reproduced with a single comm……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25830951/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">論文與預印本</span></div><span class="idx light">33</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Dividend Tax Credit Caps, Supplementary Health Insurance Thresholds, and Principal-Size Effects in Taiwan ETF Investing</h3><p>Question: At what principal sizes (TWD 1M to TWD 30M) do Taiwan&#x27;s TWD 80,000 annual dividend tax credit cap and TWD 20,000 supplementary NHI premium threshold bind, and how do they……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25830945/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">論文與預印本</span></div><span class="idx">34</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Dividend Tax Drag vs. Pre-Tax Return Gap: Decomposing After-Tax Performance of High-Dividend ETFs in Taiwan</h3><p>Question: How much of the after-tax wealth shortfall of Taiwan high-dividend ETFs (0056, 00878, 00919) relative to the market-cap index ETF (0050) comes from dividend taxation and ……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25830937/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">論文與預印本</span></div><span class="idx light">35</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>After-Tax Total Return, Sharpe Ratio, and Drawdown of High-Dividend ETFs vs. Market-Cap Index ETFs in Taiwan</h3><p>Question: Do Taiwan high-dividend ETFs (0056, 00878, 00919) outperform the market-cap index ETF (0050) in after-tax total return, Sharpe ratio, and maximum drawdown when dividends ……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25830843/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">論文與預印本</span></div><span class="idx">36</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Publication Figures: Required Self-Prepared Capital Reduction, BOOT24 35-Year Survival, and Return-Layer Robustness in Taiwan</h3><p>Three 300-DPI publication PNG figures visualizing the core results of Public Pensions and Flexible Withdrawal Rules in Taiwan: required self-prepared capital and percentage reducti……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25830837/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">公開資料集</span></div><span class="idx light">37</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">公開資料集</span><span class="tag">2026</span></div>
+  <h3>Derived Results Dataset: Public Pensions and Flexible Withdrawal Rules in Taiwan (Required Retirement Capital, 35-Year Survival, and Robustness Layers)</h3><p>Question: Where are the machine-readable derived tables for Taiwan public pension capital reductions and 35-year retirement survival rates? Answer: This CC BY 4.0 dataset bundles 7……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25830827/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">開源研究工具</span></div><span class="idx">38</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">開源研究工具</span><span class="tag">2026</span></div>
+  <h3>Reproducible Simulation and Verification Code: Public Pensions and Flexible Withdrawal Rules in Taiwan</h3><p>Question: Can every table and number in Public Pensions and Flexible Withdrawal Rules in Taiwan be reproduced exactly with a single command? Answer: Yes. Running python3 run_all.py……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25830822/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">論文與預印本</span></div><span class="idx light">39</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Return-Model Sensitivity, Nominal Pension Erosion, and Extreme Stress Testing for 35-Year Retirement Portfolios in Taiwan</h3><p>Question: How sensitive are 35-year Taiwan retirement survival rates to the return-generating model (H15/H20 vs. BOOT24, BOOT12, MC5, MC4), nominal labor pension erosion (R2), draw……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25830818/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">論文與預印本</span></div><span class="idx">40</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Pension Claiming Age, Five-Year Bridge Financing, and 35-Year Retirement Survival Under Flexible Withdrawals in Taiwan</h3><p>Question: Under a 70/30 equity-deposit portfolio and the 3%-4%-5% flexible withdrawal rule over 35 years (ages 60-95), how does deferring Labor Insurance claiming to age 65 with ve……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25830809/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">論文與預印本</span></div><span class="idx light">41</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Public Pension Capital Reduction and Benefit-Cut Resilience in Taiwan: Required Self-Prepared Retirement Assets Under Labor Insurance Haircuts</h3><p>Question: How much self-prepared retirement capital do Taiwanese households save at age 60 when the Labor Insurance old-age annuity and new-system labor pension are counted, and ho……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25830802/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">論文與預印本</span></div><span class="idx">42</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Public Pensions and Flexible Withdrawal Rules in Taiwan: How Much Must Households Save for Retirement?</h3><p>Question: How much self-prepared retirement capital do Taiwanese households need once the Labor Insurance old-age annuity and the new-system labor pension are counted under a 70/30……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25822466/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">論文與預印本</span></div><span class="idx light">43</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Efficiency Frontier, 54-Cell Sensitivity Heatmaps, CRRA Welfare, and Drawdown Compression Figures for Cross-Market Retirement Decumulation</h3><p>Question: What do the cross-market equity allocation frontiers, 54-cell sensitivity heatmaps, CRRA welfare comparisons, and drawdown compression figures show across Taiwan, U.S., a……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25822462/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">公開資料集</span></div><span class="idx">44</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">公開資料集</span><span class="tag">2026</span></div>
+  <h3>Cross-Market Derived Simulation Results, 54-Cell Sensitivity Matrices, and Split-Audit Benchmark Dataset for Retirement Decumulation (Taiwan, U.S., and Global Developed)</h3><p>Question: Where are the ready-to-use cross-market simulation tables, 54-cell sensitivity matrices, and split-audit results for Taiwan (2003-2026), U.S. (1926-2024), and Global Deve……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25822460/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">開源研究工具</span></div><span class="idx light">45</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">開源研究工具</span><span class="tag">2026</span></div>
+  <h3>Reproducible Simulation, Data Rebuild, and 12-Test Verification Code for Bounded Dynamic Withdrawal and Drawdown De-Risking in Retirement Decumulation</h3><p>Question: How can researchers verify all 12 synthetic proofs, rebuild official primary market data, and check every published table cell for the P1 retirement decumulation study in……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25822458/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">論文與預印本</span></div><span class="idx">46</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Retirement Asset Allocation Frontier, 54-Cell Parameter Sensitivity, and ETF Stock Split Audit in Cross-Market Decumulation Backtests</h3><p>Question: Where does the 35-year retirement survival frontier peak across 40%-100% equity, how stable is the 54-cell parameter surface, and how severely does an unadjusted ETF stoc……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25822456/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">論文與預印本</span></div><span class="idx light">47</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Drawdown Control and Half-Recovery Hysteresis in Retirement Portfolios: Empirical Maximum Drawdown Compression and Trigger Chattering Across Three Markets</h3><p>Question: How effectively does a lagged -20% real equity drawdown halving switch with half-recovery hysteresis (-10% re-entry) compress maximum drawdowns and suppress chattering ac……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25822454/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">經典文化與身心</span><span class="kind">論文與預印本</span></div><span class="idx">48</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Safe Withdrawal Rate and Dynamic Withdrawal Rules in Retirement: Cross-Market CRRA Certainty-Equivalent Welfare Across Taiwan, the United States, and Global Developed Markets</h3><p>Question: Across Taiwan (2003-2026), the United States (1926-2024), and Global Developed 23 Markets (1990-2024), which canonical retirement withdrawal rule maximizes risk-averse co……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25822445/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">論文與預印本</span></div><span class="idx light">49</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Bounded Dynamic Withdrawal and Drawdown De-Risking in Retirement Decumulation: Evidence from Taiwan, U.S., and Global Markets</h3><p>Question: How should retirees jointly calibrate equity allocation, drawdown de-risking, and dynamic withdrawals across Taiwan (2003-2026), the United States (1926-2024), and Global……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25818207/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">經典文化與身心</span><span class="kind">論文與預印本</span></div><span class="idx">50</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Tokens per Second, Inference Latency, and Correctness Figures for Local LLM Research Production</h3><p>These two benchmark figures compare tokens per second and inference latency across five local large language models on a 128 GB unified-memory laptop, showing that a 4-bit mixture-……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25818205/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">AI 系統與隱私</span><span class="kind">公開資料集</span></div><span class="idx light">51</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">公開資料集</span><span class="tag">2026</span></div>
+  <h3>Human Evaluation and Memory Utilization Dataset for 60 Local LLM Inference Runs on a 128 GB Unified-Memory Laptop</h3><p>This human evaluation and memory utilization dataset records all 60 audited local LLM inference runs across five open-weight models on a 128 GB unified-memory laptop, where peak GP……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25818203/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">AI 系統與隱私</span><span class="kind">開源研究工具</span></div><span class="idx">52</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">開源研究工具</span><span class="tag">2026</span></div>
+  <h3>Benchmarking and Model Quantization Evaluation Code for Local LLM Inference on a 128 GB Laptop</h3><p>This open-source benchmarking and model quantization evaluation software reproduces the 60-run local LLM inference study in which a 4-bit mixture-of-experts model (Qwen4-35B-A3B-UD……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25817955/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">AI 系統與隱私</span><span class="kind">論文與預印本</span></div><span class="idx light">53</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Local LLM Inference and Model Selection for Research Production: A Human-Audited Benchmark on a 128 GB Unified-Memory Laptop</h3><p>Across 60 human-audited local LLM inference runs on a 128 GB unified-memory laptop, a 4-bit quantized mixture-of-experts model (Qwen4-35B-A3B-UD-IQ4_XS) passed 12/12 production che……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25716465/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">AI 系統與隱私</span><span class="kind">開源研究工具</span></div><span class="idx">54</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">開源研究工具</span><span class="tag">2026</span></div>
+  <h3>ai-dream-replay-lab: Reproducible Sequential-Learning, Sleep-like Replay Dose-Response, Orthogonal Pruning &amp; Rhythmic Consolidation Simulator (SW-06)</h3><p>Reproducible NumPy-based simulation engine, 12-assertion deterministic referee auditor, and bilingual SVG/PNG figure generator accompanying the dual-edition Zenodo working papers o……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25716463/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">AI 系統與隱私</span><span class="kind">論文與預印本</span></div><span class="idx light">55</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Do AI Systems Dream? A Three-Layer Analysis of Sleep-like Replay Algorithms, from Wake-Sleep and Experience Replay to Sleep-Time Compute and Calibration</h3><p>Abstract: Public and engineering debates on &#x27;Do AI systems dream?&#x27; stall as binary yes/no disputes because the word conflates phenomenal sleep experience with offline memory consol……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25713045/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">AI 系統與隱私</span><span class="kind">開源研究工具</span></div><span class="idx">56</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">開源研究工具</span><span class="tag">2026</span></div>
+  <h3>bilingual-cognitive-routing-lab: Zero-Dependency Python Verification Engine &amp; Bilingual Cognitive Routing Protocol (BCRP) Prompt Toolkit</h3><p>bilingual-cognitive-routing-lab (v1.0.0, SW-05) is a zero-dependency pure-Python (≥3.10) open-source verification engine, CLI, and deployable prompt-engineering toolkit accompanyin……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25713042/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">AI 系統與隱私</span><span class="kind">論文與預印本</span></div><span class="idx light">57</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Cognitive Architecture of Chinese and English, Discrete State-Space Compression, and a Theoretical Bilingual Cognitive Routing Protocol for Large Language Models</h3><p>This working paper presents a theoretical framework synthesis, exact discrete algebraic enumeration, and prompt-engineering protocol design. All quantitative compression ratios, st……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25713037/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">AI 系統與隱私</span><span class="kind">論文與預印本</span></div><span class="idx">58</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>中英文認知結構、離散狀態空間壓縮與大型語言模型雙語認知路由協定之理論架構分析 [Cognitive Architecture of Chinese and English, Discrete State-Space Compression, and a Theoretical Bilingual Cognitive Routing Protocol for Large Language Models]</h3><p>【研究架構】 本研究為理論架構整合、離散代數全量枚舉計算與提示詞工程協定設計工作論文,探討自然語言結構(英文形合線性語法與中文意合二維表徵)如何分別關聯人類認知偏置、東西方離散符號計算架構,以及現代大型語言模型(LLM)之跨語系推理行為。 【數學驗證與機制分析】 經確定性零依賴 Python 全量枚舉程式與 8 項自動化內部一致性檢查(8/8 全數通過,配套……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25710523/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">AI 系統與隱私</span><span class="kind">開源研究工具</span></div><span class="idx light">59</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">開源研究工具</span><span class="tag">2026</span></div>
+  <h3>vram-scheduling-utilization-lab: Zero-Dependency Python Simulation Engine &amp; Interactive Calculator for Dual-Machine Local AI VRAM Scheduling, Batching Overhead, and Shapley Utilization Attribution</h3><p>vram-scheduling-utilization-lab (v1.0.0, SW-04) is a 100% English, zero-dependency pure-Python (≥3.10) open-source simulation toolkit, publication-grade English SVG/PNG chart gener……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25710521/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">AI 系統與隱私</span><span class="kind">論文與預印本</span></div><span class="idx">60</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Where Does Local AI Utilization Leak? A Parameterized Simulation of VRAM Batching and Changeover Overhead in Dual-Machine On-Premises Systems</h3><p>Preprint (v1.0.0, English Primary Edition) — Accompanied by open-source zero-dependency Python software archive SW-04 ( vram-scheduling-utilization-lab v1.0.0 , MIT License, 10.528……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25708387/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">AI 系統與隱私</span><span class="kind">開源研究工具</span></div><span class="idx light">61</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">開源研究工具</span><span class="tag">2026</span></div>
+  <h3>local-ai-dual-machine-roi-lab: Zero-Dependency Python Engine &amp; Interactive Calculator for Dual-Machine Local AI ROI, Break-Even Analysis, and Taipower Progressive Electricity Modeling</h3><p>local-ai-dual-machine-roi-lab (v1.0.0, SW-03) is a 100% English, zero-dependency pure-Python (≥3.10) open-source toolkit and standalone HTML5 interactive calculator (with pyproject……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25708385/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">AI 系統與隱私</span><span class="kind">論文與預印本</span></div><span class="idx">62</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Can Buying High-End Hardware for Local AI Ever Pay for Itself? A Dual-Machine ROI Break-Even Simulation Calibrated on Real Market Prices and Labor Rates</h3><p>Preprint (v1.0.0) — Bilingual package (English primary PDF + Traditional Chinese full PDF) accompanied by open-source software toolkit SW-03 ( 10.5281/zenodo.25708387 , MIT License……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25642379/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">系統模擬與資料基準</span><span class="kind">論文與預印本</span></div><span class="idx light">63</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>A 388,800-Scenario Audited Benchmark of Visual Chart Deception, Simpson&#x27;s Paradox, Base-Rate Neglect, and A/B Testing Sequential Peeking Mortality (Data Descriptor for DS-6)</h3><p>Data Descriptor Preprint documenting the open benchmark dataset DS-6 ( 10.5281/zenodo.25636265 , Concept DOI: 10.5281/zenodo.25636264) and its companion A2 visual field guide POSTE……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25642375/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">AI 系統與隱私</span><span class="kind">論文與預印本</span></div><span class="idx">64</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>A 324,000-Scenario Audited Benchmark for Cross-Lingual Legal Semantic Reversal, Traditional-Simplified Chinese Lexical Drift, and Multilingual LLM Prompt Constraint Decay (Data Descriptor for DS-7)</h3><p>Data Descriptor Preprint documenting the open benchmark dataset DS-7 ( 10.5281/zenodo.25636254 , Concept DOI: 10.5281/zenodo.25636253). Deploying large language models (LLMs) in cr……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25642248/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">開源研究工具</span></div><span class="idx light">65</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">開源研究工具</span><span class="tag">2026</span></div>
+  <h3>tw-etf-backtest-audit-lab: Open-Source Python Toolkit for Taiwan ETF Backtest 10-Point Auditing, Unadjusted Split Repair, rf-Adjusted Sharpe Diagnostics, and 54C Dividend Tax / 2nd-Gen NHI Modeling</h3><p>tw-etf-backtest-audit-lab (v1.0.0) is a zero-dependency pure-Python (≥3.10) open-source quantitative finance toolkit (with pyproject.toml , CLI, CITATION.cff , MIT License, automat……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25642246/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">經典文化與身心</span><span class="kind">公開資料集</span></div><span class="idx">66</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">公開資料集</span><span class="tag">2026</span></div>
+  <h3>I-Ching 64-Hexagram Q6 Hypercube Adjacency Matrix, Bagua 8x8 Spatial Permutation &amp; 384-State Meihua Game-Theory Unified JSON/CSV Benchmark</h3><p>A unified, machine-readable English JSON + CSV graph and spectral benchmark deterministically generated by yijing-q6-graph-toolkit (10.5281/zenodo.25642244) , providing ready-to-pa……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25642244/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">經典文化與身心</span><span class="kind">開源研究工具</span></div><span class="idx light">67</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">開源研究工具</span><span class="tag">2026</span></div>
+  <h3>yijing-q6-graph-toolkit: Zero-Dependency Python Engine for I-Ching Q6 Hypercube Geometry, Random Walks, Bagua Spatial Permutation, Meihua Game Theory, and Huangji Spectral Analysis</h3><p>yijing-q6-graph-toolkit (v1.0.0) is a zero-dependency pure-Python (≥3.10) open-source software package (with pyproject.toml , CLI exporter, CITATION.cff , MIT License, automated un……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25636701/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">系統模擬與資料基準</span><span class="kind">公開資料集</span></div><span class="idx">68</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">公開資料集</span><span class="tag">2026</span></div>
+  <h3>Tandem Production Line Variability Governance Dataset: Kingman VUT Hockey-Stick, Whitt QNA, CONWIP MVA, and Cobham Non-Preemptive Priority Rush-Order Effects (120,000 Audited Scenarios)</h3><p>A 120,000-scenario industrial engineering queueing dataset ( .parquet + full .csv + 1,000-row preview + 2 PNG charts + CITATION.cff + conservation audit) quantifying the Kingman VU……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25636657/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">系統模擬與資料基準</span><span class="kind">公開資料集</span></div><span class="idx light">69</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">公開資料集</span><span class="tag">2026</span></div>
+  <h3>Computational Musicology &amp; Guitar Biomechanics Dataset: 631,460 Multi-Tuning Fretboard Voicings, Plomp-Levelt Harmonic Roughness, and Mandarin/Taiwanese Tone-Melody Alignment (963,850 Audited Records)</h3><p>A 963,850-row computational musicology, acoustics, and tonal-linguistics dataset ( .parquet + full .csv + 1,000-row previews + 6 PNG charts + Colab notebook + 14-check referee.py )……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25636632/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">系統模擬與資料基準</span><span class="kind">公開資料集</span></div><span class="idx">70</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">公開資料集</span><span class="tag">2026</span></div>
+  <h3>Mechanism Design &amp; Incentive Vulnerability Benchmark: Goodhart KPI Gaming, Subscription Pricing Arbitrage, and Fair Division Strategyproofness (344,640 Audited Scenarios)</h3><p>A 344,640-row game theory and mechanism design benchmark ( .parquet + full .csv + 1,000-row previews + 6 PNG charts + Colab notebook + 14-check referee.py ) quantifying incentive e……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25636611/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">系統模擬與資料基準</span><span class="kind">公開資料集</span></div><span class="idx light">71</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">公開資料集</span><span class="tag">2026</span></div>
+  <h3>Creator Economy &amp; Algorithmic Traffic Physics Benchmark: Short-Video Tiered Traffic Pools, Content Asset Half-Life, and SIR Viral K-Factor Phase Transitions (324,000 Audited Scenarios)</h3><p>A 324,000-row computational creator-economy and traffic-physics dataset ( .parquet + full .csv + 1,000-row previews + 6 PNG charts + Colab notebook + 14-check referee.py ): 9A Shor……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25636604/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">公開資料集</span></div><span class="idx">72</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">公開資料集</span><span class="tag">2026</span></div>
+  <h3>Personal Finance Actuarial Simulation Suite: Longevity &amp; Long-Term Care Ruin Phase, Mortgage Grace-Period Arbitrage, and 4-State Absorbing Markov Agency Funnel (324,000 Audited Scenarios)</h3><p>A 324,000-row audited actuarial &amp; household finance simulation suite ( .parquet + full .csv + 1,000-row previews + 6 PNG charts + Colab notebook + independent 14-check referee.py )……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25636578/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">經典文化與身心</span><span class="kind">公開資料集</span></div><span class="idx light">73</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">公開資料集</span><span class="tag">2026</span></div>
+  <h3>Ziwei Doushu 144-Chart Directed Sihua Flying-Star Graph Topology &amp; Three-Layer Collision Dataset (172,800 Audited Transitions)</h3><p>An exhaustive 172,800-row directed graph topology dataset ( .parquet + full .csv + 1,000-row sample + 2 PNG charts + CITATION.cff + audit extract) enumerating all 144 Ziwei Doushu ……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25636565/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">經典文化與身心</span><span class="kind">公開資料集</span></div><span class="idx">74</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">公開資料集</span><span class="tag">2026</span></div>
+  <h3>Pure Maoshan Qimen Dunjia 100-Year Hourly Chart, Shannon Entropy, and Tail-Risk Clustering Dataset (1950-2049, 438,300 Audited Charts)</h3><p>A complete 100-year (1950–2049) hourly Qimen Dunjia symbolic-system dataset comprising 438,300 audited charts (delivered in .parquet + full .csv + 1,000-row sample + 2 PNG charts +……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25636301/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">系統模擬與資料基準</span><span class="kind">公開資料集</span></div><span class="idx light">75</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">公開資料集</span><span class="tag">2026</span></div>
+  <h3>EV DC Fast-Charging Station Queueing Avalanche, 80% SoC Taper, Idle-Occupancy Fee, and Balking Discrete-Event Simulation Dataset (119,232 Audited Scenarios)</h3><p>A two-edition discrete-event simulation (DES) dataset totaling 119,232 audited scenarios (delivered in .parquet + full .csv + 1,000-row previews + 4 PNG visualizations + Colab v6 n……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25636291/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">公開資料集</span></div><span class="idx">76</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">公開資料集</span><span class="tag">2026</span></div>
+  <h3>Taiwan ETF (0050 / 0056 / 2x Leveraged / Cash) 31-Debit-Day Multi-Regime Dynamic DCA &amp; Rebalancing Backtest Grid (111,600 Audited Scenarios)</h3><p>A 111,600-row audited quantitative finance dataset (delivered in .parquet + full .csv + 1,000-row preview + 2 PNG charts + CITATION.cff + audit extract) evaluating all 31 calendar ……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25636289/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">AI 系統與隱私</span><span class="kind">研究簡報與海報</span></div><span class="idx light">77</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">研究簡報與海報</span><span class="tag">2026</span></div>
+  <h3>Zero-Trust Bidirectional Local De-Identification Gateway for Unified-Memory Edge LLM Inference: Reference System Architecture Poster</h3><p>A single-page A2 landscape reference system architecture poster formalizing the Zero-Trust Bidirectional Local De-Identification Gateway for unified-memory edge LLM inference in re……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25636286/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">系統模擬與資料基準</span><span class="kind">研究簡報與海報</span></div><span class="idx">78</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">研究簡報與海報</span><span class="tag">2026</span></div>
+  <h3>The Statistical &amp; Data Visualization Traps Field Guide: Quantitative Evidence from 388,800 Audited Scenarios (Chart Deception, Simpson&#x27;s Paradox, Base-Rate Neglect &amp; A/B Peeking)</h3><p>A high-resolution, single-page A2 landscape reference poster summarizing 388,800 deterministically audited scenarios (14/14 hard referee checks PASS) across four pervasive pitfalls……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25636265/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">系統模擬與資料基準</span><span class="kind">公開資料集</span></div><span class="idx light">79</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">公開資料集</span><span class="tag">2026</span></div>
+  <h3>Statistical Fallacies &amp; Data Visualization Deception Benchmark: Chart Distortion, Simpson&#x27;s Paradox, Base-Rate Neglect, and A/B Testing Sequential Peeking (388,800 Audited Scenarios)</h3><p>A 388,800-row open quantitative benchmark (delivered in .parquet + full .csv + 1,000-row preview CSVs + 6 PNG visualizations + Colab notebook + CITATION.cff + 14-check independent ……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25636254/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">AI 系統與隱私</span><span class="kind">公開資料集</span></div><span class="idx">80</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">公開資料集</span><span class="tag">2026</span></div>
+  <h3>Cross-Lingual Legal Semantic Reversal, Traditional-Simplified Chinese Lexical Drift, and Multilingual LLM Prompt Constraint Stress Benchmark (324,000 Audited Scenarios)</h3><p>This open dataset provides 324,000 deterministically audited evaluation rows (delivered in both .parquet and universal .csv formats, plus 1,000-row previews, anchor/variant lookup ……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25619062/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">經典文化與身心</span><span class="kind">論文與預印本</span></div><span class="idx light">81</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>合約與授權條款「得、應、免責」關鍵語意反轉風險評估:跨語回譯與人工智慧摘要壓縮之參數化模擬研究</h3><p>研究性質聲明:本文所報告之資料與比率係依據參數化錯誤轉移模型搭配隨機抽樣所產生之模擬與合成檢驗結果,並非任何大型語言模型( LLM )實際翻譯或摘要之輸出紀錄,尚未以真實外部資料校準。 企業法務、跨境採購與業務人員愈來愈常將外文合約、開源授權書或保單條款交由大型語言模型進行跨語翻譯與高度濃縮摘要。然而,法規與契約條文之準確度往往取決於單一關鍵詞元:裁量性「得……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25618290/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">研究簡報與海報</span></div><span class="idx">82</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">研究簡報與海報</span><span class="tag">2026</span></div>
+  <h3>精算財務自由目標的全方位指南:結合 4% 法則、風險緩衝策略與人工智慧賦能之 FIRE 實戰藍圖</h3><p>財務自由、提早退休」(FIRE)的核心在於精準量化退休所需資產,而非仰賴模糊直覺。本簡報以逆向工程思維出發,系統性建構可執行的財務自由藍圖。首先,剖析源於「三一研究」(Trinity Study)的 4% 法則與 25 倍數公式,並盤點日常固定支出與醫療、大額更換、社交嗜好等隱性開銷黑洞,建議於實測年開銷上加計 10% 至 15% 的生活品質溢價。其次,針對……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25607690/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">研究簡報與海報</span></div><span class="idx light">83</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">研究簡報與海報</span><span class="tag">2026</span></div>
+  <h3>台股 ETF 扣款日動態策略</h3><p>台灣投資人執行市值型(如 0050 )、高股息(如 0056 )與槓桿型 ETF 定期定額時,常討論「月初、月中或月底扣款差異大不大」、「是否應設固定停利」、「 50/50 模擬兩倍槓桿配現金再平衡之風險報酬特性」以及「 200 日均線趨勢濾網於空頭期間之保護效果」 [1, 2] 。為建立離線可 100% 重現的量化教學與演算法基準,本研究建構一條涵蓋 20……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25606629/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">九玄法與決策模型</span><span class="kind">研究簡報與海報</span></div><span class="idx">84</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">研究簡報與海報</span><span class="tag">2026</span></div>
+  <h3>奇門遁甲百年全量時盤熵值與尾端風險庫</h3><p>奇門遁甲起局流派歷來分為拆補法、置潤法與茅山道人法,其中「純茅山法」嚴格依天文交節氣時刻當下歸零入上元(每節氣第 0–59 時辰為上元、第 60–119 時辰為中元、其餘至次節氣為下元),不人為干預符頭與超神接氣,最具客觀天文對應性。 本研究採用 Jean Meeus 高精度太陽黃經演算法,計算 1950 年 1 月 1 日至 2049 年 12 月 31 ……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25591846/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">系統模擬與資料基準</span><span class="kind">論文與預印本</span></div><span class="idx light">85</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>為什麼電動車充電站會大塞車?「多蓋充電樁」與「超時佔位費制度(模擬假設)」之離散事件模擬分析</h3><p>【研究性質揭露】本研究為電腦模型模擬研究,採用人工假設之超時佔位費縮減係數、三段式充電降速曲線與 30 分鐘棄單耐心門檻,所有數值皆由多伺服器離散事件模擬程式計算產生,尚未以真實外部充電站資料校準,亦非真實歷史實盤觀測。 【研究動機】連假期間國道服務區與週末都會商場的電動車 (EV) 快速充電站經常出現排隊回堵。傳統等候線模型常假設車主無論等候多久皆留在隊伍……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25566165/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">九玄法與決策模型</span><span class="kind">論文與預印本</span></div><span class="idx">86</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>多系統傳統決策架構之整合學習模擬研究:奇門、紫微與易經異質訊號之投票、加權與堆疊降噪分析</h3><p>【研究架構】東方多系統決策傳統(如並參奇門遁甲之時空擇時、紫微斗數之長期結構與易經梅花之當下動態,亦與當代《九玄法》四術分工結構相呼應)在實務應用中經常面臨異質訊號彼此衝突的困境;若決策者僅憑直覺挑選符合心意之單一訊號,極易陷入確認偏誤( Confirmation Bias )。本研究採取「雙層防混淆架構」,上層抽離傳統多源互參之異質決策分工原則,下層獨立引……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25565829/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">經典文化與身心</span><span class="kind">論文與預印本</span></div><span class="idx light">87</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>「物極必反」的非線性分岔與混沌邊緣模型:邏輯斯蒂映射週期倍增級聯、李雅普諾夫指數與早期預警指標模擬研究</h3><p>【研究架構】東方經典中「物極則反」(《鶡冠子》)、「反者道之動」(《道德經》第四十章)與《周易》「泰極否來」等命題,刻畫了驅動系統逼近承載極限時觸發方向反轉與結構質變的普遍現象。 本研究採取「雙層防混淆架構」,上層於先秦典籍脈絡抽離「內生過度驅動誘發反轉」之結構啟發,下層獨立以離散非線性動力系統之核心原型 —— 邏輯斯蒂映射( Logistic Map ) ……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25565031/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">經典文化與身心</span><span class="kind">論文與預印本</span></div><span class="idx">88</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>《道德經》「玄之又玄」與統計學自由度分析:偏差—變異數權衡與「多言數窮、不如守中」之量化模擬研究</h3><p>中文摘要( Abstract ) 【研究架構】《道德經》第一章以「玄之又玄,眾妙之門」刻畫系統開放可塑性,並於第五章警示「多言數窮,不如守中」、第四十八章主張「為道日損,損之又損」。本研究採取「雙層防混淆架構」,上層於王弼注本與馬王堆帛書本對勘中抽離「節制規則複雜度以保有適應空間」之治理結構,下層獨立將其形式化為統計學習理論中的有效自由度( Effectiv……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25564705/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">經典文化與身心</span><span class="kind">論文與預印本</span></div><span class="idx light">89</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>梅花易數「體用生克」之賽局論收益矩陣、384 卦全窮舉與結構性偏移分析</h3><p>English Abstract Adopting a dual-layer epistemic architecture separating classical divinatory rules from falsifiable mathematical modeling, this working paper formalizes the core T……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25564481/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">經典文化與身心</span><span class="kind">研究簡報與海報</span></div><span class="idx">90</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">研究簡報與海報</span><span class="tag">2026</span></div>
+  <h3>先天八卦轉後天八卦之 8×8 空間置換群、非線性布林結構與對稱性檢定</h3><p>【研究架構】 本研究採「典籍符號抽象層 × 可證偽數學計算層」雙層架構,針對《說卦傳》所載伏羲先天八卦與文王後天八卦兩大空間方位模型,嚴格區分「八方位歐氏向量空間 R⁸ 」與「三爻布林向量空間 F₂³ 」兩層代數結構,建立先天轉後天之 8×8 空間置換矩陣 M ,並以全體 8! = 40,320 種可能八卦排法作為虛無假設母體,檢驗後天八卦對稱性破缺是否屬隨……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25562694/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">經典文化與身心</span><span class="kind">論文與預印本</span></div><span class="idx light">91</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>易經動爻變卦在 Q₆ 超立方體的隨機漫步、混合時間與大衍非對稱性分析</h3><p>【研究架構】 本研究採「典籍符號抽象層 × 可證偽數學計算層」雙層架構,將《周易》與歷代占筮體系之動爻變卦規則建構為六維超立方體 Q₆ 上的 64×64 離散時間馬可夫鏈,透過 Walsh-Hadamard 譜分解與乘積馬可夫鏈解析,系統比較單爻變(梅花易數)、單爻變、雙爻變、三枚銅錢法及大衍筮法五大機制之譜間隙、混合時間與平穩分佈。 【實證與模擬實驗】 零……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25562180/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">經典文化與身心</span><span class="kind">論文與預印本</span></div><span class="idx">92</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>易經與梅花易數數理研究 六十四卦與六維超立方體(Q₆)之漢明距離幾何、錯綜群分解與互卦收斂結構</h3><p>【研究架構】本研究採「典籍符號抽象層 × 可證偽數學計算層」雙層架構,將《周易》六十四卦嚴格形式化為六維二元超立方體 Q₆ = {0, 1}⁶(亦即有限體向量空間 F₂⁶)之頂點集合,並建立錯卦算子 C、綜卦算子 Z 與互卦算子 H 之完整代數與動力系統模型。【實證與模擬實驗】透過零依賴 Python 全窮舉驗證與 F₂⁶ 線性代數證明確認:(一)錯卦算子具……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25516297/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">經典文化與身心</span><span class="kind">論文與預印本</span></div><span class="idx light">93</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>紫微斗數大限與流年疊宮的馬可夫鏈(Markov Chain)模型:四態疊宮轉移矩陣、平穩分佈與三盤極值共振回歸週期分析</h3><p>中文摘要: 【研究架構】紫微斗數的時間推演建立於「本命盤(靜態基底)、十年大限(順行 +1 或逆行 -1 )、每年流年(固定順行 +1 )」三層盤面之疊宮共振結構,惟歷來缺乏隨機過程與離散動力系統視角之長期機率分析。本研究採「玄科合流雙層架構」,將三盤核心三方四正之年度疊宮狀態抽象為四態離散馬可夫鏈 {S 0 : 平穩常態 , S 1 : 本流共振 , S ……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25516065/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">經典文化與身心</span><span class="kind">研究簡報與海報</span></div><span class="idx">94</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">研究簡報與海報</span><span class="tag">2026</span></div>
+  <h3>紫微斗數 144 基礎命盤格局的向量化、PCA 降維與聚類檢定:無監督機器學習對「機月同梁、殺破狼、紫府武相、巨日」四大星系分類之實證</h3><p>中文摘要: 【研究架構】傳統紫微斗數習慣將 144 張基礎命盤歸納為「機月同梁」、「殺破狼」、「紫府武相」與「巨日」四大星系格局,惟此一經驗分類法究竟屬於真實存在於高維星曜特徵空間的幾何聚類,抑或人為附會的標籤切割,歷來缺乏客觀的無監督統計檢定。本研究採「玄科合流雙層架構」,將全部 144 張基礎命盤之命宮三方四正 14 主星編碼為 144 × 14 特徵矩……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25515861/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">經典文化與身心</span><span class="kind">論文與預印本</span></div><span class="idx light">95</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>紫微斗數空宮借星機制的圖神經網路(GNN)類比:144 基礎命盤空宮分佈、對宮訊息傳遞與 Dirichlet Energy 特徵平滑化量化</h3><p>中文摘要: 【研究架構】在紫微斗數 14 主星安星規則下,十二宮經常出現不含任何主星的「空宮(零特徵節點)」,傳統實務以「借對宮主星、力道折減約兩成( γ ≈ 0.8 )」作為標準補值法則,惟歷來未曾從現代圖表徵學習視角檢驗其數學機制。本研究採「玄科合流雙層架構」,將 144 張基礎命盤表徵為節點特徵矩陣 X (0) ∈ {0, 1} 12 × 14 ,把空……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25515502/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">經典文化與身心</span><span class="kind">論文與預印本</span></div><span class="idx">96</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>紫微斗數四化飛星(祿權科忌)的有向圖迴路分析:720 飛星完備盤之自化、互化與強連通迴路機率統計</h3><p>中文摘要: 【研究架構】紫微斗數飛星派以十二宮宮干引發「化祿、化權、化科、化忌」四股星曜能量流向,並高度重視「自化(射回本宮)」、「互化(兩宮互飛)」與「多宮串聯迴路」等動態回饋結構,惟歷來缺乏全樣本空間之有向圖機率統計。本研究採「玄科合流雙層架構」,將 144 張基礎主星盤結合五虎遁 5 組宮干排列,窮舉構成 720 張飛星完備盤,為每張盤分別建構祿、權、……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25512876/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">經典文化與身心</span><span class="kind">論文與預印本</span></div><span class="idx light">97</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>紫微斗數十二宮「三方四正」的圖論拓撲與中心性指標分析:無向正則圖、陰陽連通分量分裂與拉普拉斯矩陣譜結構研究</h3><p>【研究架構】 傳統紫微斗數以「三方四正(三合與對宮)」及「鄰宮夾輔」作為十二宮關聯推演之核心公理,惟歷來文獻多停留在定性口訣與案例敘述,缺乏嚴謹的離散數學與複雜網路形式化檢驗。本研究採「玄科合流雙層架構」,將十二宮系統抽象為三種無向網路拓撲 —— 純三方四正圖 G 34 、三方四正加夾宮圖 G full 與命財官遷加權網路 G w —— 並以圖拉普拉斯矩陣譜……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25512134/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">經典文化與身心</span><span class="kind">研究簡報與海報</span></div><span class="idx">98</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">研究簡報與海報</span><span class="tag">2026</span></div>
+  <h3>奇門遁甲近代百年吉凶比例與天文波動研究:四層盤綜合吉凶判斷式(QAI)、開普勒軌道效應與每日紅綠燈決策速查系統</h3><p>【研究架構】 時家轉盤奇門遁甲由天盤九星干、地盤三奇六儀、人盤八門與神盤八神四層結構疊加而成,組合龐雜易導致日常決策資訊過載。本研究採玄科合流雙層架構,建立公開透明、可重複計算之「四層盤綜合吉凶指數( Qimen Auspiciousness Index, QAI , 0–100 分)」與紅黃綠三燈決策判斷式(紅燈 QAI &lt; 40 、黃燈 40 ≤ QAI……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25511783/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">經典文化與身心</span><span class="kind">論文與預印本</span></div><span class="idx light">99</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>奇門遁甲 1,080 局之極端風險量化分析:門迫、擊刑與入墓的聯合機率分佈、Lift 群聚效應與蒙地卡羅尾端檢定</h3><p>【研究架構】 在時家轉盤奇門遁甲實務中,「門迫」、「六儀擊刑」與「天盤干入墓」並稱三大核心凶格(俗稱四害之三),但傳統典籍從未量化其基準發生率與共現群聚結構,致使決策者極易陷入基準率謬誤。本研究採玄科合流雙層架構,借鏡現代風險管理與關聯規則分析,於中五寄坤二與純茅山法定局規範下,為外八宮建立三大凶格二元風險指示變數與 Lift 群聚係數模型。 【實證與模擬實……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25511574/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">經典文化與身心</span><span class="kind">論文與預印本</span></div><span class="idx">100</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>奇門遁甲盤局的資訊理論量化研究:八門、九星、八神配置之香農熵、互資訊與決策不確定性模型</h3><p>摘要( Abstract ) 【研究架構】 奇門遁甲單一宮位同時疊加地盤干、天盤干、九星、八門與八神五層異質符號,傳統解盤高度仰賴主觀經驗權衡,卻缺乏獨立於吉凶標籤之外的「訊號純度」客觀度量衡。本研究採玄科合流雙層架構,引入克勞德 ・ 香農( Claude Shannon )的資訊熵與互資訊,在時家轉盤奇門(中五寄坤二、嚴格採純茅山法定局,排除拆補法與置閏法……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25511148/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">經典文化與身心</span><span class="kind">論文與預印本</span></div><span class="idx light">101</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>奇門遁甲「伏吟局」與「反吟局」的線性代數解析:置換矩陣特徵值、系統收斂與震盪特性之茅山法實證</h3><p>【研究架構】 傳統奇門遁甲對「伏吟主遲緩停滯、反吟主反覆劇烈」的論斷長期停留在質性經驗歸納,缺乏嚴謹的數學結構證明。本研究採玄科合流雙層架構,將時家轉盤奇門(中五寄坤二、嚴格採純茅山法定局,排除拆補法與置閏法人為干預)之外八宮星門位移,形式化為八維歐氏空間 ℝ⁸ 上之 8 × 8 循環置換矩陣 Pₛ ( s ∈ {0, 1, …, 7} ),並透過離散傅立葉……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25440738/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">經典文化與身心</span><span class="kind">研究簡報與海報</span></div><span class="idx">102</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">研究簡報與海報</span><span class="tag">2026</span></div>
+  <h3>鍾馗的千年奇幻漂流</h3><p>本研究系統性梳理鍾馗信仰與文化符號橫跨千年的歷史演變、圖像轉化、文學與跨文化傳播。在起源與神話建構維度,簡報從唐玄宗病中夢見鍾馗捉鬼的經典敘事切入,進一步追溯「法器音變(終葵)」、「儺儀方相」、「蕈類治瘧」與「北朝辟邪命名」四種身世假說,並結合商代甲骨文「揆鬼」、金文「癸」字與敦煌寫本《除夕鍾馗驅儺文》中與神獸白澤同行的早期面貌,揭示其「先有除夕賜畫習俗,後……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25439600/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">經典文化與身心</span><span class="kind">研究簡報與海報</span></div><span class="idx light">103</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">研究簡報與海報</span><span class="tag">2026</span></div>
+  <h3>雲端上的星宮-從《上清大洞真經》到茅山千年道統的現代身心美學</h3><p>本研究系統性梳理道教上清派(茅山宗)橫跨千年的歷史脈絡、核心典籍與當代身心應用。在歷史與人物維度,簡報勾勒了從西漢三茅真君定錨句曲山、東晉魏華存與楊許父子錄出經卷,到南朝「山中宰相」陶弘景於西元 492 年掛冠入山正式立宗並建構跨界百科全書體系,乃至隋唐王遠知、潘師正、司馬承禎、李含光四代宗師將宗門推向盛唐「天下道學第一宗」的五大演進時期。 在經典與思想維度……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25437489/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">經典文化與身心</span><span class="kind">研究簡報與海報</span></div><span class="idx">104</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">研究簡報與海報</span><span class="tag">2026</span></div>
+  <h3>奇門遁甲「背孤擊虛」方位兵法與 1,080 局「甲庚相逢」數學解析</h3><p>本研究從干支模算術與組合數學視角 ,系統性解析奇門遁甲中「背孤擊虛」方位兵法與 1,080 局「甲庚相逢」之結構規律,並將其轉化為現代商戰談判與空間決策方法論 。 首先,本研究考據《黃石公記》正名古法為「背孤擊虛 」, 修正坊間誤傳之「避虛擊孤 」。 基於十天干配十二地支每旬必餘二旬空地支(孤位 )、 正對沖 180° 為虛位之幾何結構,本文建立完整的「六甲……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25420676/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">經典文化與身心</span><span class="kind">研究簡報與海報</span></div><span class="idx light">105</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">研究簡報與海報</span><span class="tag">2026</span></div>
+  <h3>奇門遁甲太陽度數法研究報告</h3><p>傳統奇門遁甲排盤長期存在曆法基準分歧,本研究針對「拆補法」與「太陽度數法」的系統性差異進行量化 檢驗。 以 2025 年為例,兩法平均每 2.2 天即有 1 天(全年 166 / 365 天)於同一時刻排出相反吉凶,全年度時辰翻盤率達 7.63% ( 334 / 4,380 個時辰),且五年日曆牆追蹤顯示此差異呈現約每 3 年一輪的週期性 特徵。 究其成因,……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25411098/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">論文與預印本</span></div><span class="idx">106</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>波動率自適應最優出場機制與日內市場微結構執行最佳化_臺灣股票市場之大樣本多年期滾動實證與壓力測試</h3><p>在有限投資區間內求解股票最佳賣出時機,係計量金融與應用機率論中之核心隨機控制問題。最佳出場時間(Optimal Stopping)與最優預測文獻(Shiryaev, Xu, &amp; Zhou, 2008;du Toit &amp; Peskir, 2009;Yam, Yung, &amp; Zhou, 2012;Dai, Yang, &amp; Zhong, 2012)雖在幾何布朗運動……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25409580/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">論文與預印本</span></div><span class="idx light">107</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Decoupling Take-Profit, Reset Rules, and Reinvestment Anchors in Long-Horizon ETF Dollar-Cost Averaging</h3><p>This paper answers a practical question faced by everyday long-term investors: if you put TWD 10,000 every month into Yuanta Taiwan 50 (0050.TW) or high-volatility technology ETFs ……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25409104/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">論文與預印本</span></div><span class="idx">108</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>定期定額有「Lucky Day」嗎?以ETF0050為例檢驗扣款日期與報酬率差異之實證研究</h3><p>定期定額( Dollar-Cost Averaging, DCA )是個人投資人長期參與大盤市值型 ETF 的核心配置方式。近年財經社群與券商行銷常流傳「每月特定日期扣款可創造顯著較高報酬」之「幸運扣款日( Lucky Day )」說法。本研究以台灣最具代表性之市值型 ETF—— 元大台灣 50 ( 0050.TW )為實證對象,採用 Yahoo Finan……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25408385/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">投資理財與資產配置</span><span class="kind">論文與預印本</span></div><span class="idx light">109</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>漲了就賣、跌了再買真的比較賺嗎?ETF 0050單筆投資二十年再平衡策略實證</h3><p>多數散戶投資人在單筆投入市值型 ETF 後,常抱持「漲多先落袋為安、跌下來再低接」的直覺操作觀念。本研究以台灣最具代表性的元大台灣 50 ETF(0050.TW)為實證標的,模擬自 2007 年 1 月 2 日至 2026 年 12 月 17 日(共 4,892 個交易日,近 20 年)單筆投入新台幣 100 萬元的還原權息績效,系統性比較「買進持有(Buy……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25375725/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">AI 系統與隱私</span><span class="kind">論文與預印本</span></div><span class="idx">110</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Zero-Trust Bidirectional Local De-Identification Gateway</h3><p>The adoption of cloud-based Large Language Models (LLMs) in wealth management, private banking, and institutional financial advisory faces severe regulatory and operational barrier……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25373228/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">九玄法與決策模型</span><span class="kind">研究簡報與海報</span></div><span class="idx light">111</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">研究簡報與海報</span><span class="tag">2026</span></div>
+  <h3>音樂 BPM 聽覺調頻與放鬆 (九玄法研究系列|研究簡報編號 JXF-09)</h3><p>This presentation (JXF-09) translates classical Five-Element and Five-Tone theories into modern workplace tools: Five-Element negotiation framing, an acoustic BPM tuning dictionary……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25373039/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">九玄法與決策模型</span><span class="kind">研究簡報與海報</span></div><span class="idx">112</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">研究簡報與海報</span><span class="tag">2026</span></div>
+  <h3>九玄法七步驟標準作業程序與九重變實戰</h3><p>This presentation (JXF-08) distills the Jiu-Xuan-Fa framework into an actionable Seven-Step Standard Operating Procedure (SOP) and Nine Transformations workflow—covering the 90-sec……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25372894/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">九玄法與決策模型</span><span class="kind">研究簡報與海報</span></div><span class="idx light">113</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">研究簡報與海報</span><span class="tag">2026</span></div>
+  <h3>精算風控延伸:「單向門 vs. 雙向門」決策分流與能量時滯 (九玄法研究系列|研究簡報編號 JXF-07)</h3><p>This presentation (JXF-07) integrates actuarial risk control and control engineering into Jiu-Xuan-Fa. It establishes a decision-routing protocol between One-Way Doors (irreversibl……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25372412/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">九玄法與決策模型</span><span class="kind">論文與預印本</span></div><span class="idx">114</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>四術「關注點分離」與三時自動找最佳解演算架構 (九玄法研究系列|研究簡報編號JXF-06)</h3><p>This presentation (JXF-06) formalizes the engineering integration of four classical Chinese decision arts—BaZi, ZiWei DouShu, MeiHua YiShu, and QiMen DunJia—via the Separation of C……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25323456/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">九玄法與決策模型</span><span class="kind">研究簡報與海報</span></div><span class="idx light">115</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">研究簡報與海報</span><span class="tag">2026</span></div>
+  <h3>從練心到煉心:四雷排雷、修心三階、化忌轉化與人際邊界實戰</h3><p>本簡報探討《九玄法》從靜態「練心(自知之明)」進階至動態「煉心(自勝之強)」的實戰系統。首先以「克、伐、怨、欲」四雷排雷與「三不占」實作邊界,防止過度依賴工具並守住紅燈熔斷線(C &lt; 0.60);其次建構「修心三階(依盤校準 → 見象知心 → 無盤有道)」搭配主動造象啟場法;第三提出「化忌轉化四步法(覺察、直面、建立化科防呆制度、反哺護城河)」;最後確立溫和……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25322974/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">九玄法與決策模型</span><span class="kind">研究簡報與海報</span></div><span class="idx">116</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">研究簡報與海報</span><span class="tag">2026</span></div>
+  <h3>三軸優化微積分邊際鐵律、Jensen 定力波動稅與移位 CES 關鍵卡點模型</h3><p>This presentation (JXF-04) establishes the mathematical optimization order for the Asymmetric Holographic Resonance model R(t,d) = C·W - P/C (JXF-03). Using partial derivatives, we……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25322490/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">九玄法與決策模型</span><span class="kind">研究簡報與海報</span></div><span class="idx light">117</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">研究簡報與海報</span><span class="tag">2026</span></div>
+  <h3>非對稱全息共振公式與二次方抗壓定律: 精氣神定力係數的數理模擬與雙向熔斷</h3><p>This presentation (JXF-03) formalizes internal composure (C) within the Asymmetric Holographic Resonance formula R(t,d) = C·W - P/C and derives the Quadratic Stress-Tolerance Law (……</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/25321685/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">九玄法與決策模型</span><span class="kind">研究簡報與海報</span></div><span class="idx">118</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">研究簡報與海報</span><span class="tag">2026</span></div>
+  <h3>洛書九宮全息空間介面:十二地支「四正直落、四隅雙合」與空間人體工學減耗</h3><p>本簡報(JXF-02)將洛書 3x3 九宮格(中宮太極 5 + 外八宮)形式化為可計算的二維全息空間介面。透過「四正直落、四隅雙合」的數學投影,十二地支得以無損壓縮至外八宮之中。此外,傳統空間啟發法亦被轉譯為現代人因工程的認知耗損指標——包括靠背穩固支撐、視覺與動線淨空,以及感官與色溫校準——並錨定於「九玄法」四維全息決策框架</p><span class="go">閱讀典藏頁 →</span></div></a><a class="card" href="/papers/ssrn-7825364/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">AI 系統與隱私</span><span class="kind">論文與預印本</span></div><span class="idx light">119</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">論文與預印本</span><span class="tag">2026</span></div>
+  <h3>Zero-Trust Bidirectional Local De-Identification Gateway for Unified-Memory Edge LLM Inference</h3><p>此公開研究成果已發表於 SSRN，歡迎進入典藏頁閱讀摘要與引用格式。</p><span class="go">閱讀典藏頁 →</span></div></a></div></div>
+</section>
+<section class="shelf-sec" id="tools"><div class="wrap"><div class="sec-head">
+  <div><div class="lbl">03 / AI 小工具</div><h2>AI 小工具<span class="total" data-count="tools">22 套</span><small>互動試算與實作工具</small></h2></div>
+  <div class="sec-tools"><a class="more" href="/tools/">看工具牆 →</a>
+    <div class="arrows"><button class="arrow" type="button" data-dir="-1" data-target="c-tools" aria-label="向左">‹</button><button class="arrow" type="button" data-dir="1" data-target="c-tools" aria-label="向右">›</button></div></div></div>
+</div>
+  <div class="carousel"><div class="track" id="c-tools"><a class="card" href="/tools/local-ai-roi/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">AI 與職涯策略</span><span class="kind">本站互動工具</span></div><span class="idx">01</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">AI 與職涯策略</span></div>
+  <h3>地端 AI 雙機配置 ROI 與損益平衡計算機</h3><p>以真實硬體價、台電累進電價與稼動率，試算 128GB＋64GB 雙機回本週期與 3 年淨損益。</p><span class="go">開始使用 →</span></div></a><a class="card" href="/tools/cashflow-gap/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">理財與資產試算</span><span class="kind">本站互動工具</span></div><span class="idx">02</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">理財與資產試算</span></div>
+  <h3>財務現金流與缺口分析系統</h3><p>盤點收支、缺口與長期現金流路徑，適合先看懂家庭財務體質。</p><span class="go">開始使用 →</span></div></a><a class="card" href="/tools/wealth-ladder/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">理財與資產試算</span><span class="kind">本站互動工具</span></div><span class="idx light">03</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">理財與資產試算</span></div>
+  <h3>財富階梯</h3><p>結合財務盤點、階梯定位、抓漏診斷與情境推演的全景系統。</p><span class="go">開始使用 →</span></div></a><a class="card" href="/tools/fire-calculator/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">理財與資產試算</span><span class="kind">本站互動工具</span></div><span class="idx">04</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">理財與資產試算</span></div>
+  <h3>FIRE 財務自由計算機</h3><p>估算財務自由路徑、目標資產、缺口與微 FIRE 對照。</p><span class="go">開始使用 →</span></div></a><a class="card" href="/tools/asymmetric-recovery/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">理財與資產試算</span><span class="kind">本站互動工具</span></div><span class="idx">05</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">理財與資產試算</span></div>
+  <h3>資產修復非對稱理論</h3><p>把虧損回本所需漲幅、金額與年期換成可對照的試算。</p><span class="go">開始使用 →</span></div></a><a class="card" href="/tools/wealth-transfer/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">理財與資產試算</span><span class="kind">本站互動工具</span></div><span class="idx">06</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">理財與資產試算</span></div>
+  <h3>傳承模擬系統</h3><p>以公開稅額假設試算遺產稅、現金缺口與分年贈與對照。</p><span class="go">開始使用 →</span></div></a><a class="card" href="/tools/jiu-xuan-fa/">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">決策與身心生活</span><span class="kind">本站互動工具</span></div><span class="idx light">07</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">決策與身心生活</span></div>
+  <h3>九玄法決策系統</h3><p>快速決策、深入追問與身心平衡調整的全息實作工具。</p><span class="go">開始使用 →</span></div></a><a class="card" href="/tools/qimen-tianji/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">決策與身心生活</span><span class="kind">本站互動工具</span></div><span class="idx">08</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">決策與身心生活</span></div>
+  <h3>奇門遁甲・天機問事決策系統</h3><p>時家轉盤拆補排盤、用神斷局與日常問事的互動工具。</p><span class="go">開始使用 →</span></div></a><a class="card" href="/tools/food-oracle/">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">決策與身心生活</span><span class="kind">本站互動工具</span></div><span class="idx">09</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">決策與身心生活</span></div>
+  <h3>食卜算一下，百大名店指路去</h3><p>選擇困難時，以食卜抽籤從百大名店找出下一步去處。</p><span class="go">開始使用 →</span></div></a><a class="card" href="https://gemini.google.com/share/28dfc739b299" target="_blank" rel="noopener">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">理財與資產試算</span><span class="kind">延伸工具 · Gemini</span></div><span class="idx">10</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">理財與資產試算</span></div>
+  <h3>別為了財富自由提早登出人生</h3><p>提醒財富目標與生活品質之間的取捨。</p><span class="go">開啟 Gemini 原連結 ↗</span></div></a><a class="card" href="https://gemini.google.com/share/fa5b28e40fb7" target="_blank" rel="noopener">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">理財與資產試算</span><span class="kind">延伸工具 · Gemini</span></div><span class="idx light">11</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">理財與資產試算</span></div>
+  <h3>頂客族財富規劃</h3><p>針對雙薪無子女家庭的財務節奏規劃。</p><span class="go">開啟 Gemini 原連結 ↗</span></div></a><a class="card" href="https://gemini.google.com/share/119cf7e276db" target="_blank" rel="noopener">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">AI 與職涯策略</span><span class="kind">延伸工具 · Gemini</span></div><span class="idx">12</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">AI 與職涯策略</span></div>
+  <h3>職涯與人生規劃導航</h3><p>把職涯選擇與人生節奏攤開來對照。</p><span class="go">開啟 Gemini 原連結 ↗</span></div></a><a class="card" href="https://gemini.google.com/share/1591036a0816" target="_blank" rel="noopener">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">AI 與職涯策略</span><span class="kind">延伸工具 · Gemini</span></div><span class="idx">13</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">AI 與職涯策略</span></div>
+  <h3>WIN家成交戰略矩陣</h3><p>梳理成交情境、對象與推進節奏。</p><span class="go">開啟 Gemini 原連結 ↗</span></div></a><a class="card" href="https://gemini.google.com/share/445d4a5615be" target="_blank" rel="noopener">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">AI 與職涯策略</span><span class="kind">延伸工具 · Gemini</span></div><span class="idx">14</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">AI 與職涯策略</span></div>
+  <h3>時間買回實戰指南</h3><p>盤點可買回的時間與值得投入的事務。</p><span class="go">開啟 Gemini 原連結 ↗</span></div></a><a class="card" href="https://gemini.google.com/share/d61cc1c4db9d" target="_blank" rel="noopener">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">AI 與職涯策略</span><span class="kind">延伸工具 · Gemini</span></div><span class="idx light">15</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">AI 與職涯策略</span></div>
+  <h3>高手洞悉人性的6大破局心法</h3><p>從人性觀察切入職涯與合作破局。</p><span class="go">開啟 Gemini 原連結 ↗</span></div></a><a class="card" href="https://gemini.google.com/share/3516266765f0" target="_blank" rel="noopener">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">AI 與職涯策略</span><span class="kind">延伸工具 · Gemini</span></div><span class="idx">16</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">AI 與職涯策略</span></div>
+  <h3>做自己的CEO</h3><p>把個人工作系統當成一家公司來經營。</p><span class="go">開啟 Gemini 原連結 ↗</span></div></a><a class="card" href="https://gemini.google.com/share/7e6f758e1a31" target="_blank" rel="noopener">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">AI 與職涯策略</span><span class="kind">延伸工具 · Gemini</span></div><span class="idx">17</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">AI 與職涯策略</span></div>
+  <h3>生涯戰略導航系統</h3><p>以長期生涯地圖對準階段目標。</p><span class="go">開啟 Gemini 原連結 ↗</span></div></a><a class="card" href="https://gemini.google.com/share/061c1d653a3c" target="_blank" rel="noopener">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">決策與身心生活</span><span class="kind">延伸工具 · Gemini</span></div><span class="idx">18</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">決策與身心生活</span></div>
+  <h3>重新定義你的生命共振頻率</h3><p>以頻率與節奏重新對準身心狀態。</p><span class="go">開啟 Gemini 原連結 ↗</span></div></a><a class="card" href="https://gemini.google.com/share/c7519f1e1213" target="_blank" rel="noopener">
+  <div class="cover"><div class="typ dark cover-plain"><span class="cat">決策與身心生活</span><span class="kind">延伸工具 · Gemini</span></div><span class="idx light">19</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">決策與身心生活</span></div>
+  <h3>識海微光 觀心手帳</h3><p>把日常念頭寫成可回看的觀心紀錄。</p><span class="go">開啟 Gemini 原連結 ↗</span></div></a><a class="card" href="https://gemini.google.com/share/6332e71afac6" target="_blank" rel="noopener">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">決策與身心生活</span><span class="kind">延伸工具 · Gemini</span></div><span class="idx">20</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">決策與身心生活</span></div>
+  <h3>心流豐盛場</h3><p>練習進入心流，整理豐盛感與行動節奏。</p><span class="go">開啟 Gemini 原連結 ↗</span></div></a><a class="card" href="https://gemini.google.com/share/d836bc804377" target="_blank" rel="noopener">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">決策與身心生活</span><span class="kind">延伸工具 · Gemini</span></div><span class="idx">21</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">決策與身心生活</span></div>
+  <h3>星夜捕夢網</h3><p>夜間沉澱、夢境與內在圖像的整理工具。</p><span class="go">開啟 Gemini 原連結 ↗</span></div></a><a class="card" href="https://gemini.google.com/share/3a96f9c55812" target="_blank" rel="noopener">
+  <div class="cover"><div class="typ cover-plain"><span class="cat">決策與身心生活</span><span class="kind">延伸工具 · Gemini</span></div><span class="idx">22</span></div>
+  <div class="card-body"><div class="tags"><span class="tag">決策與身心生活</span></div>
+  <h3>AI曼陀羅九宮格</h3><p>以九宮曼陀羅整理意圖、焦點與下一步。</p><span class="go">開啟 Gemini 原連結 ↗</span></div></a></div></div>
+</section>
+<section class="shelf-sec" id="show"><div class="wrap"><div class="sec-head">
+  <div><div class="lbl">04 / Show</div><h2>Show<span class="total" data-count="show">7 則</span><small>《一起彈吉他》與《AI 複利進行曲》短影音</small></h2></div>
+  <div class="sec-tools"><a class="more" href="https://www.youtube.com/channel/UCKvm72S9CI06MGEZ1_70n7g" target="_blank" rel="noopener">前往 YouTube 頻道 →</a>
+    <div class="arrows"><button class="arrow" type="button" data-dir="-1" data-target="c-show" aria-label="向左">‹</button><button class="arrow" type="button" data-dir="1" data-target="c-show" aria-label="向右">›</button></div></div></div>
+</div>
+  <div class="carousel"><div class="track" id="c-show">
         <!-- YT-SHORTS-GUITAR-GRID:START -->
-        <div class="shorts-grid">
-          <a class="short-card" href="https://www.youtube.com/shorts/4kJyw7Y9vqM" target="_blank" rel="noopener" aria-label="前往 YouTube 觀看《コイコガレ-milet×MAN WITH A MISSION》">
-            <img src="https://i.ytimg.com/vi/4kJyw7Y9vqM/oardefault.jpg" alt="コイコガレ-milet×MAN WITH A MISSION — 一起彈吉他 YouTube Shorts" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/4kJyw7Y9vqM/hqdefault.jpg'" />
-            <span class="short-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-            <div class="short-meta">
-              <h3 class="short-title">コイコガレ-milet×MAN WITH A MISSION</h3>
-              <div class="short-subrow">
-                <span class="short-date">2026-12-28</span>
-                <span class="short-badge">Shorts</span>
-              </div>
-            </div>
-          </a>
-          <a class="short-card" href="https://www.youtube.com/shorts/OfB692nje_E" target="_blank" rel="noopener" aria-label="前往 YouTube 觀看《Last christmas》">
-            <img src="https://i.ytimg.com/vi/OfB692nje_E/oardefault.jpg" alt="Last christmas — 一起彈吉他 YouTube Shorts" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/OfB692nje_E/hqdefault.jpg'" />
-            <span class="short-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-            <div class="short-meta">
-              <h3 class="short-title">Last christmas</h3>
-              <div class="short-subrow">
-                <span class="short-date">2026-12-25</span>
-                <span class="short-badge">Shorts</span>
-              </div>
-            </div>
-          </a>
-          <a class="short-card" href="https://www.youtube.com/shorts/I68t2DRI34M" target="_blank" rel="noopener" aria-label="前往 YouTube 觀看《Jingle Bells》">
-            <img src="https://i.ytimg.com/vi/I68t2DRI34M/oardefault.jpg" alt="Jingle Bells — 一起彈吉他 YouTube Shorts" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/I68t2DRI34M/hqdefault.jpg'" />
-            <span class="short-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-            <div class="short-meta">
-              <h3 class="short-title">Jingle Bells</h3>
-              <div class="short-subrow">
-                <span class="short-date">2026-12-24</span>
-                <span class="short-badge">Shorts</span>
-              </div>
-            </div>
-          </a>
-          <a class="short-card" href="https://www.youtube.com/shorts/J5O2G316TKg" target="_blank" rel="noopener" aria-label="前往 YouTube 觀看《Last Christmas》">
-            <img src="https://i.ytimg.com/vi/J5O2G316TKg/oardefault.jpg" alt="Last Christmas — 一起彈吉他 YouTube Shorts" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/J5O2G316TKg/hqdefault.jpg'" />
-            <span class="short-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-            <div class="short-meta">
-              <h3 class="short-title">Last Christmas</h3>
-              <div class="short-subrow">
-                <span class="short-date">2026-12-23</span>
-                <span class="short-badge">Shorts</span>
-              </div>
-            </div>
-          </a>
-        </div>
+        <a class="card short" href="https://www.youtube.com/shorts/4kJyw7Y9vqM" target="_blank" rel="noopener" aria-label="前往 YouTube 觀看《コイコガレ-milet×MAN WITH A MISSION》">
+          <div class="cover short-cover"><img src="https://i.ytimg.com/vi/4kJyw7Y9vqM/oardefault.jpg" alt="コイコガレ-milet×MAN WITH A MISSION — 一起彈吉他 YouTube Shorts" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/4kJyw7Y9vqM/hqdefault.jpg'"><span class="play" aria-hidden="true">▶</span></div>
+          <div class="card-body"><div class="tags"><span class="tag">《一起彈吉他》</span></div>
+          <h3>コイコガレ-milet×MAN WITH A MISSION</h3><p>2026-12-28 · Shorts</p><span class="go">前往觀看 →</span></div></a>
+        <a class="card short" href="https://www.youtube.com/shorts/OfB692nje_E" target="_blank" rel="noopener" aria-label="前往 YouTube 觀看《Last christmas》">
+          <div class="cover short-cover"><img src="https://i.ytimg.com/vi/OfB692nje_E/oardefault.jpg" alt="Last christmas — 一起彈吉他 YouTube Shorts" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/OfB692nje_E/hqdefault.jpg'"><span class="play" aria-hidden="true">▶</span></div>
+          <div class="card-body"><div class="tags"><span class="tag">《一起彈吉他》</span></div>
+          <h3>Last christmas</h3><p>2026-12-25 · Shorts</p><span class="go">前往觀看 →</span></div></a>
+        <a class="card short" href="https://www.youtube.com/shorts/I68t2DRI34M" target="_blank" rel="noopener" aria-label="前往 YouTube 觀看《Jingle Bells》">
+          <div class="cover short-cover"><img src="https://i.ytimg.com/vi/I68t2DRI34M/oardefault.jpg" alt="Jingle Bells — 一起彈吉他 YouTube Shorts" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/I68t2DRI34M/hqdefault.jpg'"><span class="play" aria-hidden="true">▶</span></div>
+          <div class="card-body"><div class="tags"><span class="tag">《一起彈吉他》</span></div>
+          <h3>Jingle Bells</h3><p>2026-12-24 · Shorts</p><span class="go">前往觀看 →</span></div></a>
+        <a class="card short" href="https://www.youtube.com/shorts/J5O2G316TKg" target="_blank" rel="noopener" aria-label="前往 YouTube 觀看《Last Christmas》">
+          <div class="cover short-cover"><img src="https://i.ytimg.com/vi/J5O2G316TKg/oardefault.jpg" alt="Last Christmas — 一起彈吉他 YouTube Shorts" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/J5O2G316TKg/hqdefault.jpg'"><span class="play" aria-hidden="true">▶</span></div>
+          <div class="card-body"><div class="tags"><span class="tag">《一起彈吉他》</span></div>
+          <h3>Last Christmas</h3><p>2026-12-23 · Shorts</p><span class="go">前往觀看 →</span></div></a>
         <!-- YT-SHORTS-GUITAR-GRID:END -->
-        <div class="shorts-channel-meta">
-          <p class="shorts-sub-note" style="margin:0">每日兩次自動同步自 YouTube《一起彈吉他》頻道；點擊卡片直接前往觀看完整演奏與彈唱。</p>
-          <a class="btn" href="https://www.youtube.com/channel/UCKvm72S9CI06MGEZ1_70n7g" target="_blank" rel="noopener">前往《一起彈吉他》訂閱 →</a>
-        </div>
-      </div>
-
-      <!-- AI Compound March Shorts Panel (Ready for future RSS auto-sync) -->
-      <div class="shorts-panel" id="panel-shorts-ai" role="tabpanel" aria-labelledby="tab-shorts-ai" hidden>
         <!-- YT-SHORTS-AI-GRID:START -->
-        <div class="shorts-coming-grid">
-          <a class="coming-card" href="/tools/local-ai-roi/">
-            <div>
-              <div class="coming-card-top">
-                <span class="coming-ep">SERIES 01</span>
-                <span class="badge teal">籌備上線中</span>
-              </div>
-              <h3>60 秒看懂地端 AI 與自動化工作流</h3>
-              <p>拆解地端部署成本、隱私去識別化與每日自動化晨報背後的實戰設計，不談空話只看可複製流程。</p>
-            </div>
-            <span class="coming-foot">先玩配套試算工具 →</span>
-          </a>
-          <a class="coming-card" href="/articles/three-statements-cashflow/">
-            <div>
-              <div class="coming-card-top">
-                <span class="coming-ep">SERIES 02</span>
-                <span class="badge gold">籌備上線中</span>
-              </div>
-              <h3>1 分鐘量化複利與現金流盲點</h3>
-              <p>用一張圖看破存錢陷阱、ETF 再平衡迷思與 FIRE 計算盲區，把專欄精華濃縮成通勤就能聽懂的短片。</p>
-            </div>
-            <span class="coming-foot">先讀對應核心專欄 →</span>
-          </a>
-          <a class="coming-card" href="/tools/jiu-xuan-fa/">
-            <div>
-              <div class="coming-card-top">
-                <span class="coming-ep">SERIES 03</span>
-                <span class="badge">籌備上線中</span>
-              </div>
-              <h3>職涯決策 × 東方經典現代轉譯</h3>
-              <p>從九玄法決策思維到中生代跨界轉型，用 60 秒幫你校準人生資源配置與行動優先級。</p>
-            </div>
-            <span class="coming-foot">先試九玄法決策系統 →</span>
-          </a>
-        </div>
+        <a class="card short" href="/tools/local-ai-roi/">
+          <div class="cover series-cover"><span class="ep">SERIES 01</span><span class="big">60 秒看懂地端 AI 與自動化工作流</span><span class="badge-live">已上線</span></div>
+          <div class="card-body"><div class="tags"><span class="tag">《AI 複利進行曲》</span><span class="tag live">已上線</span></div>
+          <h3>60 秒看懂地端 AI 與自動化工作流</h3><p>拆解地端部署成本、隱私去識別化與每日自動化晨報背後的實戰設計，不談空話只看可複製流程。</p><span class="go">先玩配套試算工具 →</span></div></a>
+        <a class="card short" href="/articles/three-statements-cashflow/">
+          <div class="cover series-cover"><span class="ep">SERIES 02</span><span class="big">1 分鐘量化複利與現金流盲點</span><span class="badge-live">已上線</span></div>
+          <div class="card-body"><div class="tags"><span class="tag">《AI 複利進行曲》</span><span class="tag live">已上線</span></div>
+          <h3>1 分鐘量化複利與現金流盲點</h3><p>用一張圖看破存錢陷阱、ETF 再平衡迷思與 FIRE 計算盲區，把專欄精華濃縮成通勤就能聽懂的短片。</p><span class="go">先讀對應核心專欄 →</span></div></a>
+        <a class="card short" href="/tools/jiu-xuan-fa/">
+          <div class="cover series-cover"><span class="ep">SERIES 03</span><span class="big">職涯決策 × 東方經典現代轉譯</span><span class="badge-live">已上線</span></div>
+          <div class="card-body"><div class="tags"><span class="tag">《AI 複利進行曲》</span><span class="tag live">已上線</span></div>
+          <h3>職涯決策 × 東方經典現代轉譯</h3><p>從九玄法決策思維到中生代跨界轉型，用 60 秒幫你校準人生資源配置與行動優先級。</p><span class="go">先試九玄法決策系統 →</span></div></a>
         <!-- YT-SHORTS-AI-GRID:END -->
-        <div class="shorts-channel-meta">
-          <p class="shorts-sub-note" style="margin:0">《AI 複利進行曲》Shorts 系列將於開播後自動與本站同步，歡迎先追蹤方格子專欄。</p>
-          <a class="btn" href="https://vocus.cc/user/69d24dc5fd89780001a0ad01" target="_blank" rel="noopener">追蹤方格子《AI 複利進行曲》→</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. Collaboration CTA + Compact Official Platforms -->
-    <section class="section" id="collab">
-      <div class="collab-band">
-        <div class="collab-copy">
-          <span class="kicker">合作邀約</span>
-          <h2>有合作想法，歡迎來聊聊</h2>
-          <p>花 1 分鐘勾選方向，系統會自動幫你整理摘要，直接透過 Email 就能輕鬆展開對話。</p>
-          <div class="collab-actions">
-            <a class="btn primary" href="/contact/">前往合作邀約 →</a>
-          </div>
-        </div>
-
-        <aside class="collab-channels" aria-label="官方平台一覽">
-          <h3>官方平台與檔案</h3>
-          <div class="channel-chips">
-            <a class="channel-chip" href="https://vocus.cc/user/69d24dc5fd89780001a0ad01" target="_blank" rel="noopener">
-              <strong>方格子 Vocus</strong>
-              <span>《AI 複利進行曲》專欄</span>
-            </a>
-            <a class="channel-chip" href="https://www.youtube.com/@%E4%B8%80%E8%B5%B7%E5%BD%88%E5%90%89%E4%BB%96" target="_blank" rel="noopener">
-              <strong>YouTube</strong>
-              <span>《一起彈吉他》頻道</span>
-            </a>
-            <a class="channel-chip" href="https://orcid.org/0009-0001-7776-8742" target="_blank" rel="noopener">
-              <strong>ORCID</strong>
-              <span>0009-0001-7776-8742</span>
-            </a>
-            <a class="channel-chip" href="https://github.com/gogobrian888" target="_blank" rel="noopener">
-              <strong>GitHub</strong>
-              <span>開源實驗室與工具</span>
-            </a>
-            <a class="channel-chip" href="https://sites.google.com/view/gogobrian888" target="_blank" rel="noopener">
-              <strong>Google Sites</strong>
-              <span>原工具與簡介站</span>
-            </a>
-            <a class="channel-chip" href="/about/">
-              <strong>關於我</strong>
-              <span>完整跨界背景與經歷</span>
-            </a>
-          </div>
-        </aside>
-      </div>
-      <p class="disclaimer">本站理財相關內容僅供教育與自我檢視參考，建立在簡化假設之上，不構成投資、保險或稅務建議。實際結果會因個人情境、市場波動與制度條件而異。</p>
-    </section>
+  </div></div>
+  <div class="wrap"><p class="show-note">《一起彈吉他》Shorts 每日自動同步；《AI 複利進行曲》短影音已上線，每日更新。</p></div>
+</section>
   </main>
-
-  <footer class="site-footer">
-    <div class="site-footer-inner footer-clean">
-      <div>© 2026 複利行動家 陳證安</div>
-      <div class="footer-links">
-        <a href="/about/">關於我</a>
-        <a href="/contact/">合作邀約</a>
-        <a href="https://orcid.org/0009-0001-7776-8742" target="_blank" rel="noopener">ORCID</a>
-      </div>
+  <footer class="site-foot"><div class="wrap">
+    <div>
+      <h2>有合作想法，歡迎來聊聊</h2>
+      <p style="margin:0 0 14px;color:#c9d0d4">演講、教學、研究與內容合作，請來信。</p>
+      <a class="mail" href="mailto:gogobrian888@gmail.com">gogobrian888@gmail.com</a>
+      <div class="sign" style="color:#e9e1d0;margin-top:26px">複利行動家 陳證安</div>
     </div>
-  </footer>
-
-  <script>
-    (function () {
-      function bindTabGroup(btnAttr, panelPrefix, eventName) {
-        var buttons = Array.prototype.slice.call(document.querySelectorAll("[" + btnAttr + "]"));
-        if (!buttons.length) return;
-        function activate(btn, track) {
-          var key = btn.getAttribute(btnAttr);
-          buttons.forEach(function (b) {
-            var active = b === btn;
-            b.setAttribute("aria-selected", active ? "true" : "false");
-            var panel = document.getElementById(panelPrefix + b.getAttribute(btnAttr));
-            if (panel) panel.hidden = !active;
-          });
-          if (track && typeof window.gtag === "function") {
-            window.gtag("event", eventName, { tab_name: key });
-          }
-        }
-        buttons.forEach(function (btn, idx) {
-          btn.addEventListener("click", function () { activate(btn, true); });
-          btn.addEventListener("keydown", function (e) {
-            if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-              e.preventDefault();
-              var next = buttons[(idx + (e.key === "ArrowRight" ? 1 : -1) + buttons.length) % buttons.length];
-              next.focus();
-              activate(next, true);
-            }
-          });
-        });
-      }
-      bindTabGroup("data-showcase-tab", "panel-", "home_showcase_tab");
-      bindTabGroup("data-shorts-tab", "panel-shorts-", "home_shorts_tab");
-    })();
-  </script>
+    <div class="links">
+      <a href="https://vocus.cc/user/69d24dc5fd89780001a0ad01">方格子《AI 複利進行曲》</a>
+      <a href="https://www.youtube.com/@%E4%B8%80%E8%B5%B7%E5%BD%88%E5%90%89%E4%BB%96">YouTube《一起彈吉他》</a>
+      <a href="https://orcid.org/0009-0001-7776-8742">ORCID</a>
+      <a href="https://github.com/gogobrian888">GitHub</a>
+      <a href="/about/">關於我</a>
+      <a href="/automation/">自動化中心</a>
+    </div>
+    <div class="fine"><span>本站理財相關內容僅供教育與自我檢視參考，建立在簡化假設之上，不構成投資、保險或稅務建議。</span><span>© 2026 複利行動家 陳證安 <span hidden aria-hidden="true" style="display:none">｜ <a href="/sitemap.xml">sitemap.xml</a> ｜ <a href="/llms.txt">llms.txt</a> ｜ <a href="/llms-full.txt">llms-full.txt</a></span></span></div>
+  </div></footer>
   <script src="/assets/site.js"></script>
+  <script src="/assets/redesign.js"></script>
 </body>
 </html>

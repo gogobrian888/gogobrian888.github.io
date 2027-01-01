@@ -15,6 +15,7 @@
  */
 
 import fs from "node:fs";
+import { refreshRedesign } from "./redesign-refresh.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -995,7 +996,7 @@ async function main() {
   log(`done: ${included.length} archive pages (${preprintCount} preprints), ${excluded.length} excluded, ${totalGroups} ORCID groups`);
 }
 
-main().catch((err) => {
+main().then(() => refreshRedesign()).catch((err) => {
   console.error("[sync-orcid] failed:", err);
   process.exit(1);
 });

@@ -31,6 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="stylesheet" href="/assets/redesign.css" />
   <style>
     .media-card[hidden], [data-tool-section][hidden] { display: none !important; }
     .tab.toggle-native[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #fff; }
@@ -96,303 +97,175 @@
   </script>
   <!-- GEO-JSONLD:END -->
 </head>
-<body>
+<body class="rd">
   <a class="skip" href="#main">跳至主要內容</a>
-  <header class="site-header">
-    <div class="site-header-inner">
-      <a class="brand" href="/">
-        <strong>複利行動家 陳證安</strong>
-      </a>
-      <nav class="site-nav" id="site-nav">
-        <a href="/">首頁</a>
-        <a href="/tools/" aria-current="page">AI 實用工具</a>
-        <a href="/automation/">自動化中心</a>
-        <a href="/articles/">專欄文章</a>
-        <a href="/papers/">研究發表</a>
-        <a href="/about/">關於我</a>
-        <a href="/contact/">合作邀約</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main" class="wrap">
-    <nav class="breadcrumb"><a href="/">首頁</a><span>／</span><span>AI 實用工具</span></nav>
-    <section class="hero">
-      <span class="kicker">01 · 動手試算 ・ AI 實用工具</span>
-      <h1>先動手算一次，再決定下一步。</h1>
-      <p class="lead">依三大主軸整理 22 套實用工具（9 套本站互動試算＋13 套 Gemini 外部工具），涵蓋理財與資產試算、AI 與職涯策略、決策與身心生活，免註冊點開就能用。</p>
-    </section>
-
-    <div class="toolbar">
-      <input class="search" data-tool-search type="search" placeholder="搜尋工具名稱、用途或主題…" />
-      <div class="tabs">
-        <button class="tab" type="button" data-tool-filter="all" aria-pressed="true">全部</button>
-        <button class="tab" type="button" data-tool-filter="理財與資產試算" aria-pressed="false">理財與資產試算</button>
-        <button class="tab" type="button" data-tool-filter="AI 與職涯策略" aria-pressed="false">AI 與職涯策略</button>
-        <button class="tab" type="button" data-tool-filter="決策與身心生活" aria-pressed="false">決策與身心生活</button>
-        <button class="tab toggle-native" type="button" data-tool-native-only aria-pressed="false">僅看本站互動工具</button>
-      </div>
-    </div>
-    <p class="lead" data-tool-count>目前收錄 22 套（本站互動 9 套・Gemini 外部 13 套）。</p>
-
-    <section class="section" style="margin-top:0" data-tool-section="native">
-      <div class="section-head">
-        <div>
-          <span class="kicker">本站互動工具</span>
-          <h2>9 套本站互動工具</h2>
-        </div>
-      </div>
-    <div class="card-grid tools-native">
-      <a class="layer-card media-card" href="/tools/local-ai-roi/" data-tool-card data-source="native" data-category="AI 與職涯策略" data-search="地端 AI 雙機配置 ROI 與損益平衡計算機 硬體價 台電累進電價 稼動率 128GB 64GB 回本 淨損益 AI 與職涯策略 本站互動工具">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/tool-local-ai-roi.png" alt="地端 AI 雙機配置 ROI 與損益平衡互動計算機畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">本站互動工具</span>
-        </span>
-        <span class="media-body">
-          <span class="num">最新上架 ・ AI 與職涯策略</span>
-          <h2>地端 AI 雙機配置 ROI 與損益平衡計算機</h2>
-          <p>以真實硬體價、台電累進電價與稼動率，試算 128GB＋64GB 雙機回本週期與 3 年淨損益。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/tools/cashflow-gap/" data-tool-card data-source="native" data-category="理財與資產試算" data-search="財務現金流與缺口分析系統 盤點收支 缺口 長期現金流 家庭財務 儲蓄率 緊急預備金 退休 理財與資產試算 本站互動工具">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/tool-cashflow-gap.png" alt="財務現金流與缺口分析系統畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">本站互動工具</span>
-        </span>
-        <span class="media-body">
-          <span class="num">理財與資產試算</span>
-          <h2>財務現金流與缺口分析系統</h2>
-          <p>盤點收支、缺口與長期現金流路徑，適合先看懂家庭財務體質。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/tools/wealth-ladder/" data-tool-card data-source="native" data-category="理財與資產試算" data-search="財富階梯 財務盤點 階梯定位 抓漏診斷 情境推演 淨資產 0.01%法則 理財與資產試算 本站互動工具">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/tool-wealth-ladder.png" alt="財富階梯畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">本站互動工具</span>
-        </span>
-        <span class="media-body">
-          <span class="num">理財與資產試算</span>
-          <h2>財富階梯</h2>
-          <p>結合財務盤點、階梯定位、抓漏診斷與情境推演的全景系統。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/tools/fire-calculator/" data-tool-card data-source="native" data-category="理財與資產試算" data-search="FIRE 財務自由計算機 財務自由 目標資產 缺口 微FIRE Coast FIRE 4%法則 提領率 退休 理財與資產試算 本站互動工具">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/tool-fire-calculator.png" alt="FIRE 財務自由計算機畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">本站互動工具</span>
-        </span>
-        <span class="media-body">
-          <span class="num">理財與資產試算</span>
-          <h2>FIRE 財務自由計算機</h2>
-          <p>估算財務自由路徑、目標資產、缺口與微 FIRE 對照。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/tools/asymmetric-recovery/" data-tool-card data-source="native" data-category="理財與資產試算" data-search="資產修復非對稱理論 虧損回本試算 回撤 漲幅 金額 年期 風控 理財與資產試算 本站互動工具">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/tool-asymmetric-recovery.png" alt="資產修復非對稱理論畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">本站互動工具</span>
-        </span>
-        <span class="media-body">
-          <span class="num">理財與資產試算</span>
-          <h2>資產修復非對稱理論</h2>
-          <p>把虧損回本所需漲幅、金額與年期換成可對照的試算。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/tools/wealth-transfer/" data-tool-card data-source="native" data-category="理財與資產試算" data-search="傳承模擬系統 大繼承時代 遺產稅 免稅額 現金缺口 分年贈與 節稅 民國116年 理財與資產試算 本站互動工具">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/tool-wealth-transfer.png" alt="傳承模擬系統畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">本站互動工具</span>
-        </span>
-        <span class="media-body">
-          <span class="num">理財與資產試算</span>
-          <h2>傳承模擬系統</h2>
-          <p>以公開稅額假設試算遺產稅、現金缺口與分年贈與對照。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/tools/jiu-xuan-fa/" data-tool-card data-source="native" data-category="決策與身心生活" data-search="九玄法決策系統 快速決策 深入追問 身心平衡 全息 定力 五術 決策與身心生活 本站互動工具">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/tool-jiu-xuan-fa.png" alt="九玄法決策系統畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">本站互動工具</span>
-        </span>
-        <span class="media-body">
-          <span class="num">決策與身心生活</span>
-          <h2>九玄法決策系統</h2>
-          <p>快速決策、深入追問與身心平衡調整的全息實作工具。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/tools/qimen-tianji/" data-tool-card data-source="native" data-category="決策與身心生活" data-search="奇門遁甲 天機問事決策系統 時家轉盤 拆補 茅山法 排盤 用神 問事 決策與身心生活 本站互動工具">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/tool-qimen-tianji.png" alt="奇門遁甲天機問事決策系統畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">本站互動工具</span>
-        </span>
-        <span class="media-body">
-          <span class="num">決策與身心生活</span>
-          <h2>奇門遁甲・天機問事決策系統</h2>
-          <p>時家轉盤拆補排盤、用神斷局與日常問事的互動工具。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/tools/food-oracle/" data-tool-card data-source="native" data-category="決策與身心生活" data-search="食卜算一下 百大名店指路去 選擇困難 美食 吃什麼 抽籤 桃竹 決策與身心生活 本站互動工具">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/tool-food-oracle.png" alt="食卜算一下百大名店指路去畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">本站互動工具</span>
-        </span>
-        <span class="media-body">
-          <span class="num">決策與身心生活</span>
-          <h2>食卜算一下，百大名店指路去</h2>
-          <p>選擇困難時，以食卜抽籤從百大名店找出下一步去處。</p>
-        </span>
-      </a>
-    </div>
-    </section>
-
-    <section class="section" data-tool-section="external">
-      <div class="section-head">
-        <div>
-          <span class="kicker">Gemini 互動延伸</span>
-          <h2>13 套 Gemini 外部工具</h2>
-        </div>
-      </div>
-      <div class="card-grid tools-external">
-        <a class="layer-card media-card" href="https://gemini.google.com/share/28dfc739b299" target="_blank" rel="noopener" data-tool-card data-source="external" data-category="理財與資產試算" data-search="別為了財富自由提早登出人生 財富目標 生活品質 取捨 FIRE 理財與資產試算 Gemini">
-          <span class="media-thumb"><img src="/assets/thumbs/ext-life-not-fire.svg" alt="別為了財富自由提早登出人生封面" width="800" height="500" loading="lazy" /><span class="media-pill gold">Gemini 原連結</span></span>
-          <span class="media-body"><span class="num">理財與資產試算</span><h2>別為了財富自由提早登出人生</h2><p>提醒財富目標與生活品質之間的取捨。</p></span>
-        </a>
-        <a class="layer-card media-card" href="https://gemini.google.com/share/fa5b28e40fb7" target="_blank" rel="noopener" data-tool-card data-source="external" data-category="理財與資產試算" data-search="頂客族財富規劃 雙薪 無子女 家庭財務 退休 理財與資產試算 Gemini">
-          <span class="media-thumb"><img src="/assets/thumbs/ext-dink-wealth.svg" alt="頂客族財富規劃封面" width="800" height="500" loading="lazy" /><span class="media-pill gold">Gemini 原連結</span></span>
-          <span class="media-body"><span class="num">理財與資產試算</span><h2>頂客族財富規劃</h2><p>針對雙薪無子女家庭的財務節奏規劃。</p></span>
-        </a>
-        <a class="layer-card media-card" href="https://gemini.google.com/share/119cf7e276db" target="_blank" rel="noopener" data-tool-card data-source="external" data-category="AI 與職涯策略" data-search="職涯與人生規劃導航 職涯選擇 人生節奏 轉職 AI 與職涯策略 Gemini">
-          <span class="media-thumb"><img src="/assets/thumbs/ext-career-navigator.svg" alt="職涯與人生規劃導航封面" width="800" height="500" loading="lazy" /><span class="media-pill gold">Gemini 原連結</span></span>
-          <span class="media-body"><span class="num">AI 與職涯策略</span><h2>職涯與人生規劃導航</h2><p>把職涯選擇與人生節奏攤開來對照。</p></span>
-        </a>
-        <a class="layer-card media-card" href="https://gemini.google.com/share/1591036a0816" target="_blank" rel="noopener" data-tool-card data-source="external" data-category="AI 與職涯策略" data-search="WIN家成交戰略矩陣 成交情境 對象 推進節奏 業務談判 AI 與職涯策略 Gemini">
-          <span class="media-thumb"><img src="/assets/thumbs/ext-win-matrix.svg" alt="WIN家成交戰略矩陣封面" width="800" height="500" loading="lazy" /><span class="media-pill gold">Gemini 原連結</span></span>
-          <span class="media-body"><span class="num">AI 與職涯策略</span><h2>WIN家成交戰略矩陣</h2><p>梳理成交情境、對象與推進節奏。</p></span>
-        </a>
-        <a class="layer-card media-card" href="https://gemini.google.com/share/445d4a5615be" target="_blank" rel="noopener" data-tool-card data-source="external" data-category="AI 與職涯策略" data-search="時間買回實戰指南 時間管理 委派 槓桿 效率 AI 與職涯策略 Gemini">
-          <span class="media-thumb"><img src="/assets/thumbs/ext-buy-back-time.svg" alt="時間買回實戰指南封面" width="800" height="500" loading="lazy" /><span class="media-pill gold">Gemini 原連結</span></span>
-          <span class="media-body"><span class="num">AI 與職涯策略</span><h2>時間買回實戰指南</h2><p>盤點可買回的時間與值得投入的事務。</p></span>
-        </a>
-        <a class="layer-card media-card" href="https://gemini.google.com/share/d61cc1c4db9d" target="_blank" rel="noopener" data-tool-card data-source="external" data-category="AI 與職涯策略" data-search="高手洞悉人性的6大破局心法 人性觀察 職涯 天花板 合作破局 AI 與職涯策略 Gemini">
-          <span class="media-thumb"><img src="/assets/thumbs/ext-human-nature.svg" alt="高手洞悉人性的6大破局心法封面" width="800" height="500" loading="lazy" /><span class="media-pill gold">Gemini 原連結</span></span>
-          <span class="media-body"><span class="num">AI 與職涯策略</span><h2>高手洞悉人性的6大破局心法</h2><p>從人性觀察切入職涯與合作破局。</p></span>
-        </a>
-        <a class="layer-card media-card" href="https://gemini.google.com/share/3516266765f0" target="_blank" rel="noopener" data-tool-card data-source="external" data-category="AI 與職涯策略" data-search="做自己的CEO 個人工作系統 一人公司 超級個體 AI 與職涯策略 Gemini">
-          <span class="media-thumb"><img src="/assets/thumbs/ext-be-your-ceo.svg" alt="做自己的CEO封面" width="800" height="500" loading="lazy" /><span class="media-pill gold">Gemini 原連結</span></span>
-          <span class="media-body"><span class="num">AI 與職涯策略</span><h2>做自己的CEO</h2><p>把個人工作系統當成一家公司來經營。</p></span>
-        </a>
-        <a class="layer-card media-card" href="https://gemini.google.com/share/7e6f758e1a31" target="_blank" rel="noopener" data-tool-card data-source="external" data-category="AI 與職涯策略" data-search="生涯戰略導航系統 長期生涯地圖 階段目標 規劃 AI 與職涯策略 Gemini">
-          <span class="media-thumb"><img src="/assets/thumbs/ext-life-strategy.svg" alt="生涯戰略導航系統封面" width="800" height="500" loading="lazy" /><span class="media-pill gold">Gemini 原連結</span></span>
-          <span class="media-body"><span class="num">AI 與職涯策略</span><h2>生涯戰略導航系統</h2><p>以長期生涯地圖對準階段目標。</p></span>
-        </a>
-        <a class="layer-card media-card" href="https://gemini.google.com/share/061c1d653a3c" target="_blank" rel="noopener" data-tool-card data-source="external" data-category="決策與身心生活" data-search="重新定義你的生命共振頻率 頻率 節奏 身心狀態 校準 決策與身心生活 Gemini">
-          <span class="media-thumb"><img src="/assets/thumbs/ext-life-resonance.svg" alt="重新定義你的生命共振頻率封面" width="800" height="500" loading="lazy" /><span class="media-pill gold">Gemini 原連結</span></span>
-          <span class="media-body"><span class="num">決策與身心生活</span><h2>重新定義你的生命共振頻率</h2><p>以頻率與節奏重新對準身心狀態。</p></span>
-        </a>
-        <a class="layer-card media-card" href="https://gemini.google.com/share/c7519f1e1213" target="_blank" rel="noopener" data-tool-card data-source="external" data-category="決策與身心生活" data-search="識海微光 觀心手帳 日常念頭 觀心紀錄 覺察 情緒 決策與身心生活 Gemini">
-          <span class="media-thumb"><img src="/assets/thumbs/ext-mind-journal.svg" alt="識海微光觀心手帳封面" width="800" height="500" loading="lazy" /><span class="media-pill gold">Gemini 原連結</span></span>
-          <span class="media-body"><span class="num">決策與身心生活</span><h2>識海微光 觀心手帳</h2><p>把日常念頭寫成可回看的觀心紀錄。</p></span>
-        </a>
-        <a class="layer-card media-card" href="https://gemini.google.com/share/6332e71afac6" target="_blank" rel="noopener" data-tool-card data-source="external" data-category="決策與身心生活" data-search="心流豐盛場 心流 豐盛感 專注 行動節奏 決策與身心生活 Gemini">
-          <span class="media-thumb"><img src="/assets/thumbs/ext-flow-abundance.svg" alt="心流豐盛場封面" width="800" height="500" loading="lazy" /><span class="media-pill gold">Gemini 原連結</span></span>
-          <span class="media-body"><span class="num">決策與身心生活</span><h2>心流豐盛場</h2><p>練習進入心流，整理豐盛感與行動節奏。</p></span>
-        </a>
-        <a class="layer-card media-card" href="https://gemini.google.com/share/d836bc804377" target="_blank" rel="noopener" data-tool-card data-source="external" data-category="決策與身心生活" data-search="星夜捕夢網 夜間沉澱 夢境 內在圖像 整理 決策與身心生活 Gemini">
-          <span class="media-thumb"><img src="/assets/thumbs/ext-star-dreamnet.svg" alt="星夜捕夢網封面" width="800" height="500" loading="lazy" /><span class="media-pill gold">Gemini 原連結</span></span>
-          <span class="media-body"><span class="num">決策與身心生活</span><h2>星夜捕夢網</h2><p>夜間沉澱、夢境與內在圖像的整理工具。</p></span>
-        </a>
-        <a class="layer-card media-card" href="https://gemini.google.com/share/3a96f9c55812" target="_blank" rel="noopener" data-tool-card data-source="external" data-category="決策與身心生活" data-search="AI曼陀羅九宮格 九宮曼陀羅 意圖 焦點 下一步 決策與身心生活 Gemini">
-          <span class="media-thumb"><img src="/assets/thumbs/ext-mandala-grid.svg" alt="AI曼陀羅九宮格封面" width="800" height="500" loading="lazy" /><span class="media-pill gold">Gemini 原連結</span></span>
-          <span class="media-body"><span class="num">決策與身心生活</span><h2>AI曼陀羅九宮格</h2><p>以九宮曼陀羅整理意圖、焦點與下一步。</p></span>
-        </a>
-      </div>
-    </section>
-
-    <p class="empty" data-tool-empty hidden>沒有符合條件的工具，請改用其他關鍵字或主題。</p>
-    <p class="disclaimer">財務工具僅供教育與自我檢視參考，計算結果建立在使用者輸入與簡化假設之上，不構成投資、保險或稅務建議。實際結果會因個人情境、市場波動與制度條件而異。</p>
-
-    <section class="cross-cta" aria-label="站內延伸閱讀與研究導覽">
-      <div class="cross-cta-copy">
-        <span class="kicker">深入脈絡與實證</span>
-        <h2>想看更深入的理論依據與應用心法？</h2>
-        <p>每一套工具背後都有完整的方法論與研究脈絡。前往 <strong>專欄文章</strong> 掌握更深層的應用方法，或逛逛 <strong>研究發表典藏</strong> 查看完整論文、DOI 與實證檔案。</p>
-      </div>
-      <div class="cross-cta-actions">
-        <a class="btn primary" href="/articles/" data-cta-from="tools" data-cta-to="articles">瀏覽專欄文章 →</a>
-        <a class="btn" href="/papers/" data-cta-from="tools" data-cta-to="papers">前往研究發表典藏 →</a>
-      </div>
-    </section>
+  <header class="site-head"><div class="wrap">
+    <a class="brand" href="/"><span class="mark">複</span>複利行動家 陳證安</a>
+    <button class="menu-btn" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="nav">☰</button>
+    <nav class="nav" id="nav"><a href="/">首頁</a><a href="/articles/">專欄文章</a><a href="/papers/">典藏研究</a><a href="/tools/" aria-current="page">AI 小工具</a><a href="/#show">Show</a><a class="nav-cta" href="/contact/">合作邀約</a></nav>
+  </div></header>
+  <main id="main">
+<section class="page-hero"><div class="hero-wm" aria-hidden="true">器</div><div class="wrap"><div class="hero-copy">
+  <div class="kicker"><span>TOOL WALL · 工具牆</span><span class="no"><span data-count-total="tools">共 22 套</span></span></div>
+  <h1>AI 小工具</h1><p>一格一套工具，像工具牆一樣一眼看完；點一格就直接開始使用。</p>
+</div></div></section>
+<div class="wrap">
+  <div class="lib-tabs" role="group" aria-label="工具分類"><button class="chip" type="button" data-wall="*" aria-pressed="true">全部</button><button class="chip" type="button" data-wall="AI 與職涯策略" aria-pressed="false">AI 與職涯策略</button><button class="chip" type="button" data-wall="理財與資產試算" aria-pressed="false">理財與資產試算</button><button class="chip" type="button" data-wall="決策與身心生活" aria-pressed="false">決策與身心生活</button></div>
+  <section class="wall-group"><div class="shelf-label"><span>本站互動工具</span><span class="cnt">9 套 · 直接在本站操作</span></div>
+    <div class="wall"><a class="tool" href="/tools/local-ai-roi/">
+  <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><div><span class="cat">AI 與職涯策略</span><h3>地端 AI 雙機配置 ROI 與損益平衡計算機</h3></div></div>
+  <div class="shot"><img src="/assets/thumbs/tool-local-ai-roi.png" alt="地端 AI 雙機配置 ROI 與損益平衡計算機畫面預覽" width="1280" height="800" loading="lazy"></div>
+  <p>以真實硬體價、台電累進電價與稼動率，試算 128GB＋64GB 雙機回本週期與 3 年淨損益。</p>
+  <div class="foot"><span class="go">開始使用 →</span><span class="num">01</span></div>
+</a>
+<a class="tool" href="/tools/cashflow-gap/">
+  <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><div><span class="cat">理財與資產試算</span><h3>財務現金流與缺口分析系統</h3></div></div>
+  <div class="shot"><img src="/assets/thumbs/tool-cashflow-gap.png" alt="財務現金流與缺口分析系統畫面預覽" width="1280" height="800" loading="lazy"></div>
+  <p>盤點收支、缺口與長期現金流路徑，適合先看懂家庭財務體質。</p>
+  <div class="foot"><span class="go">開始使用 →</span><span class="num">02</span></div>
+</a>
+<a class="tool" href="/tools/wealth-ladder/">
+  <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><div><span class="cat">理財與資產試算</span><h3>財富階梯</h3></div></div>
+  <div class="shot"><img src="/assets/thumbs/tool-wealth-ladder.png" alt="財富階梯畫面預覽" width="1280" height="800" loading="lazy"></div>
+  <p>結合財務盤點、階梯定位、抓漏診斷與情境推演的全景系統。</p>
+  <div class="foot"><span class="go">開始使用 →</span><span class="num">03</span></div>
+</a>
+<a class="tool" href="/tools/fire-calculator/">
+  <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><div><span class="cat">理財與資產試算</span><h3>FIRE 財務自由計算機</h3></div></div>
+  <div class="shot"><img src="/assets/thumbs/tool-fire-calculator.png" alt="FIRE 財務自由計算機畫面預覽" width="1280" height="800" loading="lazy"></div>
+  <p>估算財務自由路徑、目標資產、缺口與微 FIRE 對照。</p>
+  <div class="foot"><span class="go">開始使用 →</span><span class="num">04</span></div>
+</a>
+<a class="tool" href="/tools/asymmetric-recovery/">
+  <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><div><span class="cat">理財與資產試算</span><h3>資產修復非對稱理論</h3></div></div>
+  <div class="shot"><img src="/assets/thumbs/tool-asymmetric-recovery.png" alt="資產修復非對稱理論畫面預覽" width="1280" height="800" loading="lazy"></div>
+  <p>把虧損回本所需漲幅、金額與年期換成可對照的試算。</p>
+  <div class="foot"><span class="go">開始使用 →</span><span class="num">05</span></div>
+</a>
+<a class="tool" href="/tools/wealth-transfer/">
+  <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><div><span class="cat">理財與資產試算</span><h3>傳承模擬系統</h3></div></div>
+  <div class="shot"><img src="/assets/thumbs/tool-wealth-transfer.png" alt="傳承模擬系統畫面預覽" width="1280" height="800" loading="lazy"></div>
+  <p>以公開稅額假設試算遺產稅、現金缺口與分年贈與對照。</p>
+  <div class="foot"><span class="go">開始使用 →</span><span class="num">06</span></div>
+</a>
+<a class="tool" href="/tools/jiu-xuan-fa/">
+  <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><span class="cat">決策與身心生活</span><h3>九玄法決策系統</h3></div></div>
+  <div class="shot"><img src="/assets/thumbs/tool-jiu-xuan-fa.png" alt="九玄法決策系統畫面預覽" width="1280" height="800" loading="lazy"></div>
+  <p>快速決策、深入追問與身心平衡調整的全息實作工具。</p>
+  <div class="foot"><span class="go">開始使用 →</span><span class="num">07</span></div>
+</a>
+<a class="tool" href="/tools/qimen-tianji/">
+  <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><span class="cat">決策與身心生活</span><h3>奇門遁甲・天機問事決策系統</h3></div></div>
+  <div class="shot"><img src="/assets/thumbs/tool-qimen-tianji.png" alt="奇門遁甲・天機問事決策系統畫面預覽" width="1280" height="800" loading="lazy"></div>
+  <p>時家轉盤拆補排盤、用神斷局與日常問事的互動工具。</p>
+  <div class="foot"><span class="go">開始使用 →</span><span class="num">08</span></div>
+</a>
+<a class="tool" href="/tools/food-oracle/">
+  <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><span class="cat">決策與身心生活</span><h3>食卜算一下，百大名店指路去</h3></div></div>
+  <div class="shot"><img src="/assets/thumbs/tool-food-oracle.png" alt="食卜算一下，百大名店指路去畫面預覽" width="1280" height="800" loading="lazy"></div>
+  <p>選擇困難時，以食卜抽籤從百大名店找出下一步去處。</p>
+  <div class="foot"><span class="go">開始使用 →</span><span class="num">09</span></div>
+</a></div></section>
+  <section class="wall-group"><div class="shelf-label"><span>延伸工具</span><span class="cnt">13 套 · 開啟 Gemini 原連結</span></div>
+    <div class="wall ext"><a class="tool ext" href="https://gemini.google.com/share/28dfc739b299" target="_blank" rel="noopener">
+  <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><div><span class="cat">理財與資產試算</span><h3>別為了財富自由提早登出人生</h3></div></div>
+  
+  <p>提醒財富目標與生活品質之間的取捨。</p>
+  <div class="foot"><span class="go">開啟 Gemini 原連結 ↗</span><span class="num">10</span></div>
+</a>
+<a class="tool ext" href="https://gemini.google.com/share/fa5b28e40fb7" target="_blank" rel="noopener">
+  <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><div><span class="cat">理財與資產試算</span><h3>頂客族財富規劃</h3></div></div>
+  
+  <p>針對雙薪無子女家庭的財務節奏規劃。</p>
+  <div class="foot"><span class="go">開啟 Gemini 原連結 ↗</span><span class="num">11</span></div>
+</a>
+<a class="tool ext" href="https://gemini.google.com/share/119cf7e276db" target="_blank" rel="noopener">
+  <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><div><span class="cat">AI 與職涯策略</span><h3>職涯與人生規劃導航</h3></div></div>
+  
+  <p>把職涯選擇與人生節奏攤開來對照。</p>
+  <div class="foot"><span class="go">開啟 Gemini 原連結 ↗</span><span class="num">12</span></div>
+</a>
+<a class="tool ext" href="https://gemini.google.com/share/1591036a0816" target="_blank" rel="noopener">
+  <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><div><span class="cat">AI 與職涯策略</span><h3>WIN家成交戰略矩陣</h3></div></div>
+  
+  <p>梳理成交情境、對象與推進節奏。</p>
+  <div class="foot"><span class="go">開啟 Gemini 原連結 ↗</span><span class="num">13</span></div>
+</a>
+<a class="tool ext" href="https://gemini.google.com/share/445d4a5615be" target="_blank" rel="noopener">
+  <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><div><span class="cat">AI 與職涯策略</span><h3>時間買回實戰指南</h3></div></div>
+  
+  <p>盤點可買回的時間與值得投入的事務。</p>
+  <div class="foot"><span class="go">開啟 Gemini 原連結 ↗</span><span class="num">14</span></div>
+</a>
+<a class="tool ext" href="https://gemini.google.com/share/d61cc1c4db9d" target="_blank" rel="noopener">
+  <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><div><span class="cat">AI 與職涯策略</span><h3>高手洞悉人性的6大破局心法</h3></div></div>
+  
+  <p>從人性觀察切入職涯與合作破局。</p>
+  <div class="foot"><span class="go">開啟 Gemini 原連結 ↗</span><span class="num">15</span></div>
+</a>
+<a class="tool ext" href="https://gemini.google.com/share/3516266765f0" target="_blank" rel="noopener">
+  <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><div><span class="cat">AI 與職涯策略</span><h3>做自己的CEO</h3></div></div>
+  
+  <p>把個人工作系統當成一家公司來經營。</p>
+  <div class="foot"><span class="go">開啟 Gemini 原連結 ↗</span><span class="num">16</span></div>
+</a>
+<a class="tool ext" href="https://gemini.google.com/share/7e6f758e1a31" target="_blank" rel="noopener">
+  <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><div><span class="cat">AI 與職涯策略</span><h3>生涯戰略導航系統</h3></div></div>
+  
+  <p>以長期生涯地圖對準階段目標。</p>
+  <div class="foot"><span class="go">開啟 Gemini 原連結 ↗</span><span class="num">17</span></div>
+</a>
+<a class="tool ext" href="https://gemini.google.com/share/061c1d653a3c" target="_blank" rel="noopener">
+  <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><div><span class="cat">決策與身心生活</span><h3>重新定義你的生命共振頻率</h3></div></div>
+  
+  <p>以頻率與節奏重新對準身心狀態。</p>
+  <div class="foot"><span class="go">開啟 Gemini 原連結 ↗</span><span class="num">18</span></div>
+</a>
+<a class="tool ext" href="https://gemini.google.com/share/c7519f1e1213" target="_blank" rel="noopener">
+  <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><div><span class="cat">決策與身心生活</span><h3>識海微光 觀心手帳</h3></div></div>
+  
+  <p>把日常念頭寫成可回看的觀心紀錄。</p>
+  <div class="foot"><span class="go">開啟 Gemini 原連結 ↗</span><span class="num">19</span></div>
+</a>
+<a class="tool ext" href="https://gemini.google.com/share/6332e71afac6" target="_blank" rel="noopener">
+  <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><div><span class="cat">決策與身心生活</span><h3>心流豐盛場</h3></div></div>
+  
+  <p>練習進入心流，整理豐盛感與行動節奏。</p>
+  <div class="foot"><span class="go">開啟 Gemini 原連結 ↗</span><span class="num">20</span></div>
+</a>
+<a class="tool ext" href="https://gemini.google.com/share/d836bc804377" target="_blank" rel="noopener">
+  <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><div><span class="cat">決策與身心生活</span><h3>星夜捕夢網</h3></div></div>
+  
+  <p>夜間沉澱、夢境與內在圖像的整理工具。</p>
+  <div class="foot"><span class="go">開啟 Gemini 原連結 ↗</span><span class="num">21</span></div>
+</a>
+<a class="tool ext" href="https://gemini.google.com/share/3a96f9c55812" target="_blank" rel="noopener">
+  <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><div><span class="cat">決策與身心生活</span><h3>AI曼陀羅九宮格</h3></div></div>
+  
+  <p>以九宮曼陀羅整理意圖、焦點與下一步。</p>
+  <div class="foot"><span class="go">開啟 Gemini 原連結 ↗</span><span class="num">22</span></div>
+</a></div></section>
+  <p class="note">財務工具僅供教育與自我檢視參考，計算結果建立在使用者輸入與簡化假設之上，不構成投資、保險或稅務建議。</p>
+</div>
   </main>
-
-  <footer class="site-footer">
-    <div class="site-footer-inner footer-clean">
-      <div>© 2026 複利行動家 陳證安 <span hidden aria-hidden="true" style="display:none">｜ <a href="/sitemap.xml">sitemap.xml</a> ｜ <a href="/llms.txt">llms.txt</a> ｜ <a href="/llms-full.txt">llms-full.txt</a></span></div>
-      <div class="footer-links">
-        <a href="/about/">關於我</a>
-        <a href="/contact/">合作邀約</a>
-        <a href="https://orcid.org/0009-0001-7776-8742" target="_blank" rel="noopener">ORCID</a>
-      </div>
+  <footer class="site-foot"><div class="wrap">
+    <div>
+      <h2>有合作想法，歡迎來聊聊</h2>
+      <p style="margin:0 0 14px;color:#c9d0d4">演講、教學、研究與內容合作，請來信。</p>
+      <a class="mail" href="mailto:gogobrian888@gmail.com">gogobrian888@gmail.com</a>
+      <div class="sign" style="color:#e9e1d0;margin-top:26px">複利行動家 陳證安</div>
     </div>
-  </footer>
+    <div class="links">
+      <a href="https://vocus.cc/user/69d24dc5fd89780001a0ad01">方格子《AI 複利進行曲》</a>
+      <a href="https://www.youtube.com/@%E4%B8%80%E8%B5%B7%E5%BD%88%E5%90%89%E4%BB%96">YouTube《一起彈吉他》</a>
+      <a href="https://orcid.org/0009-0001-7776-8742">ORCID</a>
+      <a href="https://github.com/gogobrian888">GitHub</a>
+      <a href="/about/">關於我</a>
+      <a href="/automation/">自動化中心</a>
+    </div>
+    <div class="fine"><span>本站理財相關內容僅供教育與自我檢視參考，建立在簡化假設之上，不構成投資、保險或稅務建議。</span><span>© 2026 複利行動家 陳證安 <span hidden aria-hidden="true" style="display:none">｜ <a href="/sitemap.xml">sitemap.xml</a> ｜ <a href="/llms.txt">llms.txt</a> ｜ <a href="/llms-full.txt">llms-full.txt</a></span></span></div>
+  </div></footer>
   <script src="/assets/site.js"></script>
-  <script>
-  (function () {
-    const search = document.querySelector("[data-tool-search]");
-    const tabs = document.querySelectorAll("[data-tool-filter]");
-    const nativeToggle = document.querySelector("[data-tool-native-only]");
-    const cards = document.querySelectorAll("[data-tool-card]");
-    const sections = document.querySelectorAll("[data-tool-section]");
-    const empty = document.querySelector("[data-tool-empty]");
-    const count = document.querySelector("[data-tool-count]");
-    if (!cards.length) return;
-    let activeCat = "all";
-    let nativeOnly = false;
-    function apply() {
-      const q = (search && search.value || "").trim().toLowerCase();
-      let shownNative = 0;
-      let shownExternal = 0;
-      cards.forEach(function (card) {
-        const hay = (card.getAttribute("data-search") || "").toLowerCase();
-        const cat = card.getAttribute("data-category") || "";
-        const src = card.getAttribute("data-source") || "";
-        const matchCat = activeCat === "all" || cat === activeCat;
-        const matchSrc = !nativeOnly || src === "native";
-        const matchQ = !q || hay.includes(q);
-        const visible = matchCat && matchSrc && matchQ;
-        card.hidden = !visible;
-        if (visible) {
-          if (src === "native") shownNative += 1;
-          else shownExternal += 1;
-        }
-      });
-      sections.forEach(function (sec) {
-        const key = sec.getAttribute("data-tool-section");
-        sec.hidden = key === "native" ? shownNative === 0 : shownExternal === 0;
-      });
-      const total = shownNative + shownExternal;
-      if (empty) empty.hidden = total !== 0;
-      if (count) {
-        count.textContent = "目前顯示 " + total + " 套（本站互動 " + shownNative + " 套・Gemini 外部 " + shownExternal + " 套）。";
-      }
-    }
-    if (search) search.addEventListener("input", apply);
-    tabs.forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        activeCat = tab.getAttribute("data-tool-filter") || "all";
-        tabs.forEach(function (other) {
-          other.setAttribute("aria-pressed", other === tab ? "true" : "false");
-        });
-        apply();
-      });
-    });
-    if (nativeToggle) {
-      nativeToggle.addEventListener("click", function () {
-        nativeOnly = !nativeOnly;
-        nativeToggle.setAttribute("aria-pressed", nativeOnly ? "true" : "false");
-        apply();
-      });
-    }
-  })();
-  </script>
+  <script src="/assets/redesign.js"></script>
 </body>
 </html>

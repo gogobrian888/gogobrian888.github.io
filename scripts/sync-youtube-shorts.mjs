@@ -9,6 +9,7 @@
  */
 
 import fs from "node:fs";
+import { refreshRedesign } from "./redesign-refresh.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -275,7 +276,7 @@ async function main() {
   }
 }
 
-main().catch((err) => {
+main().then(() => refreshRedesign()).catch((err) => {
   console.error("[sync-youtube] ERROR:", err);
   process.exit(1);
 });

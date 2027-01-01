@@ -31,6 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="stylesheet" href="/assets/redesign.css" />
   <style>
     .media-card[hidden] { display: none !important; }
   </style>
@@ -95,504 +96,58 @@
   </script>
   <!-- GEO-JSONLD:END -->
 </head>
-<body>
+<body class="rd">
   <a class="skip" href="#main">跳至主要內容</a>
-  <header class="site-header">
-    <div class="site-header-inner">
-      <a class="brand" href="/">
-        <strong>複利行動家 陳證安</strong>
-      </a>
-      <nav class="site-nav" id="site-nav">
-        <a href="/">首頁</a>
-        <a href="/tools/">AI 實用工具</a>
-        <a href="/automation/">自動化中心</a>
-        <a href="/articles/" aria-current="page">專欄文章</a>
-        <a href="/papers/">研究發表</a>
-        <a href="/about/">關於我</a>
-        <a href="/contact/">合作邀約</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main" class="wrap">
-    <nav class="breadcrumb"><a href="/">首頁</a><span>／</span><span>專欄文章</span></nav>
-    <section class="hero">
-      <span class="kicker">02 · 深度閱讀 ・ 專欄文章</span>
-      <h1>把長篇思考，排成可慢慢讀的篇幅。</h1>
-      <p class="lead">這裡收錄已遷入本站的長文。可用主題篩選或關鍵字搜尋，從現金流、職涯系統到身心美學，慢慢讀完一篇。</p>
-    </section>
-
-    <div class="toolbar">
-      <input class="search" data-article-search type="search" placeholder="搜尋文章標題、摘要或主題…" />
-      <div class="tabs">
-        <button class="tab" type="button" data-article-filter="all" aria-pressed="true">全部</button>
-        <button class="tab" type="button" data-article-filter="理財與現金流" aria-pressed="false">理財與現金流</button>
-        <button class="tab" type="button" data-article-filter="AI 與職涯系統" aria-pressed="false">AI 與職涯系統</button>
-        <button class="tab" type="button" data-article-filter="心理覺察與決策" aria-pressed="false">心理覺察與決策</button>
-        <button class="tab" type="button" data-article-filter="經典與身心美學" aria-pressed="false">經典與身心美學</button>
-      </div>
-    </div>
-    <p class="lead" data-article-count>目前收錄 36 篇。</p>
-
-    <section class="card-grid">
-      <!-- VOCUS-NEW-CARDS -->
-      <a class="layer-card media-card" href="/articles/three-statements-cashflow/" data-article-card data-category="理財與現金流" data-search="三張表看清現金流 以現金流量表、損益表與資產負債表，看清資金進出、損益與淨值。 理財與現金流">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/article-three-statements-cashflow.png" alt="三張表看清現金流文章畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">精選專欄</span>
-        </span>
-        <span class="media-body">
-          <span class="num">理財與現金流</span>
-          <h2>三張表看清現金流</h2>
-          <p>以現金流量表、損益表與資產負債表，看清資金進出、損益與淨值。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/articles/jiu-xuan-fa-life-algorithm/" data-article-card data-category="心理覺察與決策" data-search="九玄法：現代人的人生演算法 全息實踐全書，從道統原理、演算法轉譯到實作檢核。 心理覺察與決策">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/article-jiu-xuan-fa.png" alt="九玄法：現代人的人生演算法文章畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">精選專欄</span>
-        </span>
-        <span class="media-body">
-          <span class="num">心理覺察與決策</span>
-          <h2>九玄法：現代人的人生演算法</h2>
-          <p>全息實踐全書，從道統原理、演算法轉譯到實作檢核。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/articles/cloud-star-palace/" data-article-card data-category="經典與身心美學" data-search="雲端上的星宮 從《上清大洞真經》到茅山千年道統的現代身心美學。 經典與身心美學">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/article-cloud-star-palace.png" alt="雲端上的星宮文章畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">精選專欄</span>
-        </span>
-        <span class="media-body">
-          <span class="num">經典與身心美學</span>
-          <h2>雲端上的星宮</h2>
-          <p>從《上清大洞真經》到茅山千年道統的現代身心美學。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/articles/career-ceiling-human-nature/" data-article-card data-category="AI 與職涯系統" data-search="突破職涯天花板的決勝機制：高手洞悉人性的6大破局心法 從人性觀察切入職涯天花板，整理可練習的破局心法。 AI 與職涯系統">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/article-career-ceiling-human-nature.png" alt="突破職涯天花板的決勝機制：高手洞悉人性的6大破局心法文章畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">精選專欄</span>
-        </span>
-        <span class="media-body">
-          <span class="num">AI 與職涯系統</span>
-          <h2>突破職涯天花板的決勝機制：高手洞悉人性的6大破局心法</h2>
-          <p>從人性觀察切入職涯天花板，整理可練習的破局心法。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/articles/avoid-peter-principle/" data-article-card data-category="AI 與職涯系統" data-search="如何避開「彼得原理」升遷陷阱，成為超級個體 避開升遷後能力錯位的陷阱，改以超級個體方式累積可攜帶的能力。 AI 與職涯系統">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/article-avoid-peter-principle.png" alt="如何避開「彼得原理」升遷陷阱，成為超級個體文章畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">精選專欄</span>
-        </span>
-        <span class="media-body">
-          <span class="num">AI 與職涯系統</span>
-          <h2>如何避開「彼得原理」升遷陷阱，成為超級個體</h2>
-          <p>避開升遷後能力錯位的陷阱，改以超級個體方式累積可攜帶的能力。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/articles/resume-guide/" data-article-card data-category="AI 與職涯系統" data-search="最新履歷全攻略 把履歷寫成清楚的價值提案，避開常見格式與表述地雷。 AI 與職涯系統">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/article-resume-guide.png" alt="最新履歷全攻略文章畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">精選專欄</span>
-        </span>
-        <span class="media-body">
-          <span class="num">AI 與職涯系統</span>
-          <h2>最新履歷全攻略</h2>
-          <p>把履歷寫成清楚的價值提案，避開常見格式與表述地雷。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/articles/career-strategy-plan/" data-article-card data-category="AI 與職涯系統" data-search="全方位生涯戰略規劃書 以生涯五事檢核，把長期方向、資源與下一步對齊。 AI 與職涯系統">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/article-career-strategy-plan.png" alt="全方位生涯戰略規劃書文章畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">精選專欄</span>
-        </span>
-        <span class="media-body">
-          <span class="num">AI 與職涯系統</span>
-          <h2>全方位生涯戰略規劃書</h2>
-          <p>以生涯五事檢核，把長期方向、資源與下一步對齊。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/articles/be-your-own-ceo/" data-article-card data-category="AI 與職涯系統" data-search="大 AI 時代做自己的CEO 把個人工作系統當成一家公司來經營，保留可轉換的能力。 AI 與職涯系統">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/article-be-your-own-ceo.png" alt="大 AI 時代做自己的CEO文章畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">精選專欄</span>
-        </span>
-        <span class="media-body">
-          <span class="num">AI 與職涯系統</span>
-          <h2>大 AI 時代做自己的CEO</h2>
-          <p>把個人工作系統當成一家公司來經營，保留可轉換的能力。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/articles/ai-career-rebuild/" data-article-card data-category="AI 與職涯系統" data-search="拒絕被AI淘汰！6大核心法則帶你重構職涯 用六大核心法則重整職涯節奏，降低被工具浪潮推著走的風險。 AI 與職涯系統">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/article-ai-career-rebuild.png" alt="拒絕被AI淘汰！6大核心法則帶你重構職涯文章畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">精選專欄</span>
-        </span>
-        <span class="media-body">
-          <span class="num">AI 與職涯系統</span>
-          <h2>拒絕被AI淘汰！6大核心法則帶你重構職涯</h2>
-          <p>用六大核心法則重整職涯節奏，降低被工具浪潮推著走的風險。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/articles/life-not-early-logout/" data-article-card data-category="理財與現金流" data-search="別為了財富自由提早登出人生 提醒財富目標與身心節奏之間的取捨，避免只追求提早離場。 理財與現金流">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/article-life-not-early-logout.png" alt="別為了財富自由提早登出人生文章畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">精選專欄</span>
-        </span>
-        <span class="media-body">
-          <span class="num">理財與現金流</span>
-          <h2>別為了財富自由提早登出人生</h2>
-          <p>提醒財富目標與身心節奏之間的取捨，避免只追求提早離場。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/articles/micro-fire-blueprint/" data-article-card data-category="理財與現金流" data-search="微 FIRE 實踐與加速藍圖 以較小步的財務自由路徑，搭配 AI 工作流加速日常累積。 理財與現金流">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/article-micro-fire-blueprint.png" alt="微 FIRE 實踐與加速藍圖文章畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">精選專欄</span>
-        </span>
-        <span class="media-body">
-          <span class="num">理財與現金流</span>
-          <h2>微 FIRE 實踐與加速藍圖</h2>
-          <p>以較小步的財務自由路徑，搭配 AI 工作流加速日常累積。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/articles/asset-repair-asymmetry/" data-article-card data-category="理財與現金流" data-search="資產修復非對稱理論 從修復與風險不對稱的角度，檢視資產波動後如何回到可承受範圍。 理財與現金流">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/article-asset-repair-asymmetry.png" alt="資產修復非對稱理論文章畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">精選專欄</span>
-        </span>
-        <span class="media-body">
-          <span class="num">理財與現金流</span>
-          <h2>資產修復非對稱理論</h2>
-          <p>從修復與風險不對稱的角度，檢視資產波動後如何回到可承受範圍。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/articles/cycle-survival/" data-article-card data-category="理財與現金流" data-search="週期生存法則 把市場、工作與人生起伏看成週期，練習在不同階段調整節奏。 理財與現金流">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/article-cycle-survival.png" alt="週期生存法則文章畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">精選專欄</span>
-        </span>
-        <span class="media-body">
-          <span class="num">理財與現金流</span>
-          <h2>週期生存法則</h2>
-          <p>把市場、工作與人生起伏看成週期，練習在不同階段調整節奏。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/articles/existential-consumption/" data-article-card data-category="理財與現金流" data-search="存在性消費 在需要與想要之外，辨識那些支撐自我認同的消費選擇。 理財與現金流">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/article-existential-consumption.png" alt="存在性消費文章畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">精選專欄</span>
-        </span>
-        <span class="media-body">
-          <span class="num">理財與現金流</span>
-          <h2>存在性消費</h2>
-          <p>在需要與想要之外，辨識那些支撐自我認同的消費選擇。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/articles/savings-habit-upgrade/" data-article-card data-category="理財與現金流" data-search="儲蓄習慣的動態升級策略 把儲蓄從一次性意志力，升級成可重複執行的動態策略。 理財與現金流">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/article-savings-habit-upgrade.png" alt="儲蓄習慣的動態升級策略文章畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">精選專欄</span>
-        </span>
-        <span class="media-body">
-          <span class="num">理財與現金流</span>
-          <h2>儲蓄習慣的動態升級策略</h2>
-          <p>把儲蓄從一次性意志力，升級成可重複執行的動態策略。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/articles/quantitative-wealth-discipline/" data-article-card data-category="理財與現金流" data-search="用量化紀律最佳化財富期望值 用紀律與回測思維看待財富期望值，減少情緒化進出。 理財與現金流">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/article-quantitative-wealth-discipline.png" alt="用量化紀律最佳化財富期望值文章畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">精選專欄</span>
-        </span>
-        <span class="media-body">
-          <span class="num">理財與現金流</span>
-          <h2>用量化紀律最佳化財富期望值</h2>
-          <p>用紀律與回測思維看待財富期望值，減少情緒化進出。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/articles/ninety-seconds-brain-science/" data-article-card data-category="心理覺察與決策" data-search="撐過90秒、做對3件事：用腦科學破關 用腦科學拆解衝動與拖延，練習在關鍵九十秒做對下一步。 心理覺察與決策">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/article-ninety-seconds-brain-science.png" alt="撐過90秒、做對3件事：用腦科學破關文章畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">精選專欄</span>
-        </span>
-        <span class="media-body">
-          <span class="num">心理覺察與決策</span>
-          <h2>撐過90秒、做對3件事：用腦科學破關</h2>
-          <p>用腦科學拆解衝動與拖延，練習在關鍵九十秒做對下一步。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/articles/not-ai-porter/" data-article-card data-category="AI 與職涯系統" data-search="別再當 AI 的搬運工 把重複搬運交給工具，把判斷、提問與決策留在自己手上。 AI 與職涯系統">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/article-not-ai-porter.png" alt="別再當 AI 的搬運工文章畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">精選專欄</span>
-        </span>
-        <span class="media-body">
-          <span class="num">AI 與職涯系統</span>
-          <h2>別再當 AI 的搬運工</h2>
-          <p>把重複搬運交給工具，把判斷、提問與決策留在自己手上。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/articles/fatty-acid-wealth/" data-article-card data-category="理財與現金流" data-search="財富的生化代謝：從脂肪酸氧化看投資理財 以脂肪酸代謝作比喻，說明收入、消耗與長期累積的節奏。 理財與現金流">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/article-fatty-acid-wealth.png" alt="財富的生化代謝：從脂肪酸氧化看投資理財文章畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">精選專欄</span>
-        </span>
-        <span class="media-body">
-          <span class="num">理財與現金流</span>
-          <h2>財富的生化代謝：從脂肪酸氧化看投資理財</h2>
-          <p>以脂肪酸代謝作比喻，說明收入、消耗與長期累積的節奏。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/articles/vanishing-harvest/" data-article-card data-category="心理覺察與決策" data-search="為什麼辛苦累積的果實，總在不經意間消逝？ 找出人生藍圖裡常被忽略的核心變數，避免成果在不知不覺中流失。 心理覺察與決策">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/article-vanishing-harvest.png" alt="為什麼辛苦累積的果實，總在不經意間消逝？文章畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">精選專欄</span>
-        </span>
-        <span class="media-body">
-          <span class="num">心理覺察與決策</span>
-          <h2>為什麼辛苦累積的果實，總在不經意間消逝？</h2>
-          <p>找出人生藍圖裡常被忽略的核心變數，避免成果在不知不覺中流失。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/articles/parkinson-money-trap/" data-article-card data-category="理財與現金流" data-search="擺脫「賺多少花多少」的魔咒：結合帕金森定律的理財規劃指南 結合帕金森定律，拆解收入上升後支出同步膨脹的理財慣性。 理財與現金流">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/article-parkinson-money-trap.png" alt="擺脫「賺多少花多少」的魔咒：結合帕金森定律的理財規劃指南文章畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">精選專欄</span>
-        </span>
-        <span class="media-body">
-          <span class="num">理財與現金流</span>
-          <h2>擺脫「賺多少花多少」的魔咒：結合帕金森定律的理財規劃指南</h2>
-          <p>結合帕金森定律，拆解收入上升後支出同步膨脹的理財慣性。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/articles/afraid-to-invest/" data-article-card data-category="理財與現金流" data-search="為什麼你看了一堆理財文，卻遲遲不敢進場？ 梳理看了很多理財內容卻遲遲不敢行動的心理卡點。 理財與現金流">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/article-afraid-to-invest.png" alt="為什麼你看了一堆理財文，卻遲遲不敢進場？文章畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">精選專欄</span>
-        </span>
-        <span class="media-body">
-          <span class="num">理財與現金流</span>
-          <h2>為什麼你看了一堆理財文，卻遲遲不敢進場？</h2>
-          <p>梳理看了很多理財內容卻遲遲不敢行動的心理卡點。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/articles/money-scripts/" data-article-card data-category="心理覺察與決策" data-search="破除金錢腳本的枷鎖：運用心理學與 AI 重塑財富潛意識 辨識金錢腳本與心理帳戶，再用心理學與 AI 重整財富潛意識。 心理覺察與決策">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/article-money-scripts.png" alt="破除金錢腳本的枷鎖：運用心理學與 AI 重塑財富潛意識文章畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">精選專欄</span>
-        </span>
-        <span class="media-body">
-          <span class="num">心理覺察與決策</span>
-          <h2>破除金錢腳本的枷鎖：運用心理學與 AI 重塑財富潛意識</h2>
-          <p>辨識金錢腳本與心理帳戶，再用心理學與 AI 重整財富潛意識。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/articles/luck-free-wealth/" data-article-card data-category="理財與現金流" data-search="如何不靠運氣致富？從納瓦爾的智慧看真正的財富自由 從納瓦爾的財富觀出發，區分運氣、技能與可累積的長期資產。 理財與現金流">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/article-luck-free-wealth.png" alt="如何不靠運氣致富？從納瓦爾的智慧看真正的財富自由文章畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">精選專欄</span>
-        </span>
-        <span class="media-body">
-          <span class="num">理財與現金流</span>
-          <h2>如何不靠運氣致富？從納瓦爾的智慧看真正的財富自由</h2>
-          <p>從納瓦爾的財富觀出發，區分運氣、技能與可累積的長期資產。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/articles/reclaim-optionality/" data-article-card data-category="心理覺察與決策" data-search="找回理財與生涯的「選擇權」 把理財與生涯選擇權找回來，降低被單一路徑綁住的焦慮。 心理覺察與決策">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/article-reclaim-optionality.png" alt="找回理財與生涯的「選擇權」文章畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">精選專欄</span>
-        </span>
-        <span class="media-body">
-          <span class="num">心理覺察與決策</span>
-          <h2>找回理財與生涯的「選擇權」</h2>
-          <p>把理財與生涯選擇權找回來，降低被單一路徑綁住的焦慮。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/articles/great-inheritance/" data-article-card data-category="理財與現金流" data-search="大繼承時代：財富傳承解方 整理大繼承時代的家庭財務風險，以及可先做好的傳承準備。 理財與現金流">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/article-great-inheritance.png" alt="大繼承時代：財富傳承解方文章畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">精選專欄</span>
-        </span>
-        <span class="media-body">
-          <span class="num">理財與現金流</span>
-          <h2>大繼承時代：財富傳承解方</h2>
-          <p>整理大繼承時代的家庭財務風險，以及可先做好的傳承準備。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/articles/dink-wealth-battle/" data-article-card data-category="理財與現金流" data-search="頂客族財富大作戰 針對雙薪無子女家庭，盤點現金流、保障與長期安排。 理財與現金流">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/article-dink-wealth-battle.png" alt="頂客族財富大作戰文章畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">精選專欄</span>
-        </span>
-        <span class="media-body">
-          <span class="num">理財與現金流</span>
-          <h2>頂客族財富大作戰</h2>
-          <p>針對雙薪無子女家庭，盤點現金流、保障與長期安排。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/articles/daily-startup/" data-article-card data-category="心理覺察與決策" data-search="每日啟動 用一段晨間宣告，把一天的注意力與行動節奏重新啟動。 心理覺察與決策">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/article-daily-startup.png" alt="每日啟動文章畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">精選專欄</span>
-        </span>
-        <span class="media-body">
-          <span class="num">心理覺察與決策</span>
-          <h2>每日啟動</h2>
-          <p>用一段晨間宣告，把一天的注意力與行動節奏重新啟動。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/articles/compound-life-system/" data-article-card data-category="心理覺察與決策" data-search="複利人生系統 把 AI 槓桿與資產護城河放進同一套可回顧的人生系統。 心理覺察與決策">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/article-compound-life-system.png" alt="複利人生系統文章畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">精選專欄</span>
-        </span>
-        <span class="media-body">
-          <span class="num">心理覺察與決策</span>
-          <h2>複利人生系統</h2>
-          <p>把 AI 槓桿與資產護城河放進同一套可回顧的人生系統。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/articles/life-compound-equation/" data-article-card data-category="心理覺察與決策" data-search="人生複利系統方程式 對照傳統版與 AI 賦能版的人生複利方程式，找出可調整的槓桿。 心理覺察與決策">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/article-life-compound-equation.png" alt="人生複利系統方程式文章畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">精選專欄</span>
-        </span>
-        <span class="media-body">
-          <span class="num">心理覺察與決策</span>
-          <h2>人生複利系統方程式</h2>
-          <p>對照傳統版與 AI 賦能版的人生複利方程式，找出可調整的槓桿。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/articles/mind-body-capital/" data-article-card data-category="經典與身心美學" data-search="身心資本複利方程式 把健康、金錢、精力與能力看成可累積的身心資本。 經典與身心美學">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/article-mind-body-capital.png" alt="身心資本複利方程式文章畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">精選專欄</span>
-        </span>
-        <span class="media-body">
-          <span class="num">經典與身心美學</span>
-          <h2>身心資本複利方程式</h2>
-          <p>把健康、金錢、精力與能力看成可累積的身心資本。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/articles/ai-mind-cultivation/" data-article-card data-category="經典與身心美學" data-search="AI數位修心室 以每天三分鐘的數位修心練習，整理情緒與注意力。 經典與身心美學">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/article-ai-mind-cultivation.png" alt="AI數位修心室文章畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">精選專欄</span>
-        </span>
-        <span class="media-body">
-          <span class="num">經典與身心美學</span>
-          <h2>AI數位修心室</h2>
-          <p>以每天三分鐘的數位修心練習，整理情緒與注意力。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/articles/feng-shui-notes/" data-article-card data-category="經典與身心美學" data-search="風水筆記 整理陽宅格局與日常心法筆記，作為可查閱的生活備忘。 經典與身心美學">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/article-feng-shui-notes.png" alt="風水筆記文章畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">精選專欄</span>
-        </span>
-        <span class="media-body">
-          <span class="num">經典與身心美學</span>
-          <h2>風水筆記</h2>
-          <p>整理陽宅格局與日常心法筆記，作為可查閱的生活備忘。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/articles/zhong-kui-odyssey/" data-article-card data-category="經典與身心美學" data-search="鍾馗的千年奇幻漂流 追溯鍾馗形象在東亞流轉與改寫的千年路徑。 經典與身心美學">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/article-zhong-kui-odyssey.png" alt="鍾馗的千年奇幻漂流文章畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">精選專欄</span>
-        </span>
-        <span class="media-body">
-          <span class="num">經典與身心美學</span>
-          <h2>鍾馗的千年奇幻漂流</h2>
-          <p>追溯鍾馗形象在東亞流轉與改寫的千年路徑。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/articles/ai-mind-decision-system/" data-article-card data-category="經典與身心美學" data-search="AI時代的心智能量與決策系統 從禪宗、內丹與心學走到個人 AI 知識庫的心智與決策手冊。 經典與身心美學">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/article-ai-mind-decision-system.png" alt="AI時代的心智能量與決策系統文章畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">精選專欄</span>
-        </span>
-        <span class="media-body">
-          <span class="num">經典與身心美學</span>
-          <h2>AI時代的心智能量與決策系統</h2>
-          <p>從禪宗、內丹與心學走到個人 AI 知識庫的心智與決策手冊。</p>
-        </span>
-      </a>
-      <a class="layer-card media-card" href="/articles/dao-emptiness-four-dimensions/" data-article-card data-category="經典與身心美學" data-search="道法自然、空性體觀與四維視界猜想 以道法自然與空性體觀，整理四維視界的心智作業假設。 經典與身心美學">
-        <span class="media-thumb">
-          <img src="/assets/thumbs/article-dao-emptiness-four-dimensions.png" alt="道法自然、空性體觀與四維視界猜想文章畫面預覽" width="1280" height="800" loading="lazy" />
-          <span class="media-pill">精選專欄</span>
-        </span>
-        <span class="media-body">
-          <span class="num">經典與身心美學</span>
-          <h2>道法自然、空性體觀與四維視界猜想</h2>
-          <p>以道法自然與空性體觀，整理四維視界的心智作業假設。</p>
-        </span>
-      </a>
-    </section>
-    <p class="empty" data-article-empty hidden>沒有符合條件的文章，請改用其他關鍵字或主題。</p>
-    <p class="disclaimer">理財相關文章僅供教育與自我檢視參考，建立在簡化假設之上，不構成投資、保險或稅務建議。</p>
-
-    <section class="cross-cta" aria-label="站內工具與研究導覽">
-      <div class="cross-cta-copy">
-        <span class="kicker">動手試算與實證查核</span>
-        <h2>看完觀點，想實際算算看或查證背後數據？</h2>
-        <p>每一篇專欄都對應可落地的試算模型與實證脈絡。歡迎前往 <strong>AI 實用工具</strong> 直接動手操作，或進入 <strong>研究發表典藏</strong> 查看完整論文、DOI 與公開檔案。</p>
-      </div>
-      <div class="cross-cta-actions">
-        <a class="btn primary" href="/tools/" data-cta-from="articles" data-cta-to="tools">前往 AI 實用工具 →</a>
-        <a class="btn" href="/papers/" data-cta-from="articles" data-cta-to="papers">前往研究發表典藏 →</a>
-      </div>
-    </section>
+  <header class="site-head"><div class="wrap">
+    <a class="brand" href="/"><span class="mark">複</span>複利行動家 陳證安</a>
+    <button class="menu-btn" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="nav">☰</button>
+    <nav class="nav" id="nav"><a href="/">首頁</a><a href="/articles/" aria-current="page">專欄文章</a><a href="/papers/">典藏研究</a><a href="/tools/">AI 小工具</a><a href="/#show">Show</a><a class="nav-cta" href="/contact/">合作邀約</a></nav>
+  </div></header>
+  <main id="main">
+<section class="page-hero"><div class="hero-wm" aria-hidden="true">藏</div><div class="wrap"><div class="hero-copy">
+  <div class="kicker"><span>LIBRARY · 專欄書櫃</span><span class="no"><span data-count-total="articles">共 39 篇</span></span></div>
+  <h1>專欄文章</h1><p>像走進圖書館一樣，沿著書架找有興趣的主題；抽出一本書，就能看到摘要並直接閱讀。</p>
+</div></div></section>
+<div class="wrap">
+  <div class="lib-tabs" role="group" aria-label="主題篩選"><button class="chip" type="button" data-filter="*" aria-pressed="true">全部<span class="chip-cnt">39</span></button><button class="chip" type="button" data-filter="理財與現金流" aria-pressed="false">理財與現金流<span class="chip-cnt">17</span></button><button class="chip" type="button" data-filter="心理覺察與決策" aria-pressed="false">心理覺察與決策<span class="chip-cnt">8</span></button><button class="chip" type="button" data-filter="AI 與職涯系統" aria-pressed="false">AI 與職涯系統<span class="chip-cnt">7</span></button><button class="chip" type="button" data-filter="經典與身心美學" aria-pressed="false">經典與身心美學<span class="chip-cnt">7</span></button></div>
+  <!-- VOCUS-NEW-CARDS -->
+  <div class="lib-layout">
+    <div class="bookcase"><div class="shelf" data-group="理財與現金流"><div class="shelf-label"><span>01</span><span>理財與現金流</span><span class="cnt">17 篇</span></div>
+<div class="books"><!-- VOCUS-SHELF:理財與現金流 -->
+<button class="book" type="button" data-kind="articles" data-i="0" data-group="理財與現金流" aria-pressed="false" style="--bc:#1f3d50;--bt:#f1ead9;--bw:45px;--bh:214px;--fs:15px" aria-label="三張表看清現金流"><span class="spine"><span>三張表看清現金流</span></span></button><button class="book" type="button" data-kind="articles" data-i="1" data-group="理財與現金流" aria-pressed="false" style="--bc:#7a5a36;--bt:#f6efe0;--bw:64px;--bh:225px;--fs:13.5px" aria-label="別為了財富自由提早登出人生"><span class="spine"><span>別為了財富自由提早登出人生</span></span></button><button class="book" type="button" data-kind="articles" data-i="2" data-group="理財與現金流" aria-pressed="false" style="--bc:#2f4a3e;--bt:#f1ead9;--bw:64px;--bh:214px;--fs:13.5px" aria-label="微 FIRE 實踐與加速藍圖"><span class="spine"><span>微 FIRE 實踐與加速藍圖</span></span></button><button class="book" type="button" data-kind="articles" data-i="3" data-group="理財與現金流" aria-pressed="false" style="--bc:#efe6d2;--bt:#1a3547;--bw:64px;--bh:225px;--fs:13.5px" aria-label="資產修復非對稱理論"><span class="spine"><span>資產修復非對稱理論</span></span></button><button class="book" type="button" data-kind="articles" data-i="4" data-group="理財與現金流" aria-pressed="false" style="--bc:#6b3a3a;--bt:#f6efe0;--bw:45px;--bh:214px;--fs:15px" aria-label="週期生存法則"><span class="spine"><span>週期生存法則</span></span></button><button class="book" type="button" data-kind="articles" data-i="5" data-group="理財與現金流" aria-pressed="false" style="--bc:#3b3a4a;--bt:#f1ead9;--bw:45px;--bh:225px;--fs:15px" aria-label="存在性消費"><span class="spine"><span>存在性消費</span></span></button><button class="book" type="button" data-kind="articles" data-i="6" data-group="理財與現金流" aria-pressed="false" style="--bc:#b0863e;--bt:#fffaf0;--bw:64px;--bh:214px;--fs:13.5px" aria-label="儲蓄習慣的動態升級策略"><span class="spine"><span>儲蓄習慣的動態升級策略</span></span></button><button class="book" type="button" data-kind="articles" data-i="7" data-group="理財與現金流" aria-pressed="false" style="--bc:#d9c9a6;--bt:#1a3547;--bw:64px;--bh:225px;--fs:13.5px" aria-label="用量化紀律最佳化財富期望值"><span class="spine"><span>用量化紀律最佳化財富期望值</span></span></button><button class="book" type="button" data-kind="articles" data-i="8" data-group="理財與現金流" aria-pressed="false" style="--bc:#1f3d50;--bt:#f1ead9;--bw:83px;--bh:214px;--fs:13.5px" aria-label="財富的生化代謝：從脂肪酸氧化看投資理財"><span class="spine"><span>財富的生化代謝：從脂肪酸氧化看投資理財</span></span></button><button class="book" type="button" data-kind="articles" data-i="9" data-group="理財與現金流" aria-pressed="false" style="--bc:#7a5a36;--bt:#f6efe0;--bw:83px;--bh:225px;--fs:13.5px" aria-label="擺脫「賺多少花多少」的魔咒：結合帕金森定律的理財規劃指南"><span class="spine"><span>擺脫「賺多少花多少」的魔咒：結合帕金森定律…</span></span></button><button class="book" type="button" data-kind="articles" data-i="10" data-group="理財與現金流" aria-pressed="false" style="--bc:#2f4a3e;--bt:#f1ead9;--bw:83px;--bh:214px;--fs:13.5px" aria-label="為什麼你看了一堆理財文，卻遲遲不敢進場？"><span class="spine"><span>為什麼你看了一堆理財文，卻遲遲不敢進場？</span></span></button><button class="book" type="button" data-kind="articles" data-i="11" data-group="理財與現金流" aria-pressed="false" style="--bc:#efe6d2;--bt:#1a3547;--bw:83px;--bh:225px;--fs:13.5px" aria-label="如何不靠運氣致富？從納瓦爾的智慧看真正的財富自由"><span class="spine"><span>如何不靠運氣致富？從納瓦爾的智慧看真正的財…</span></span></button><button class="book" type="button" data-kind="articles" data-i="12" data-group="理財與現金流" aria-pressed="false" style="--bc:#6b3a3a;--bt:#f6efe0;--bw:64px;--bh:214px;--fs:13.5px" aria-label="大繼承時代：財富傳承解方"><span class="spine"><span>大繼承時代：財富傳承解方</span></span></button><button class="book" type="button" data-kind="articles" data-i="13" data-group="理財與現金流" aria-pressed="false" style="--bc:#3b3a4a;--bt:#f1ead9;--bw:45px;--bh:225px;--fs:15px" aria-label="頂客族財富大作戰"><span class="spine"><span>頂客族財富大作戰</span></span></button>
+<button class="book" type="button" data-kind="articles" data-i="36" data-group="理財與現金流" aria-pressed="false" style="--bc:#6b3a3a;--bt:#f6efe0;--bw:83px;--bh:214px;--fs:13.5px" aria-label="2026 最後一天，謝謝今年的每一次成長，準備好迎接更精彩的 2027"><span class="spine"><span>2026 最後一天，謝謝今年的每一次成長，…</span></span></button><button class="book" type="button" data-kind="articles" data-i="37" data-group="理財與現金流" aria-pressed="false" style="--bc:#3b3a4a;--bt:#f1ead9;--bw:83px;--bh:225px;--fs:13.5px" aria-label="新年要到了！先收藏這 4 招「AI 開運法」，把好運跟好磁場直接拉滿"><span class="spine"><span>新年要到了！先收藏這 4 招「AI 開運法…</span></span></button><button class="book" type="button" data-kind="articles" data-i="38" data-group="理財與現金流" aria-pressed="false" style="--bc:#b0863e;--bt:#fffaf0;--bw:45px;--bh:214px;--fs:15px" aria-label="歲末數位斷捨離"><span class="spine"><span>歲末數位斷捨離</span></span></button></div><div class="ledge"></div></div><div class="shelf" data-group="心理覺察與決策"><div class="shelf-label"><span>02</span><span>心理覺察與決策</span><span class="cnt">8 篇</span></div>
+<div class="books"><!-- VOCUS-SHELF:心理覺察與決策 -->
+<button class="book" type="button" data-kind="articles" data-i="14" data-group="心理覺察與決策" aria-pressed="false" style="--bc:#b0863e;--bt:#fffaf0;--bw:64px;--bh:214px;--fs:13.5px" aria-label="九玄法：現代人的人生演算法"><span class="spine"><span>九玄法：現代人的人生演算法</span></span></button><button class="book" type="button" data-kind="articles" data-i="15" data-group="心理覺察與決策" aria-pressed="false" style="--bc:#d9c9a6;--bt:#1a3547;--bw:83px;--bh:225px;--fs:13.5px" aria-label="撐過90秒、做對3件事：用腦科學破關"><span class="spine"><span>撐過90秒、做對3件事：用腦科學破關</span></span></button><button class="book" type="button" data-kind="articles" data-i="16" data-group="心理覺察與決策" aria-pressed="false" style="--bc:#1f3d50;--bt:#f1ead9;--bw:83px;--bh:214px;--fs:13.5px" aria-label="為什麼辛苦累積的果實，總在不經意間消逝？"><span class="spine"><span>為什麼辛苦累積的果實，總在不經意間消逝？</span></span></button><button class="book" type="button" data-kind="articles" data-i="17" data-group="心理覺察與決策" aria-pressed="false" style="--bc:#7a5a36;--bt:#f6efe0;--bw:83px;--bh:225px;--fs:13.5px" aria-label="破除金錢腳本的枷鎖：運用心理學與 AI 重塑財富潛意識"><span class="spine"><span>破除金錢腳本的枷鎖：運用心理學與 AI 重…</span></span></button><button class="book" type="button" data-kind="articles" data-i="18" data-group="心理覺察與決策" aria-pressed="false" style="--bc:#2f4a3e;--bt:#f1ead9;--bw:64px;--bh:214px;--fs:13.5px" aria-label="找回理財與生涯的「選擇權」"><span class="spine"><span>找回理財與生涯的「選擇權」</span></span></button><button class="book" type="button" data-kind="articles" data-i="19" data-group="心理覺察與決策" aria-pressed="false" style="--bc:#efe6d2;--bt:#1a3547;--bw:45px;--bh:225px;--fs:15px" aria-label="每日啟動"><span class="spine"><span>每日啟動</span></span></button><button class="book" type="button" data-kind="articles" data-i="20" data-group="心理覺察與決策" aria-pressed="false" style="--bc:#6b3a3a;--bt:#f6efe0;--bw:45px;--bh:214px;--fs:15px" aria-label="複利人生系統"><span class="spine"><span>複利人生系統</span></span></button><button class="book" type="button" data-kind="articles" data-i="21" data-group="心理覺察與決策" aria-pressed="false" style="--bc:#3b3a4a;--bt:#f1ead9;--bw:64px;--bh:225px;--fs:13.5px" aria-label="人生複利系統方程式"><span class="spine"><span>人生複利系統方程式</span></span></button>
+</div><div class="ledge"></div></div><div class="shelf" data-group="AI 與職涯系統"><div class="shelf-label"><span>03</span><span>AI 與職涯系統</span><span class="cnt">7 篇</span></div>
+<div class="books"><!-- VOCUS-SHELF:AI 與職涯系統 -->
+<button class="book" type="button" data-kind="articles" data-i="22" data-group="AI 與職涯系統" aria-pressed="false" style="--bc:#b0863e;--bt:#fffaf0;--bw:83px;--bh:214px;--fs:13.5px" aria-label="突破職涯天花板的決勝機制：高手洞悉人性的6大破局心法"><span class="spine"><span>突破職涯天花板的決勝機制：高手洞悉人性的6…</span></span></button><button class="book" type="button" data-kind="articles" data-i="23" data-group="AI 與職涯系統" aria-pressed="false" style="--bc:#d9c9a6;--bt:#1a3547;--bw:83px;--bh:225px;--fs:13.5px" aria-label="如何避開「彼得原理」升遷陷阱，成為超級個體"><span class="spine"><span>如何避開「彼得原理」升遷陷阱，成為超級個體</span></span></button><button class="book" type="button" data-kind="articles" data-i="24" data-group="AI 與職涯系統" aria-pressed="false" style="--bc:#1f3d50;--bt:#f1ead9;--bw:45px;--bh:214px;--fs:15px" aria-label="最新履歷全攻略"><span class="spine"><span>最新履歷全攻略</span></span></button><button class="book" type="button" data-kind="articles" data-i="25" data-group="AI 與職涯系統" aria-pressed="false" style="--bc:#7a5a36;--bt:#f6efe0;--bw:64px;--bh:225px;--fs:13.5px" aria-label="全方位生涯戰略規劃書"><span class="spine"><span>全方位生涯戰略規劃書</span></span></button><button class="book" type="button" data-kind="articles" data-i="26" data-group="AI 與職涯系統" aria-pressed="false" style="--bc:#2f4a3e;--bt:#f1ead9;--bw:64px;--bh:214px;--fs:13.5px" aria-label="大 AI 時代做自己的CEO"><span class="spine"><span>大 AI 時代做自己的CEO</span></span></button><button class="book" type="button" data-kind="articles" data-i="27" data-group="AI 與職涯系統" aria-pressed="false" style="--bc:#efe6d2;--bt:#1a3547;--bw:83px;--bh:225px;--fs:13.5px" aria-label="拒絕被AI淘汰！6大核心法則帶你重構職涯"><span class="spine"><span>拒絕被AI淘汰！6大核心法則帶你重構職涯</span></span></button><button class="book" type="button" data-kind="articles" data-i="28" data-group="AI 與職涯系統" aria-pressed="false" style="--bc:#6b3a3a;--bt:#f6efe0;--bw:64px;--bh:214px;--fs:13.5px" aria-label="別再當 AI 的搬運工"><span class="spine"><span>別再當 AI 的搬運工</span></span></button>
+</div><div class="ledge"></div></div><div class="shelf" data-group="經典與身心美學"><div class="shelf-label"><span>04</span><span>經典與身心美學</span><span class="cnt">7 篇</span></div>
+<div class="books"><!-- VOCUS-SHELF:經典與身心美學 -->
+<button class="book" type="button" data-kind="articles" data-i="29" data-group="經典與身心美學" aria-pressed="false" style="--bc:#3b3a4a;--bt:#f1ead9;--bw:45px;--bh:225px;--fs:15px" aria-label="雲端上的星宮"><span class="spine"><span>雲端上的星宮</span></span></button><button class="book" type="button" data-kind="articles" data-i="30" data-group="經典與身心美學" aria-pressed="false" style="--bc:#b0863e;--bt:#fffaf0;--bw:64px;--bh:214px;--fs:13.5px" aria-label="身心資本複利方程式"><span class="spine"><span>身心資本複利方程式</span></span></button><button class="book" type="button" data-kind="articles" data-i="31" data-group="經典與身心美學" aria-pressed="false" style="--bc:#d9c9a6;--bt:#1a3547;--bw:45px;--bh:225px;--fs:15px" aria-label="AI數位修心室"><span class="spine"><span>AI數位修心室</span></span></button><button class="book" type="button" data-kind="articles" data-i="32" data-group="經典與身心美學" aria-pressed="false" style="--bc:#1f3d50;--bt:#f1ead9;--bw:45px;--bh:214px;--fs:15px" aria-label="風水筆記"><span class="spine"><span>風水筆記</span></span></button><button class="book" type="button" data-kind="articles" data-i="33" data-group="經典與身心美學" aria-pressed="false" style="--bc:#7a5a36;--bt:#f6efe0;--bw:64px;--bh:225px;--fs:13.5px" aria-label="鍾馗的千年奇幻漂流"><span class="spine"><span>鍾馗的千年奇幻漂流</span></span></button><button class="book" type="button" data-kind="articles" data-i="34" data-group="經典與身心美學" aria-pressed="false" style="--bc:#2f4a3e;--bt:#f1ead9;--bw:64px;--bh:214px;--fs:13.5px" aria-label="AI時代的心智能量與決策系統"><span class="spine"><span>AI時代的心智能量與決策系統</span></span></button><button class="book" type="button" data-kind="articles" data-i="35" data-group="經典與身心美學" aria-pressed="false" style="--bc:#efe6d2;--bt:#1a3547;--bw:64px;--bh:225px;--fs:13.5px" aria-label="道法自然、空性體觀與四維視界猜想"><span class="spine"><span>道法自然、空性體觀與四維視界猜想</span></span></button>
+</div><div class="ledge"></div></div></div>
+    <aside class="reader" id="reader" aria-live="polite"></aside>
+  </div>
+</div>
+<script>window.LIB_KIND="articles";window.LIB_ITEMS=[{"title":"三張表看清現金流","cat":"理財與現金流","type":"專欄文章","desc":"以現金流量表、損益表與資產負債表，看清資金進出、損益與淨值。","href":"/articles/three-statements-cashflow/","cta":"閱讀文章","i":0},{"title":"別為了財富自由提早登出人生","cat":"理財與現金流","type":"專欄文章","desc":"提醒財富目標與身心節奏之間的取捨，避免只追求提早離場。","href":"/articles/life-not-early-logout/","cta":"閱讀文章","i":1},{"title":"微 FIRE 實踐與加速藍圖","cat":"理財與現金流","type":"專欄文章","desc":"以較小步的財務自由路徑，搭配 AI 工作流加速日常累積。","href":"/articles/micro-fire-blueprint/","cta":"閱讀文章","i":2},{"title":"資產修復非對稱理論","cat":"理財與現金流","type":"專欄文章","desc":"從修復與風險不對稱的角度，檢視資產波動後如何回到可承受範圍。","href":"/articles/asset-repair-asymmetry/","cta":"閱讀文章","i":3},{"title":"週期生存法則","cat":"理財與現金流","type":"專欄文章","desc":"把市場、工作與人生起伏看成週期，練習在不同階段調整節奏。","href":"/articles/cycle-survival/","cta":"閱讀文章","i":4},{"title":"存在性消費","cat":"理財與現金流","type":"專欄文章","desc":"在需要與想要之外，辨識那些支撐自我認同的消費選擇。","href":"/articles/existential-consumption/","cta":"閱讀文章","i":5},{"title":"儲蓄習慣的動態升級策略","cat":"理財與現金流","type":"專欄文章","desc":"把儲蓄從一次性意志力，升級成可重複執行的動態策略。","href":"/articles/savings-habit-upgrade/","cta":"閱讀文章","i":6},{"title":"用量化紀律最佳化財富期望值","cat":"理財與現金流","type":"專欄文章","desc":"用紀律與回測思維看待財富期望值，減少情緒化進出。","href":"/articles/quantitative-wealth-discipline/","cta":"閱讀文章","i":7},{"title":"財富的生化代謝：從脂肪酸氧化看投資理財","cat":"理財與現金流","type":"專欄文章","desc":"以脂肪酸代謝作比喻，說明收入、消耗與長期累積的節奏。","href":"/articles/fatty-acid-wealth/","cta":"閱讀文章","i":8},{"title":"擺脫「賺多少花多少」的魔咒：結合帕金森定律的理財規劃指南","cat":"理財與現金流","type":"專欄文章","desc":"結合帕金森定律，拆解收入上升後支出同步膨脹的理財慣性。","href":"/articles/parkinson-money-trap/","cta":"閱讀文章","i":9},{"title":"為什麼你看了一堆理財文，卻遲遲不敢進場？","cat":"理財與現金流","type":"專欄文章","desc":"梳理看了很多理財內容卻遲遲不敢行動的心理卡點。","href":"/articles/afraid-to-invest/","cta":"閱讀文章","i":10},{"title":"如何不靠運氣致富？從納瓦爾的智慧看真正的財富自由","cat":"理財與現金流","type":"專欄文章","desc":"從納瓦爾的財富觀出發，區分運氣、技能與可累積的長期資產。","href":"/articles/luck-free-wealth/","cta":"閱讀文章","i":11},{"title":"大繼承時代：財富傳承解方","cat":"理財與現金流","type":"專欄文章","desc":"整理大繼承時代的家庭財務風險，以及可先做好的傳承準備。","href":"/articles/great-inheritance/","cta":"閱讀文章","i":12},{"title":"頂客族財富大作戰","cat":"理財與現金流","type":"專欄文章","desc":"針對雙薪無子女家庭，盤點現金流、保障與長期安排。","href":"/articles/dink-wealth-battle/","cta":"閱讀文章","i":13},{"title":"九玄法：現代人的人生演算法","cat":"心理覺察與決策","type":"專欄文章","desc":"全息實踐全書，從道統原理、演算法轉譯到實作檢核。","href":"/articles/jiu-xuan-fa-life-algorithm/","cta":"閱讀文章","i":14},{"title":"撐過90秒、做對3件事：用腦科學破關","cat":"心理覺察與決策","type":"專欄文章","desc":"用腦科學拆解衝動與拖延，練習在關鍵九十秒做對下一步。","href":"/articles/ninety-seconds-brain-science/","cta":"閱讀文章","i":15},{"title":"為什麼辛苦累積的果實，總在不經意間消逝？","cat":"心理覺察與決策","type":"專欄文章","desc":"找出人生藍圖裡常被忽略的核心變數，避免成果在不知不覺中流失。","href":"/articles/vanishing-harvest/","cta":"閱讀文章","i":16},{"title":"破除金錢腳本的枷鎖：運用心理學與 AI 重塑財富潛意識","cat":"心理覺察與決策","type":"專欄文章","desc":"辨識金錢腳本與心理帳戶，再用心理學與 AI 重整財富潛意識。","href":"/articles/money-scripts/","cta":"閱讀文章","i":17},{"title":"找回理財與生涯的「選擇權」","cat":"心理覺察與決策","type":"專欄文章","desc":"把理財與生涯選擇權找回來，降低被單一路徑綁住的焦慮。","href":"/articles/reclaim-optionality/","cta":"閱讀文章","i":18},{"title":"每日啟動","cat":"心理覺察與決策","type":"專欄文章","desc":"用一段晨間宣告，把一天的注意力與行動節奏重新啟動。","href":"/articles/daily-startup/","cta":"閱讀文章","i":19},{"title":"複利人生系統","cat":"心理覺察與決策","type":"專欄文章","desc":"把 AI 槓桿與資產護城河放進同一套可回顧的人生系統。","href":"/articles/compound-life-system/","cta":"閱讀文章","i":20},{"title":"人生複利系統方程式","cat":"心理覺察與決策","type":"專欄文章","desc":"對照傳統版與 AI 賦能版的人生複利方程式，找出可調整的槓桿。","href":"/articles/life-compound-equation/","cta":"閱讀文章","i":21},{"title":"突破職涯天花板的決勝機制：高手洞悉人性的6大破局心法","cat":"AI 與職涯系統","type":"專欄文章","desc":"從人性觀察切入職涯天花板，整理可練習的破局心法。","href":"/articles/career-ceiling-human-nature/","cta":"閱讀文章","i":22},{"title":"如何避開「彼得原理」升遷陷阱，成為超級個體","cat":"AI 與職涯系統","type":"專欄文章","desc":"避開升遷後能力錯位的陷阱，改以超級個體方式累積可攜帶的能力。","href":"/articles/avoid-peter-principle/","cta":"閱讀文章","i":23},{"title":"最新履歷全攻略","cat":"AI 與職涯系統","type":"專欄文章","desc":"把履歷寫成清楚的價值提案，避開常見格式與表述地雷。","href":"/articles/resume-guide/","cta":"閱讀文章","i":24},{"title":"全方位生涯戰略規劃書","cat":"AI 與職涯系統","type":"專欄文章","desc":"以生涯五事檢核，把長期方向、資源與下一步對齊。","href":"/articles/career-strategy-plan/","cta":"閱讀文章","i":25},{"title":"大 AI 時代做自己的CEO","cat":"AI 與職涯系統","type":"專欄文章","desc":"把個人工作系統當成一家公司來經營，保留可轉換的能力。","href":"/articles/be-your-own-ceo/","cta":"閱讀文章","i":26},{"title":"拒絕被AI淘汰！6大核心法則帶你重構職涯","cat":"AI 與職涯系統","type":"專欄文章","desc":"用六大核心法則重整職涯節奏，降低被工具浪潮推著走的風險。","href":"/articles/ai-career-rebuild/","cta":"閱讀文章","i":27},{"title":"別再當 AI 的搬運工","cat":"AI 與職涯系統","type":"專欄文章","desc":"把重複搬運交給工具，把判斷、提問與決策留在自己手上。","href":"/articles/not-ai-porter/","cta":"閱讀文章","i":28},{"title":"雲端上的星宮","cat":"經典與身心美學","type":"專欄文章","desc":"從《上清大洞真經》到茅山千年道統的現代身心美學。","href":"/articles/cloud-star-palace/","cta":"閱讀文章","i":29},{"title":"身心資本複利方程式","cat":"經典與身心美學","type":"專欄文章","desc":"把健康、金錢、精力與能力看成可累積的身心資本。","href":"/articles/mind-body-capital/","cta":"閱讀文章","i":30},{"title":"AI數位修心室","cat":"經典與身心美學","type":"專欄文章","desc":"以每天三分鐘的數位修心練習，整理情緒與注意力。","href":"/articles/ai-mind-cultivation/","cta":"閱讀文章","i":31},{"title":"風水筆記","cat":"經典與身心美學","type":"專欄文章","desc":"整理陽宅格局與日常心法筆記，作為可查閱的生活備忘。","href":"/articles/feng-shui-notes/","cta":"閱讀文章","i":32},{"title":"鍾馗的千年奇幻漂流","cat":"經典與身心美學","type":"專欄文章","desc":"追溯鍾馗形象在東亞流轉與改寫的千年路徑。","href":"/articles/zhong-kui-odyssey/","cta":"閱讀文章","i":33},{"title":"AI時代的心智能量與決策系統","cat":"經典與身心美學","type":"專欄文章","desc":"從禪宗、內丹與心學走到個人 AI 知識庫的心智與決策手冊。","href":"/articles/ai-mind-decision-system/","cta":"閱讀文章","i":34},{"title":"道法自然、空性體觀與四維視界猜想","cat":"經典與身心美學","type":"專欄文章","desc":"以道法自然與空性體觀，整理四維視界的心智作業假設。","href":"/articles/dao-emptiness-four-dimensions/","cta":"閱讀文章","i":35},{"title":"2026 最後一天，謝謝今年的每一次成長，準備好迎接更精彩的 2027","cat":"理財與現金流","type":"專欄文章","desc":"最近聽了一場關於「AI 時代的遠見與野心」的對談，裡面有一句話狠狠擊中了我： 「未來最稀缺的資源，不會再是『智慧』或『執行力』，而是『遠見』與『野心』。」","href":"/articles/vocus-6b360986/","cta":"閱讀文章","i":36},{"title":"新年要到了！先收藏這 4 招「AI 開運法」，把好運跟好磁場直接拉滿","cat":"理財與現金流","type":"專欄文章","desc":"每次覺得最近有點卡、或者準備迎接新階段的時候，大家是不是都習慣先滑一下星座運勢、買個開運水晶，或是換張招財桌布求個好兆頭？ 老實說，這些小儀式感真的很療癒，但如果想讓好運真的「落地」…","href":"/articles/vocus-6b33579a/","cta":"閱讀文章","i":37},{"title":"歲末數位斷捨離","cat":"理財與現金流","type":"專欄文章","desc":"趁著年底空檔，把幾個平常很少打開的訂閱陸續退掉了。 再過幾天就要跨進 2027 年了。每年這個時候，大家都會習慣整理衣櫃、大掃除，卻很容易忘記清一清帳單和手機裡，那些越積越多的「數位…","href":"/articles/vocus-6b2e2e47/","cta":"閱讀文章","i":38}];</script>
   </main>
-
-  <footer class="site-footer">
-    <div class="site-footer-inner footer-clean">
-      <div>© 2026 複利行動家 陳證安 <span hidden aria-hidden="true" style="display:none">｜ <a href="/sitemap.xml">sitemap.xml</a> ｜ <a href="/llms.txt">llms.txt</a> ｜ <a href="/llms-full.txt">llms-full.txt</a></span></div>
-      <div class="footer-links">
-        <a href="/about/">關於我</a>
-        <a href="/contact/">合作邀約</a>
-        <a href="https://orcid.org/0009-0001-7776-8742" target="_blank" rel="noopener">ORCID</a>
-      </div>
+  <footer class="site-foot"><div class="wrap">
+    <div>
+      <h2>有合作想法，歡迎來聊聊</h2>
+      <p style="margin:0 0 14px;color:#c9d0d4">演講、教學、研究與內容合作，請來信。</p>
+      <a class="mail" href="mailto:gogobrian888@gmail.com">gogobrian888@gmail.com</a>
+      <div class="sign" style="color:#e9e1d0;margin-top:26px">複利行動家 陳證安</div>
     </div>
-  </footer>
+    <div class="links">
+      <a href="https://vocus.cc/user/69d24dc5fd89780001a0ad01">方格子《AI 複利進行曲》</a>
+      <a href="https://www.youtube.com/@%E4%B8%80%E8%B5%B7%E5%BD%88%E5%90%89%E4%BB%96">YouTube《一起彈吉他》</a>
+      <a href="https://orcid.org/0009-0001-7776-8742">ORCID</a>
+      <a href="https://github.com/gogobrian888">GitHub</a>
+      <a href="/about/">關於我</a>
+      <a href="/automation/">自動化中心</a>
+    </div>
+    <div class="fine"><span>本站理財相關內容僅供教育與自我檢視參考，建立在簡化假設之上，不構成投資、保險或稅務建議。</span><span>© 2026 複利行動家 陳證安 <span hidden aria-hidden="true" style="display:none">｜ <a href="/sitemap.xml">sitemap.xml</a> ｜ <a href="/llms.txt">llms.txt</a> ｜ <a href="/llms-full.txt">llms-full.txt</a></span></span></div>
+  </div></footer>
   <script src="/assets/site.js"></script>
-  <script>
-  (function () {
-    const search = document.querySelector("[data-article-search]");
-    const tabs = document.querySelectorAll("[data-article-filter]");
-    const cards = document.querySelectorAll("[data-article-card]");
-    const empty = document.querySelector("[data-article-empty]");
-    const count = document.querySelector("[data-article-count]");
-    if (!cards.length) return;
-    let active = "all";
-    function apply() {
-      const q = (search && search.value || "").trim().toLowerCase();
-      let shown = 0;
-      cards.forEach(function (card) {
-        const hay = (card.getAttribute("data-search") || "").toLowerCase();
-        const cat = card.getAttribute("data-category") || "";
-        const visible = (active === "all" || cat === active) && (!q || hay.includes(q));
-        card.hidden = !visible;
-        if (visible) shown += 1;
-      });
-      if (empty) empty.hidden = shown !== 0;
-      if (count) count.textContent = "目前顯示 " + shown + " 篇。";
-    }
-    if (search) search.addEventListener("input", apply);
-    tabs.forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        active = tab.getAttribute("data-article-filter") || "all";
-        tabs.forEach(function (other) {
-          other.setAttribute("aria-pressed", other === tab ? "true" : "false");
-        });
-        apply();
-      });
-    });
-  })();
-  </script>
+  <script src="/assets/redesign.js"></script>
 </body>
 </html>

@@ -282,6 +282,18 @@ function extractArticleTakeaway(html, description) {
 function parseArticleIndex() {
   const html = read(path.join(ROOT, "articles/index.html"));
   const articles = [];
+  const lib = html.match(/window\.LIB_KIND="articles";window\.LIB_ITEMS=(\[.*?\]);<\/script>/s);
+  if (lib) {
+    for (const it of JSON.parse(lib[1])) {
+      articles.push({
+        slug: String(it.href || "").replace(/^\/articles\//, "").replace(/\/$/, ""),
+        category: stripTags(it.cat || ""),
+        title: stripTags(it.title || ""),
+        summary: stripTags(it.desc || ""),
+      });
+    }
+    return articles;
+  }
   const re =
     /<a class="layer-card media-card" href="\/articles\/([^"]+)\/"[^>]*data-category="([^"]+)"[\s\S]*?<h2>([\s\S]*?)<\/h2>[\s\S]*?<p>([\s\S]*?)<\/p>/g;
   let match;
@@ -299,6 +311,12 @@ function parseArticleIndex() {
 function parseExternalTools() {
   const html = read(path.join(ROOT, "tools/index.html"));
   const tools = [];
+  const wall = /<a class="tool ext" href="(https:\/\/gemini\.google\.com\/share\/[^"]+)"[\s\S]*?<span class="cat">([^<]+)<\/span><h3>([\s\S]*?)<\/h3>[\s\S]*?<p>([\s\S]*?)<\/p>/g;
+  let wm;
+  while ((wm = wall.exec(html))) {
+    tools.push({ url: wm[1], category: stripTags(wm[2]), name: stripTags(wm[3]), purpose: stripTags(wm[4]) });
+  }
+  if (tools.length) return tools;
   const re =
     /<a class="layer-card media-card" href="(https:\/\/gemini\.google\.com\/share\/[^"]+)"[\s\S]*?<span class="num">([^<]+)<\/span><h2>([\s\S]*?)<\/h2><p>([\s\S]*?)<\/p>/g;
   let match;
@@ -316,7 +334,7 @@ function parseExternalTools() {
 function parsePaperOrder() {
   const html = read(path.join(ROOT, "papers/index.html"));
   const ids = [];
-  const re = /href="\/papers\/([a-z0-9-]+)\/"/gi;
+  const re = /\/papers\/([a-z0-9-]+)\//gi;
   let match;
   while ((match = re.exec(html))) {
     if (!ids.includes(match[1])) ids.push(match[1]);
