@@ -501,7 +501,7 @@ def inject(raw: str, page: dict) -> str:
     if page["finance"]:
         disclaimer = (
             '<div class="disclaimer" style="margin:16px">'
-            "本頁僅供教育與自我檢視參考，內容建立在簡化假設之上，不構成投資、保險或稅務建議。"
+            "本頁僅供教育與自我檢視參考，內容不構成投資、保險或稅務建議。"
             "實際結果會因個人情境、市場波動與制度條件而異。"
             "</div>"
         )
@@ -659,7 +659,7 @@ def write_index(cards: list[dict], external: list[dict]) -> None:
 {chr(10).join(card_html + ext_html)}
     </section>
     <p class="empty" data-article-empty hidden>沒有符合條件的文章，請改用其他關鍵字或主題。</p>
-    <p class="disclaimer">理財相關文章僅供教育與自我檢視參考，建立在簡化假設之上，不構成投資、保險或稅務建議。</p>
+    <p class="disclaimer">理財相關文章僅供教育與自我檢視參考，不構成投資、保險或稅務建議。</p>
   </main>
 
   <footer class="site-footer">

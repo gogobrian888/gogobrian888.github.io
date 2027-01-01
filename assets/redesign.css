@@ -370,3 +370,25 @@ body.rd-chrome .site-foot .fine{grid-column:1/-1;border-top:1px solid rgba(201,1
   body.rd .hero .kicker span{white-space:nowrap}
 }
 body.rd .hero-portrait figcaption{display:flex;justify-content:space-between;gap:12px}
+
+/* v3（Brian 2027-01-01 看線上版後）：頁首拿掉方塊標誌、照片標籤移到照片下方、內文放大約 12–15%、書背字放大、照片說明更清楚 */
+body.rd .hero-portrait .tag{position:static;display:inline-block;margin:14px 0 0;left:auto;bottom:auto}
+body.rd .hero-portrait figcaption{margin-top:10px}
+body.rd{font-size:18px}
+body.rd .hero .lead{font-size:19.5px}
+body.rd .page-hero p{font-size:19px}
+body.rd .card p{font-size:16px}
+body.rd .tool p{font-size:16px}
+body.rd .wall.ext .tool p{font-size:15.5px}
+body.rd .reader p.sum{font-size:16.5px}
+body.rd .note{font-size:15.5px}
+body.rd .show-note{font-size:15.5px}
+body.rd .hero-portrait figcaption{font-size:15px;color:var(--ink-2);font-weight:500;letter-spacing:.18em}
+body.rd .book .spine{font-size:calc(var(--fs,15px) + 3px);letter-spacing:.06em}
+body.rd .book{width:calc(var(--bw,46px) + 8px)}
+@media (max-width:760px){
+  body.rd .hero .lead{font-size:17.5px}
+  body.rd .hero-portrait .tag{margin-top:12px}
+  body.rd .hero-portrait figcaption{font-size:13.5px;letter-spacing:.12em}
+  body.rd .book .spine{font-size:16px}
+}

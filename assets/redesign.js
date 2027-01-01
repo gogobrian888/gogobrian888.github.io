@@ -50,7 +50,12 @@
   }
   if (items && reader) {
     document.querySelectorAll('.book').forEach(b => {
-      b.addEventListener('click', () => showItem(Number(b.dataset.i)));
+      b.addEventListener('click', () => {
+        // 點書直接進入文章或研究頁；滑過時仍在旁邊顯示摘要
+        const it = items[Number(b.dataset.i)];
+        const href = b.dataset.href || (it && it.href);
+        if (href) window.location.href = href; else showItem(Number(b.dataset.i));
+      });
       b.addEventListener('mouseenter', () => { if (window.matchMedia('(hover:hover)').matches) showItem(Number(b.dataset.i)); });
       b.addEventListener('focus', () => showItem(Number(b.dataset.i)));
     });

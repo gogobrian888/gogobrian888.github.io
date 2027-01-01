@@ -142,7 +142,7 @@ def inject(html: str, page: dict) -> str:
 
     disclaimer = ""
     if page["finance"]:
-        disclaimer = '<div class="disclaimer" style="margin:16px">本頁僅供教育與自我檢視參考，內容建立在簡化假設之上，不構成投資、保險或稅務建議。實際結果會因個人情境、市場波動與制度條件而異。</div>'
+        disclaimer = '<div class="disclaimer" style="margin:16px">本頁僅供教育與自我檢視參考，內容不構成投資、保險或稅務建議。實際結果會因個人情境、市場波動與制度條件而異。</div>'
 
     bar = f"""
   <div class="migrate-bar">

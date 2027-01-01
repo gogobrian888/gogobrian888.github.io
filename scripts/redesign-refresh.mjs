@@ -32,9 +32,9 @@ function write(p, s) {
 const log = (...a) => console.log("[redesign-refresh]", ...a);
 
 function headerHtml(cur) {
-  const items = [["/", "首頁"], ["/articles/", "專欄文章"], ["/papers/", "典藏研究"], ["/tools/", "AI 小工具"], ["/#show", "Show"], ["/contact/", "合作邀約"]];
+  const items = [["/", "首頁"], ["/articles/", "專欄文章"], ["/papers/", "典藏研究"], ["/tools/", "AI 小工具"], ["/#show", "Shorts"], ["/contact/", "合作邀約"]];
   const nav = items.map(([h, t]) => `<a href="${h}"${h === "/contact/" ? ' class="nav-cta"' : ""}${h === cur ? ' aria-current="page"' : ""}>${t}</a>`).join("");
-  return `<header class="site-head"><div class="wrap">\n    <a class="brand" href="/"><span class="mark">複</span>複利行動家 陳證安</a>\n    <button class="menu-btn" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="nav">☰</button>\n    <nav class="nav" id="nav">${nav}</nav>\n  </div></header>`;
+  return `<header class="site-head"><div class="wrap">\n    <a class="brand" href="/">複利行動家 陳證安</a>\n    <button class="menu-btn" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="nav">☰</button>\n    <nav class="nav" id="nav">${nav}</nav>\n  </div></header>`;
 }
 const FOOTER = `<footer class="site-foot"><div class="wrap">
     <div>
@@ -51,7 +51,7 @@ const FOOTER = `<footer class="site-foot"><div class="wrap">
       <a href="/about/">關於我</a>
       <a href="/automation/">自動化中心</a>
     </div>
-    <div class="fine"><span>本站理財相關內容僅供教育與自我檢視參考，建立在簡化假設之上，不構成投資、保險或稅務建議。</span><span>© 2026 複利行動家 陳證安 <span hidden aria-hidden="true" style="display:none">｜ <a href="/sitemap.xml">sitemap.xml</a> ｜ <a href="/llms.txt">llms.txt</a> ｜ <a href="/llms-full.txt">llms-full.txt</a></span></span></div>
+    <div class="fine"><span>本站理財相關內容僅供教育與自我檢視參考，不構成投資、保險或稅務建議。</span><span>© 2026 複利行動家 陳證安 <span hidden aria-hidden="true" style="display:none">｜ <a href="/sitemap.xml">sitemap.xml</a> ｜ <a href="/llms.txt">llms.txt</a> ｜ <a href="/llms-full.txt">llms-full.txt</a></span></span></div>
   </div></footer>`;
 
 function sectionOf(rel) {
@@ -103,7 +103,7 @@ function bookHtml(i, label, full, group, kind) {
   const bw = 26 + cols * 19;
   const bh = 214 + (i * 11) % 22;
   const fs = cols === 1 ? 15 : 13.5;
-  return `<button class="book" type="button" data-kind="${kind}" data-i="${i}" data-group="${esc(group)}" aria-pressed="false" style="--bc:${bc};--bt:${bt};--bw:${bw}px;--bh:${bh}px;--fs:${fs}px" aria-label="${esc(full)}"><span class="spine"><span>${esc(label)}</span></span></button>`;
+  return `<button class="book" type="button" data-kind="${kind}" data-i="${i}" data-group="${esc(group)}" aria-pressed="false" style="--bc:${bc};--bt:${bt};--bw:${bw}px;--bh:${bh}px;--fs:${fs}px" aria-label="${esc(full)}" title="${esc(full)}"><span class="spine"><span>${esc(label)}</span></span></button>`;
 }
 function libItems(html) {
   const m = html.match(/window\.LIB_ITEMS=(\[.*?\]);<\/script>/s);
@@ -297,7 +297,7 @@ function convertShortBlock(h, name, tag) {
   return h.slice(0, a + s.length) + "\n" + cards.join("\n") + "\n        " + h.slice(b);
 }
 // 首頁區塊順序（Brian 2027-01-01 定）：AI 小工具 → 專欄文章 → 典藏研究 → Show；索引列同順序，編號跟著排。
-const HOME_ORDER = [["tools", "AI 小工具"], ["articles", "專欄文章"], ["papers", "典藏研究"], ["show", "Show"]];
+const HOME_ORDER = [["tools", "AI 小工具"], ["articles", "專欄文章"], ["papers", "典藏研究"], ["show", "Shorts"]];
 function enforceHomeOrder(h) {
   const secs = {};
   const spans = [];
@@ -351,6 +351,39 @@ function refreshHome(articles, papers, tools) {
   return { show };
 }
 
+/** 書背補上 data-href（點書直接開頁）與 title（完整標題）。 */
+function attachBookLinks(page) {
+  let h = read(page);
+  const items = libItems(h);
+  if (!items) return;
+  const by = new Map(items.map((it) => [Number(it.i), it]));
+  h = h.replace(/<button class="book"[^>]*>/g, (tag) => {
+    const m = tag.match(/data-i="(\d+)"/);
+    const it = m && by.get(Number(m[1]));
+    if (!it) return tag;
+    let t = tag;
+    if (!/\stitle="/.test(t)) t = t.slice(0, -1) + ` title="${esc(it.title)}">`;
+    if (!/\sdata-href="/.test(t)) t = t.slice(0, -1) + ` data-href="${esc(it.href)}">`;
+    return t;
+  });
+  write(page, h);
+}
+
+/** 全站文字規則：拿掉頁首方塊標誌、Show 改 Shorts、移除頁尾免責的簡化假設句。 */
+function enforceTextRules() {
+  for (const rel of allIndexPages()) {
+    let t = read(rel);
+    const o = t;
+    t = t.replace(/<span class="mark">複<\/span>/g, "");
+    t = t.replace(/(href="\/?#show"[^>]*>)Show</g, "$1Shorts<");
+    t = t.replace(/<span class="t">Show<\/span>/g, '<span class="t">Shorts</span>');
+    t = t.replace(/(<div class="lbl">\d\d \/ )Show(<\/div><h2>)Show</g, "$1Shorts$2Shorts<");
+    t = t.replace(/建立在簡化假設之上，/g, "");
+    t = t.replace(/看工具牆 →/g, "更多小工具 →");
+    if (t !== o) write(rel, t);
+  }
+}
+
 export function refreshRedesign() {
   let chrome = 0;
   for (const rel of allIndexPages()) if (applyChrome(rel)) chrome++;
@@ -358,6 +391,9 @@ export function refreshRedesign() {
   const papers = refreshPapers();
   const tools = refreshTools();
   const show = refreshHome(articles, papers, tools);
+  attachBookLinks("articles/index.html");
+  attachBookLinks("papers/index.html");
+  enforceTextRules();
   log(`頁首頁尾更新 ${chrome} 頁；專欄 ${articles?.total ?? "-"} 篇 ${JSON.stringify(articles?.counts ?? {})}；研究 ${papers?.total ?? "-"} 筆 ${JSON.stringify(papers?.counts ?? {})}；工具 ${tools?.total ?? "-"} 套；Show ${show.show} 則`);
   return { articles, papers, tools, show };
 }

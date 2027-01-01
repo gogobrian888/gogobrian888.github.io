@@ -110,7 +110,7 @@ def inject(raw: str, page: dict) -> str:
     html_text = re.sub(r"<title>.*?</title>", f"<title>{page['title']}</title>", html_text, count=1, flags=re.I | re.S)
     disclaimer = ""
     if page["finance"]:
-        disclaimer = '<div class="disclaimer" style="margin:16px">本頁僅供教育與自我檢視參考，內容建立在簡化假設之上，不構成投資、保險或稅務建議。實際結果會因個人情境、市場波動與制度條件而異。</div>'
+        disclaimer = '<div class="disclaimer" style="margin:16px">本頁僅供教育與自我檢視參考，內容不構成投資、保險或稅務建議。實際結果會因個人情境、市場波動與制度條件而異。</div>'
     bar = f"""
   <div class="migrate-bar">
     <a href="/">複利行動家 陳證安</a>
