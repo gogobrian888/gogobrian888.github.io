@@ -57,7 +57,6 @@
 - [每日啟動](https://gogobrian888.github.io/articles/daily-startup/)：用一段晨間宣告，把一天的注意力與行動節奏重新啟動。
 - [複利人生系統](https://gogobrian888.github.io/articles/compound-life-system/)：把 AI 槓桿與資產護城河放進同一套可回顧的人生系統。
 - [人生複利系統方程式](https://gogobrian888.github.io/articles/life-compound-equation/)：對照傳統版與 AI 賦能版的人生複利方程式，找出可調整的槓桿。
-- [身心資本複利方程式](https://gogobrian888.github.io/articles/mind-body-capital/)：把健康、金錢、精力與能力看成可累積的身心資本。
 - [AI數位修心室](https://gogobrian888.github.io/articles/ai-mind-cultivation/)：以每天三分鐘的數位修心練習，整理情緒與注意力。
 - [風水筆記](https://gogobrian888.github.io/articles/feng-shui-notes/)：整理陽宅格局與日常心法筆記，作為可查閱的生活備忘。
 - [鍾馗的千年奇幻漂流](https://gogobrian888.github.io/articles/zhong-kui-odyssey/)：追溯鍾馗形象在東亞流轉與改寫的千年路徑。

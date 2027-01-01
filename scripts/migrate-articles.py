@@ -15,6 +15,14 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://sites.google.com/view/gogobrian888"
 CANON_ROOT = "https://gogobrian888.github.io"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; GogobrianArticleMigrator/1.0)"}
+# 暫時下架；來源仍存在時也不可重新遷入或覆寫轉址頁。
+HIDDEN_SLUGS = {"mind-body-capital"}
+
+
+def is_hidden_article(key="", slug=""):
+    return slug in HIDDEN_SLUGS or key in HIDDEN_SLUGS or bool(re.search(r"身心(?:資本)?複利方程式", key))
+
+
 CACHE = Path("/tmp/gsite-articles")
 THUMBS = ROOT / "assets" / "thumbs"
 
@@ -210,12 +218,6 @@ CATALOG = {
         "category": "心理覺察與決策",
         "finance": True,
     },
-    "身心資本複利方程式": {
-        "slug": "mind-body-capital",
-        "title": "身心資本複利方程式",
-        "category": "經典與身心美學",
-        "finance": True,
-    },
     "ai數位修心室": {
         "slug": "ai-mind-cultivation",
         "title": "AI數位修心室",
@@ -282,7 +284,6 @@ DESCRIPTIONS = {
     "daily-startup": "用一段晨間宣告，把一天的注意力與行動節奏重新啟動。",
     "compound-life-system": "把 AI 槓桿與資產護城河放進同一套可回顧的人生系統。",
     "life-compound-equation": "對照傳統版與 AI 賦能版的人生複利方程式，找出可調整的槓桿。",
-    "mind-body-capital": "把健康、金錢、精力與能力看成可累積的身心資本。",
     "ai-mind-cultivation": "以每天三分鐘的數位修心練習，整理情緒與注意力。",
     "feng-shui-notes": "整理陽宅格局與日常心法筆記，作為可查閱的生活備忘。",
     "zhong-kui-odyssey": "追溯鍾馗形象在東亞流轉與改寫的千年路徑。",
@@ -709,8 +710,15 @@ def write_index(cards: list[dict], external: list[dict]) -> None:
 
 
 def update_sitemap(native_slugs: list[str]) -> None:
+    native_slugs = [slug for slug in native_slugs if slug not in HIDDEN_SLUGS]
     path = ROOT / "sitemap.xml"
     text = path.read_text(encoding="utf-8")
+    original = text
+    for slug in HIDDEN_SLUGS:
+        loc = re.escape(f"{CANON_ROOT}/articles/{slug}/")
+        text = re.sub(r"[ \t]*<url>\s*<loc>" + loc + r"</loc>[\s\S]*?</url>\n?", "", text)
+    if text != original:
+        path.write_text(text, encoding="utf-8")
     existing = set(re.findall(r"<loc>(.*?)</loc>", text))
     additions = []
     for slug in native_slugs:
@@ -731,6 +739,7 @@ def update_sitemap(native_slugs: list[str]) -> None:
 
 
 def update_llms(cards: list[dict]) -> None:
+    cards = [card for card in cards if not is_hidden_article(key=card.get("title", ""), slug=card["slug"])]
     path = ROOT / "llms.txt"
     text = path.read_text(encoding="utf-8")
     lines = ["## 本站進階文章"]
@@ -816,11 +825,17 @@ def main() -> None:
 
     remaining_cards: list[dict] = []
     for key, url in articles:
+        if is_hidden_article(key=key):
+            print("hidden", key)
+            continue
         if key in EXISTING:
             meta = EXISTING[key]
             report["skipped_existing"].append(meta["slug"])
             continue
         meta = dict(CATALOG.get(key) or fallback_meta(key))
+        if is_hidden_article(key=meta.get("title", ""), slug=meta["slug"]):
+            print("hidden", key)
+            continue
         cache_file = CACHE / f"{meta['slug']}.html"
         if cache_file.exists():
             page_html = cache_file.read_text(encoding="utf-8")

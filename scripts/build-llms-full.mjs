@@ -5,6 +5,7 @@
  */
 
 import fs from "node:fs";
+import { isHiddenArticle } from "./hidden-articles.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -280,6 +281,10 @@ function extractArticleTakeaway(html, description) {
 }
 
 function parseArticleIndex() {
+  return parseAllArticleIndex().filter((a) => !isHiddenArticle(a));
+}
+
+function parseAllArticleIndex() {
   const html = read(path.join(ROOT, "articles/index.html"));
   const articles = [];
   const lib = html.match(/window\.LIB_KIND="articles";window\.LIB_ITEMS=(\[.*?\]);<\/script>/s);

@@ -5,6 +5,7 @@
  */
 
 import fs from "node:fs";
+import { HIDDEN_ARTICLES } from "./hidden-articles.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -449,6 +450,8 @@ function ensureFooterLlms(html) {
 function main() {
   const htmlFiles = walkHtml(ROOT);
   for (const file of htmlFiles) {
+    const hiddenRel = path.relative(ROOT, file).split(path.sep).join("/");
+    if ([...HIDDEN_ARTICLES].some((slug) => hiddenRel === "articles/" + slug + "/index.html")) continue;
     const rel = path.relative(ROOT, file).replaceAll("\\", "/");
     let html = fs.readFileSync(file, "utf8");
     html = ensureCanonical(html, liveUrlFor(file));

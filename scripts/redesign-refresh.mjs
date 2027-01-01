@@ -9,6 +9,7 @@
  * 可單獨執行：node scripts/redesign-refresh.mjs
  */
 import fs from "node:fs";
+import { HIDDEN_ARTICLES, HIDDEN_REDIRECT_HTML, isHiddenArticle } from "./hidden-articles.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -27,7 +28,7 @@ const text = (s) => unesc(String(s ?? "").replace(/<[^>]+>/g, "")).trim();
 const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
 function write(p, s) {
   const full = path.join(ROOT, p);
-  if (fs.readFileSync(full, "utf8") !== s) fs.writeFileSync(full, s, "utf8");
+  if (!fs.existsSync(full) || fs.readFileSync(full, "utf8") !== s) fs.writeFileSync(full, s, "utf8");
 }
 const log = (...a) => console.log("[redesign-refresh]", ...a);
 
@@ -136,6 +137,22 @@ function paperLabel(pid, title, desc) {
 
 function refreshArticles() {
   let h = read("articles/index.html");
+  const originalItems = libItems(h);
+  if (originalItems && originalItems.some((it) => isHiddenArticle(it))) {
+    const mapping = new Map();
+    const kept = [];
+    for (const it of originalItems) {
+      if (isHiddenArticle(it)) continue;
+      mapping.set(Number(it.i), kept.length);
+      kept.push({ ...it, i: kept.length });
+    }
+    h = h.replace(/<button class="book"[^>]*>[\s\S]*?<\/button>/g, (book) => {
+      const m = book.match(/data-i="(\d+)"/);
+      if (!m || !mapping.has(Number(m[1]))) return "";
+      return book.replace(/data-i="\d+"/, 'data-i="' + mapping.get(Number(m[1])) + '"');
+    });
+    h = setLibItems(h, kept);
+  }
   if (!h.includes('class="bookcase"')) { log("articles/index.html 不是書櫃版面，略過"); return null; }
   const items = libItems(h) || [];
   const known = new Set(items.map((it) => it.href));
@@ -154,6 +171,7 @@ function refreshArticles() {
   }
   let added = 0;
   for (const a of pending) {
+    if (isHiddenArticle(a)) continue;
     if (known.has(a.href)) continue;
     const cat = ARTICLE_CATS.includes(a.cat) ? a.cat : "心理覺察與決策";
     const i = items.length;
@@ -334,6 +352,28 @@ function enforceHomeOrder(h) {
 function refreshHome(articles, papers, tools) {
   let h = read("index.html");
   h = enforceHomeOrder(h);
+  let removedHidden = false;
+  for (const slug of HIDDEN_ARTICLES) {
+    const prefix = '<a class="card" href="/articles/' + slug + '/">';
+    let start = h.indexOf(prefix);
+    while (start >= 0) {
+      const end = h.indexOf("</a>", start);
+      if (end < 0) break;
+      h = h.slice(0, start) + h.slice(end + 4);
+      removedHidden = true;
+      start = h.indexOf(prefix);
+    }
+  }
+  if (removedHidden) {
+    const start = h.indexOf('id="c-articles"');
+    const end = start < 0 ? -1 : h.indexOf("</section>", start);
+    if (start >= 0 && end > start) {
+      let n = 0;
+      const section = h.slice(start, end).replace(/(<span class="idx(?: light)?">)\d+(<\/span>)/g,
+        (m, pre, post) => pre + String(++n).padStart(2, "0") + post);
+      h = h.slice(0, start) + section + h.slice(end);
+    }
+  }
   h = convertShortBlock(h, "YT-SHORTS-GUITAR-GRID", "一起彈吉他");
   h = convertShortBlock(h, "YT-SHORTS-AI-GRID", "AI 複利進行曲");
   const block = (name) => { const a = h.indexOf(`<!-- ${name}:START -->`), b = h.indexOf(`<!-- ${name}:END -->`); return a < 0 || b < 0 ? "" : h.slice(a, b); };
@@ -386,6 +426,10 @@ function enforceTextRules() {
 }
 
 export function refreshRedesign() {
+  for (const slug of HIDDEN_ARTICLES) {
+    fs.mkdirSync(path.join(ROOT, "articles", slug), { recursive: true });
+    write("articles/" + slug + "/index.html", HIDDEN_REDIRECT_HTML);
+  }
   let chrome = 0;
   for (const rel of allIndexPages()) if (applyChrome(rel)) chrome++;
   const articles = refreshArticles();

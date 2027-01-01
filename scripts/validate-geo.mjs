@@ -8,6 +8,7 @@
  */
 
 import fs from "node:fs";
+import { HIDDEN_ARTICLES } from "./hidden-articles.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -108,7 +109,11 @@ function main() {
     const rel = path.relative(ROOT, file).replaceAll("\\", "/");
     if (rel.startsWith("private/")) continue;
     const html = fs.readFileSync(file, "utf8");
-    const expected = liveUrlFor(file);
+    const hiddenRedirect = [...HIDDEN_ARTICLES].some((slug) => rel === "articles/" + slug + "/index.html");
+    const expected = hiddenRedirect ? SITE + "/articles/" : liveUrlFor(file);
+    if (hiddenRedirect && !/<meta name="robots" content="noindex[^"]*"/.test(html)) {
+      fail(errors, rel + ": hidden article must be noindex");
+    }
     const canonical = extractCanonical(html);
     if (!canonical) fail(errors, `${rel}: missing canonical`);
     else if (canonical !== expected) fail(errors, `${rel}: canonical ${canonical} !== ${expected}`);
@@ -166,7 +171,7 @@ function main() {
     }
     const articleDirs = fs
       .readdirSync(path.join(ROOT, "articles"), { withFileTypes: true })
-      .filter((entry) => entry.isDirectory())
+      .filter((entry) => entry.isDirectory() && !HIDDEN_ARTICLES.has(entry.name))
       .map((entry) => entry.name);
     if (articleDirs.length < 36) fail(errors, `Expected at least 36 article folders, found ${articleDirs.length}`);
     for (const slug of articleDirs) {

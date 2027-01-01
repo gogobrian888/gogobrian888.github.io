@@ -15,6 +15,7 @@
  */
 
 import fs from "node:fs";
+import { HIDDEN_ARTICLES } from "./hidden-articles.mjs";
 import { refreshRedesign } from "./redesign-refresh.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -860,6 +861,7 @@ function collectSiteUrls(papers) {
     const dir = path.join(ROOT, folder);
     if (!fs.existsSync(dir)) continue;
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (folder === "articles" && HIDDEN_ARTICLES.has(entry.name)) continue;
       if (entry.isDirectory() && fs.existsSync(path.join(dir, entry.name, "index.html"))) {
         urls.push({ loc: `${SITE}/${folder}/${entry.name}/`, priority: "0.8", changefreq: "monthly" });
       }

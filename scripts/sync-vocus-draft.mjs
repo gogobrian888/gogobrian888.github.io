@@ -10,6 +10,7 @@
  */
 
 import fs from "node:fs";
+import { HIDDEN_ARTICLES, isHiddenArticle } from "./hidden-articles.mjs";
 import { refreshRedesign } from "./redesign-refresh.mjs";
 import path from "node:path";
 import { execSync } from "node:child_process";
@@ -250,6 +251,7 @@ async function main() {
     .filter((a) => {
       if (!a || !a._id || !a.title) return false;
       if (seen.has(a._id)) return false;
+      if (isHiddenArticle({ title: a.title })) return false;
       const pubTs = Date.parse(a.lastPublishAt || a.createdAt || a.updatedAt || "");
       if (!Number.isFinite(pubTs) || pubTs < cutoffTs) return false;
       // Skip if exact title already exists in articles/index.html
@@ -314,7 +316,7 @@ async function main() {
   // Update article count label dynamically
   const totalDirs = fs
     .readdirSync(path.join(ROOT, "articles"), { withFileTypes: true })
-    .filter((d) => d.isDirectory()).length;
+    .filter((d) => d.isDirectory() && !HIDDEN_ARTICLES.has(d.name)).length;
   articlesIdx = articlesIdx.replace(
     /<p class="lead" data-article-count>目前收錄 \d+ 篇。<\/p>/,
     `<p class="lead" data-article-count>目前收錄 ${totalDirs} 篇。</p>`
