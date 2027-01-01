@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6TL5PXCXC7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6TL5PXCXC7');
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tokens per Second, Inference Latency, and Correctness…｜研究發表典藏｜複利行動家 陳證安</title>
+  <meta name="description" content="These two benchmark figures compare tokens per second and inference latency across five local large language models on a…" />
+  <meta name="author" content="複利行動家 陳證安" />
+  <link rel="canonical" href="https://gogobrian888.github.io/papers/25818207/" />
+  <meta property="og:title" content="Tokens per Second, Inference Latency, and Correctness…｜研究發表典藏｜複利行動家 陳證安" />
+  <meta property="og:description" content="These two benchmark figures compare tokens per second and inference latency across five local large language models on a…" />
+  <meta property="og:url" content="https://gogobrian888.github.io/papers/25818207/" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:image" content="https://gogobrian888.github.io/assets/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://gogobrian888.github.io/assets/og-cover.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  
+  <meta name="citation_title" content="Tokens per Second, Inference Latency, and Correctness Figures for Local LLM Research Production" />
+  <meta name="citation_author" content="Chen, Cheng-An" />
+  <meta name="citation_publication_date" content="2026/12/31" />
+  <meta name="citation_online_date" content="2026/12/31" />
+  <meta name="citation_doi" content="10.5281/zenodo.25818207" />
+  <meta name="citation_abstract_html_url" content="https://gogobrian888.github.io/papers/25818207/" />
+  <meta name="citation_technical_report_institution" content="Zenodo" />
+  <meta property="og:type" content="article" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"Tokens per Second, Inference Latency, and Correctness Figures for Local LLM Research Production","name":"Tokens per Second, Inference Latency, and Correctness Figures for Local LLM Research Production","author":{"@type":"Person","name":"陳證安","alternateName":"Chen, Cheng-An","identifier":"0009-0001-7776-8742","url":"https://gogobrian888.github.io/"},"datePublished":"2026-12-31","publisher":{"@type":"Organization","name":"Zenodo"},"identifier":"https://doi.org/10.5281/zenodo.25818207","sameAs":["https://doi.org/10.5281/zenodo.25818207","https://doi.org/10.5281/zenodo.25818206"],"url":"https://gogobrian888.github.io/papers/25818207/","description":"These two benchmark figures compare tokens per second and inference latency across five local large language models on a…","inLanguage":"en"}</script>
+</head>
+<body>
+  
+  <a class="skip" href="#main">跳至主要內容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/">
+        <strong>複利行動家 陳證安</strong>
+      </a>
+      <nav class="site-nav" id="site-nav">
+        <a href="/">首頁</a>
+        <a href="/tools/">AI 實用工具</a>
+        <a href="/automation/">自動化中心</a>
+        <a href="/articles/">專欄文章</a>
+        <a href="/papers/" aria-current="page">研究發表</a>
+        <a href="/about/">關於我</a>
+        <a href="/contact/">合作邀約</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <nav class="breadcrumb">
+      <a href="/">首頁</a><span>／</span>
+      <a href="/papers/">研究發表典藏</a><span>／</span>
+      <span>25818207</span>
+    </nav>
+    <article class="paper-hero">
+      <div class="badges">
+        
+        
+        <span class="badge">論文與預印本</span>
+        <span class="badge teal">經典文化與身心</span>
+        <span class="badge">2026-12-31</span>
+        <span class="badge gold">Preprint</span>
+      </div>
+      <h1>Tokens per Second, Inference Latency, and Correctness Figures for Local LLM Research Production</h1>
+      <p class="lead">複利行動家 陳證安 ・ Chen, Cheng-An ・ ORCID 0009-0001-7776-8742</p>
+      <div class="actions">
+        <a class="btn primary" href="https://doi.org/10.5281/zenodo.25818207" target="_blank" rel="noopener">開啟 Zenodo DOI</a>
+        <a class="btn" href="https://doi.org/10.5281/zenodo.25818206" target="_blank" rel="noopener">概念 DOI</a>
+        <button class="btn gold" type="button" data-copy="#apa-citation">複製 APA</button>
+        <button class="btn" type="button" data-copy="#bib-citation">複製 BibTeX</button>
+        <a class="btn" href="/papers/">返回研究發表典藏</a>
+      </div>
+    </article>
+
+    <section class="meta-card">
+      <h2>摘要與書目資料</h2>
+      <dl class="meta-grid">
+        <dt>作者</dt><dd>複利行動家 陳證安（Chen, Cheng-An）</dd>
+        <dt>ORCID</dt><dd><a href="https://orcid.org/0009-0001-7776-8742">0009-0001-7776-8742</a></dd>
+        <dt>發布日期</dt><dd>2026-12-31</dd>
+        <dt>版本 DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25818207">10.5281/zenodo.25818207</a></dd>
+        <dt>概念 DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25818206">10.5281/zenodo.25818206</a></dd>
+        <dt>作品類型</dt><dd>論文與預印本（Preprint）</dd>
+        <dt>主題</dt><dd>經典文化與身心</dd>
+        <dt>發布平台</dt><dd>Zenodo</dd>
+      </dl>
+      <div class="prose" style="margin-top:18px">
+        <p>These two benchmark figures compare tokens per second and inference latency across five local large language models on a 128 GB unified-memory laptop, showing that a 4-bit mixture-of-experts model reaches 75.1 tokens per second (18.4 s/question) while excessive chain-of-thought reasoning stretches a 122B model to 176.5 s/question (4.2 effective characters per second). Companion figures for &#39;Local LLM Inference and Model Selection for Research Production: A Human-Audited Benchmark on a 128 GB Unified-Memory Laptop&#39; (DOI: https://doi.org/10.5281/zenodo.25817955). Key findings illustrated: - Figure 1 (fig1_correctness_heatmap.png): 5 models x 6 tasks correctness matrix showing 12/12 passes for IQ4_XS, Q8_K_XL, and gemma-4-31B-it-Q8_0, 9/12 for gpt-oss-120b, and 6/12 for Qwen3.5-122B. - Figure 2 (fig2_speed_comparison.png): Effective user-perceived output speed (characters per second) versus underlying llama-server generation rate (tokens per second) and mean latency per question. - Mixture-of-experts models activating 3B parameters per token (IQ4_XS: 75.1 tokens/s; Q8_K_XL: 44.9 tokens/s) outperformed dense 31B inference (20.6 tokens/s) by 2.18x to 3.65x. Key term definitions: - Tokens per second: The underlying token generation throughput reported by the inference server (timings.predicted_per_second). - Inference latency: Total wall-clock seconds elapsed per question, including chain-of-thought reasoning time. - Mixture-of-experts (MoE): A sparse neural architecture that activates only a subset of total parameters per token. FAQ: Q: Why does a model with 26.8 tokens per second have an effective output speed of only 4.2 characters per second? A: Because Qwen3.5-122B spent 96% of its output budget on internal reasoning (10,532 characters/question on average), producing 4 empty final answers. Q: Can these figures be regenerated from the companion dataset? A: Yes, using make_charts.py in the companion software record. Author website: https://gogobrian888.github.io/ Author: Chen, Cheng-An (陳證安)</p>
+      </div>
+    </section>
+
+    <section class="meta-card">
+      <h2>引用格式</h2>
+      <p class="tag">APA</p>
+      <pre id="apa-citation" class="prose">Chen, Cheng-An (2026). Tokens per Second, Inference Latency, and Correctness Figures for Local LLM Research Production. Zenodo. https://doi.org/10.5281/zenodo.25818207</pre>
+      <p class="tag">BibTeX</p>
+      <pre id="bib-citation" class="prose">@article{chen202625818207,
+  title={Tokens per Second, Inference Latency, and Correctness Figures for Local LLM Research Production},
+  author={Chen, Cheng-An},
+  year={2026},
+  publisher={Zenodo},
+  doi={10.5281/zenodo.25818207},
+  url={https://doi.org/10.5281/zenodo.25818207}
+}</pre>
+    </section>
+    <p class="disclaimer">本頁為公開研究成果典藏與引用輔助，內容以 Zenodo 正式紀錄為準。若主題涉及財務或決策，僅供研究與教育參考，不構成投資、保險或稅務建議。</p>
+  </main>
+  
+  <footer class="site-footer">
+    <div class="site-footer-inner footer-clean">
+      <div>© 2026 複利行動家 陳證安 <span hidden aria-hidden="true" style="display:none">｜ <a href="/sitemap.xml">sitemap.xml</a> ｜ <a href="/llms.txt">llms.txt</a> ｜ <a href="/llms-full.txt">llms-full.txt</a></span></div>
+      <div class="footer-links">
+        <a href="/about/">關於我</a>
+        <a href="/contact/">合作邀約</a>
+        <a href="https://orcid.org/0009-0001-7776-8742" target="_blank" rel="noopener">ORCID</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js"></script>
+</body>
+</html>
