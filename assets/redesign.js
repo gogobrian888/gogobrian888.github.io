@@ -39,8 +39,13 @@
     const doi = it.doi
       ? '<a class="doi-link" href="' + esc(it.doi) + '" target="_blank" rel="noopener">' + esc(it.pub || 'DOI') + ' DOI ' + esc(it.doi.replace('https://doi.org/', '')) + ' ↗</a>'
       : '';
+    const hasThumb = !isPapers && Boolean(it.thumb);
+    const thumbHtml = hasThumb
+      ? '<img class="rimg" src="' + esc(it.thumb) + '" alt="' + esc(it.title) + ' 預覽縮圖" width="1280" height="800" loading="lazy" decoding="async">'
+      : '';
     reader.innerHTML =
-      '<div class="rcover' + (isPapers ? '' : ' paper') + '"><span class="cat">' + esc(it.cat) + '</span>' +
+      thumbHtml +
+      '<div class="rcover' + (isPapers ? '' : ' paper') + (hasThumb ? ' has-thumb' : '') + '"><span class="cat">' + esc(it.cat) + '</span>' +
       (isPapers && it.label ? '<span class="rlabel">' + esc(it.label) + '</span>' : '') +
       '<h3>' + esc(it.title) + '</h3></div>' +
       '<div class="rbody"><div class="meta"><span class="tag">' + esc(it.type) + '</span>' +

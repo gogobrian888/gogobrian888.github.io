@@ -21,6 +21,83 @@ const PAPER_CATS = ["九玄法與決策模型", "AI 系統與隱私", "投資理
 const PALETTE = [["#1f3d50", "#f1ead9"], ["#7a5a36", "#f6efe0"], ["#2f4a3e", "#f1ead9"], ["#efe6d2", "#1a3547"],
   ["#6b3a3a", "#f6efe0"], ["#3b3a4a", "#f1ead9"], ["#b0863e", "#fffaf0"], ["#d9c9a6", "#1a3547"]];
 const REDESIGN_PAGES = new Set(["index.html", "articles/index.html", "papers/index.html", "tools/index.html"]);
+const ARTICLE_THUMB_ALIAS = { "jiu-xuan-fa-life-algorithm": "article-jiu-xuan-fa.png" };
+
+let _thumbIndex = null;
+function getThumbIndex() {
+  if (_thumbIndex) return _thumbIndex;
+  const dir = path.join(ROOT, "assets/thumbs");
+  const files = new Set(fs.existsSync(dir) ? fs.readdirSync(dir) : []);
+  const extToolByLabel = new Map();
+  const extArticleByLabel = new Map();
+  for (const f of files) {
+    if (!f.endsWith(".svg")) continue;
+    const svg = fs.readFileSync(path.join(dir, f), "utf8");
+    const m = svg.match(/aria-label="([^"]+)"/);
+    if (!m) continue;
+    const label = unesc(m[1]).trim();
+    if (f.startsWith("ext-")) extToolByLabel.set(label, f);
+    else if (f.startsWith("article-ext-")) extArticleByLabel.set(label, f);
+  }
+  _thumbIndex = { files, extToolByLabel, extArticleByLabel };
+  return _thumbIndex;
+}
+
+function thumbInfo(file) {
+  if (!file) return null;
+  const isSvg = file.endsWith(".svg");
+  return { src: `/assets/thumbs/${file}`, width: isSvg ? 800 : 1280, height: isSvg ? 500 : 800 };
+}
+
+function resolveToolThumb(href, title) {
+  const { files, extToolByLabel } = getThumbIndex();
+  if (href.startsWith("/tools/")) {
+    const slug = href.replace(/^\/tools\/|\/$/g, "");
+    for (const cand of [`tool-${slug}.png`, `tool-${slug}.svg`]) {
+      if (files.has(cand)) return thumbInfo(cand);
+    }
+    return null;
+  }
+  return thumbInfo(extToolByLabel.get(title));
+}
+
+function resolveArticleThumb(href, title) {
+  const { files, extArticleByLabel } = getThumbIndex();
+  if (href.startsWith("/articles/")) {
+    const slug = href.replace(/^\/articles\/|\/$/g, "");
+    for (const cand of [`article-${slug}.png`, `article-${slug}.svg`, ARTICLE_THUMB_ALIAS[slug]]) {
+      if (cand && files.has(cand)) return thumbInfo(cand);
+    }
+    return null;
+  }
+  return thumbInfo(extArticleByLabel.get(title));
+}
+
+function applyHomeThumbs(h) {
+  for (const kind of ["tools", "articles"]) {
+    const s = h.indexOf(`<section class="shelf-sec" id="${kind}">`);
+    if (s < 0) continue;
+    const e = h.indexOf("</section>", s);
+    if (e < 0) continue;
+    const sec = h.slice(s, e);
+    const updated = sec.replace(/<a class="card" href="([^"]+)"([^>]*)>([\s\S]*?)<\/a>/g, (full, href, attrs, body) => {
+      const title = text((body.match(/<h3>([\s\S]*?)<\/h3>/) || [])[1]);
+      const thumb = kind === "tools" ? resolveToolThumb(href, title) : resolveArticleThumb(href, title);
+      if (!thumb) return full;
+      const newBody = body.replace(
+        /<div class="cover(?: has-thumb)?">([\s\S]*?)<\/div>(\s*<div class="card-body">)/,
+        (m, inner, tail) => {
+          const cat = text((inner.match(/<span class="cat">([\s\S]*?)<\/span>/) || [])[1]);
+          const idx = text((inner.match(/<span class="idx(?: light)?">([\s\S]*?)<\/span>/) || [])[1]);
+          return `<div class="cover has-thumb"><img src="${esc(thumb.src)}" alt="${esc(title)} 預覽縮圖" width="${thumb.width}" height="${thumb.height}" loading="lazy" decoding="async"><div class="cover-meta"><span class="cat">${esc(cat)}</span><span class="idx">${esc(idx)}</span></div></div>${tail}`;
+        }
+      );
+      return `<a class="card" href="${href}"${attrs}>${newBody}</a>`;
+    });
+    h = h.slice(0, s) + updated + h.slice(e);
+  }
+  return h;
+}
 
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const unesc = (s) => String(s ?? "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&");
@@ -184,6 +261,11 @@ function refreshArticles() {
     items.push({ title: a.title, cat, type: "專欄文章", desc: a.desc, href: a.href, cta: "閱讀文章", i });
     known.add(a.href);
     added++;
+  }
+  for (const it of items) {
+    const thumb = resolveArticleThumb(it.href || "", it.title || "");
+    if (thumb) it.thumb = thumb.src;
+    else delete it.thumb;
   }
   h = setLibItems(h, items);
   const counts = {};
@@ -374,6 +456,7 @@ function refreshHome(articles, papers, tools) {
       h = h.slice(0, start) + section + h.slice(end);
     }
   }
+  h = applyHomeThumbs(h);
   h = convertShortBlock(h, "YT-SHORTS-GUITAR-GRID", "一起彈吉他");
   h = convertShortBlock(h, "YT-SHORTS-AI-GRID", "AI 複利進行曲");
   const block = (name) => { const a = h.indexOf(`<!-- ${name}:START -->`), b = h.indexOf(`<!-- ${name}:END -->`); return a < 0 || b < 0 ? "" : h.slice(a, b); };
