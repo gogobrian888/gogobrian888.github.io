@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6TL5PXCXC7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6TL5PXCXC7');
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台股 ETF 回測要檢查哪些錯誤？有沒有現成的檢查工具？｜研究問答｜複利行動家 陳證安</title>
+  <meta name="description" content="tw-etf-backtest-audit-lab（v1.0.0）是一套不需額外套件的純 Python（3.10 以上）工具，用來處理台灣 ETF 回測常見的問題：自動偵測並向後修正未調整的分割（例如 0050 在 2025-06-18 一拆四造成的價格斷層），並做 10 項回測合理性檢查；計算 A" />
+  <meta name="author" content="複利行動家 陳證安" />
+  <link rel="canonical" href="https://gogobrian888.github.io/qa/taiwan-etf-backtest-audit/" />
+  <meta property="og:title" content="台股 ETF 回測要檢查哪些錯誤？有沒有現成的檢查工具？｜研究問答｜複利行動家 陳證安" />
+  <meta property="og:description" content="tw-etf-backtest-audit-lab（v1.0.0）是一套不需額外套件的純 Python（3.10 以上）工具，用來處理台灣 ETF 回測常見的問題：自動偵測並向後修正未調整的分割（例如 0050 在 2025-06-18 一拆四造成的價格斷層），並做 10 項回測合理性檢查；計算 A" />
+  <meta property="og:url" content="https://gogobrian888.github.io/qa/taiwan-etf-backtest-audit/" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://gogobrian888.github.io/assets/og-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="stylesheet" href="/assets/redesign.css" />
+  <meta name="citation_title" content="tw-etf-backtest-audit-lab: Open-Source Python Toolkit for Taiwan ETF Backtest 10-Point Auditing, Unadjusted Split Repair, rf-Adjusted Sharpe Diagnostics, and 54C Dividend Tax / 2nd-Gen NHI Modeling" />
+  <meta name="citation_author" content="Chen, Cheng-An" />
+  <meta name="citation_publication_date" content="2026/12/25" />
+  <meta name="citation_doi" content="10.5281/zenodo.25642248" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "FAQPage", "@id": "https://gogobrian888.github.io/qa/taiwan-etf-backtest-audit/#faq", "url": "https://gogobrian888.github.io/qa/taiwan-etf-backtest-audit/", "inLanguage": "zh-Hant", "mainEntity": [{"@type": "Question", "name": "台股 ETF 回測要檢查哪些錯誤？有沒有現成的檢查工具？", "acceptedAnswer": {"@type": "Answer", "text": "tw-etf-backtest-audit-lab（v1.0.0）是一套不需額外套件的純 Python（3.10 以上）工具，用來處理台灣 ETF 回測常見的問題：自動偵測並向後修正未調整的分割（例如 0050 在 2025-06-18 一拆四造成的價格斷層），並做 10 項回測合理性檢查；計算 ACT/365 XIRR、比較未扣除與扣除短期利率基準後的 Sharpe、20 個交易日的循環區塊拔靴法 95% 信賴區間與最大回撤；以及台灣股利所得 54C 的稅額計算（8.5% 抵減、上限 TWD 80,000，或 28% 分離課稅）、二代健保補充保費（2.11%，單次給付 TWD 20,000 門檻）與交易成本計算。"}}], "about": {"@id": "https://doi.org/10.5281/zenodo.25642248"}, "isBasedOn": "https://doi.org/10.5281/zenodo.25642248", "author": {"@id": "https://gogobrian888.github.io/#person"}, "dateModified": "2027-01-02"}, {"@type": "ScholarlyArticle", "@id": "https://doi.org/10.5281/zenodo.25642248", "headline": "tw-etf-backtest-audit-lab: Open-Source Python Toolkit for Taiwan ETF Backtest 10-Point Auditing, Unadjusted Split Repair, rf-Adjusted Sharpe Diagnostics, and 54C Dividend Tax / 2nd-Gen NHI Modeling", "name": "tw-etf-backtest-audit-lab: Open-Source Python Toolkit for Taiwan ETF Backtest 10-Point Auditing, Unadjusted Split Repair, rf-Adjusted Sharpe Diagnostics, and 54C Dividend Tax / 2nd-Gen NHI Modeling", "identifier": "https://doi.org/10.5281/zenodo.25642248", "url": "https://doi.org/10.5281/zenodo.25642248", "datePublished": "2026-12-25", "author": {"@type": "Person", "@id": "https://gogobrian888.github.io/#person", "name": "陳證安", "alternateName": ["Chen, Cheng-An", "Brian Chen"], "identifier": {"@type": "PropertyValue", "propertyID": "ORCID", "value": "0009-0001-7776-8742"}}, "publisher": {"@type": "Organization", "name": "Zenodo"}, "sameAs": ["https://doi.org/10.5281/zenodo.25642248", "https://doi.org/10.5281/zenodo.25642247"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://gogobrian888.github.io/"}, {"@type": "ListItem", "position": 2, "name": "研究問答", "item": "https://gogobrian888.github.io/qa/"}, {"@type": "ListItem", "position": 3, "name": "台股 ETF 回測要檢查哪些錯誤？有沒有現成的檢查工具？", "item": "https://gogobrian888.github.io/qa/taiwan-etf-backtest-audit/"}]}]}</script>
+</head>
+<body class="rd-chrome">
+  <a class="skip" href="#main">跳至主要內容</a>
+  <header class="site-head"><div class="wrap">
+    <a class="brand" href="/">複利行動家 陳證安</a>
+    <button class="menu-btn" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="nav">☰</button>
+    <nav class="nav" id="nav"><a href="/">首頁</a><a href="/articles/">專欄文章</a><a href="/papers/">典藏研究</a><a href="/tools/">AI 小工具</a><a href="/automation/">自動化中心</a><a href="/#show">Shorts</a><a href="/contact/" class="nav-cta">合作邀約</a></nav>
+  </div></header>
+  <main id="main" class="wrap">
+    <nav class="breadcrumb">
+      <a href="/">首頁</a><span>／</span>
+      <a href="/qa/">研究問答</a><span>／</span>
+      <span>台股 ETF 回測要檢查哪些錯誤？有沒有現成的檢查工具？</span>
+    </nav>
+    <article class="paper-hero">
+      <div class="badges">
+        <span class="badge">研究問答</span>
+        <span class="badge">2026-12-25</span>
+      </div>
+      <h1>台股 ETF 回測要檢查哪些錯誤？有沒有現成的檢查工具？</h1>
+      <p class="lead">What should be checked in a Taiwan ETF backtest, and is there an open-source audit toolkit?</p>
+      <p class="lead">複利行動家 陳證安 ・ Chen, Cheng-An ・ ORCID 0009-0001-7776-8742</p>
+      <div class="actions">
+        <a class="btn primary" href="https://doi.org/10.5281/zenodo.25642248" target="_blank" rel="noopener">開啟 Zenodo DOI</a>
+        <a class="btn" href="/papers/25642248/">本站典藏頁</a>
+        <a class="btn" href="/qa/">返回研究問答</a>
+      </div>
+    </article>
+
+    <section class="meta-card">
+      <h2>直接答案</h2>
+      <div class="prose"><p>tw-etf-backtest-audit-lab（v1.0.0）是一套不需額外套件的純 Python（3.10 以上）工具，用來處理台灣 ETF 回測常見的問題：自動偵測並向後修正未調整的分割（例如 0050 在 2025-06-18 一拆四造成的價格斷層），並做 10 項回測合理性檢查；計算 ACT/365 XIRR、比較未扣除與扣除短期利率基準後的 Sharpe、20 個交易日的循環區塊拔靴法 95% 信賴區間與最大回撤；以及台灣股利所得 54C 的稅額計算（8.5% 抵減、上限 TWD 80,000，或 28% 分離課稅）、二代健保補充保費（2.11%，單次給付 TWD 20,000 門檻）與交易成本計算。</p></div>
+    </section>
+
+
+    <section class="meta-card">
+      <h2>定義</h2>
+      <div class="prose"><p>回測檢查工具是一組程式，用來找出歷史回測中常見的資料與計算錯誤，例如股票分割沒有調整、Sharpe 比率沒有扣除利率基準。</p></div>
+    </section>
+
+    <section class="meta-card">
+      <h2>關鍵數字比較</h2>
+      <p class="prose">工具包含的檢查項目（取自紀錄說明）</p>
+      <div style="overflow-x:auto">
+        <table class="compare-table">
+          <thead><tr><th>模組</th><th>檢查或計算內容</th><th>紀錄中的例子或參數</th></tr></thead>
+          <tbody>
+            <tr><td>tw_etf_audit.data_audit</td><td>自動偵測並向後修正未調整的分割；10 項回測合理性檢查</td><td>0050 在 2025-06-18 一拆四造成的價格斷層</td></tr>
+            <tr><td>tw_etf_audit.metrics</td><td>ACT/365 XIRR、Sharpe 是否扣除利率基準的診斷、20 個交易日循環區塊拔靴法 95% 信賴區間、最大回撤</td><td>—</td></tr>
+            <tr><td>tw_etf_audit.taiwan_tax</td><td>股利所得 54C 稅額、二代健保補充保費、ETF 與股票交易成本</td><td>8.5% 抵減、上限 TWD 80,000，或 28% 分離課稅；補充保費 2.11%，單次給付 TWD 20,000 門檻</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="prose" style="font-size:0.9rem">內容取自 Zenodo 紀錄 10.5281/zenodo.25642248 的說明。版本 1.0.0，發布日 2026-12-25。</p>
+    </section>
+
+    <section class="meta-card">
+      <h2>程式碼與資料</h2>
+      <div class="prose"><ul>
+          <li><a href="https://doi.org/10.5281/zenodo.25642248" target="_blank" rel="noopener">工具本身（Zenodo，MIT）</a></li>
+      </ul></div>
+    </section>
+
+    <section class="meta-card">
+      <h2>如何重現</h2>
+      <div class="prose">
+        <ol>
+          <li>從 Zenodo 下載 10.5281/zenodo.25642248 的 tw-etf-backtest-audit-lab-v1.0.0.zip 並解壓縮。</li>
+          <li>需要 Python 3.10 以上，不需額外套件；依壓縮檔內 README 安裝並執行。</li>
+          <li>執行附帶的自動單元測試，確認安裝正確。</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="meta-card">
+      <h2>主要數字與發現</h2>
+      <div class="prose">
+        <ul>
+          <li>授權：MIT；附 pyproject.toml、命令列介面、CITATION.cff、自動單元測試與 Colab 筆記本。</li>
+          <li>紀錄中註明：僅供學術研究與教育使用，不構成投資建議。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="meta-card">
+      <h2>假設與資料期間</h2>
+      <div class="prose">
+        <ul>
+          <li>軟體紀錄，版本 1.0.0，發布日 2026-12-25。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="meta-card">
+      <h2>出處與引用</h2>
+      <dl class="meta-grid">
+        <dt>研究標題</dt><dd>tw-etf-backtest-audit-lab: Open-Source Python Toolkit for Taiwan ETF Backtest 10-Point Auditing, Unadjusted Split Repair, rf-Adjusted Sharpe Diagnostics, and 54C Dividend Tax / 2nd-Gen NHI Modeling</dd>
+        <dt>作者</dt><dd>複利行動家 陳證安（Chen, Cheng-An）</dd>
+        <dt>發布日期</dt><dd>2026-12-25</dd>
+        <dt>DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25642248">10.5281/zenodo.25642248</a></dd>
+        <dt>概念 DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25642247">10.5281/zenodo.25642247</a></dd>
+      </dl>
+      <p class="tag">APA</p>
+      <pre class="prose">Chen, Cheng-An (2026). tw-etf-backtest-audit-lab: Open-Source Python Toolkit for Taiwan ETF Backtest 10-Point Auditing, Unadjusted Split Repair, rf-Adjusted Sharpe Diagnostics, and 54C Dividend Tax / 2nd-Gen NHI Modeling. Zenodo. https://doi.org/10.5281/zenodo.25642248</pre>
+      <p class="prose">本頁數字逐項取自上述 Zenodo 紀錄的摘要；完整方法與表格以 Zenodo 紀錄為準。</p>
+    </section>
+    <p class="disclaimer">本頁整理已公開研究的歷史回測或模擬結果，僅供研究與教育參考，不構成投資、保險或稅務建議。歷史結果不代表未來表現。</p>
+  </main>
+  <footer class="site-foot"><div class="wrap">
+    <div>
+      <h2>有合作想法，歡迎來聊聊</h2>
+      <p style="margin:0 0 14px;color:#c9d0d4">演講、教學、研究與內容合作，請來信。</p>
+      <a class="mail" href="mailto:gogobrian888@gmail.com">gogobrian888@gmail.com</a>
+      <div class="sign" style="color:#e9e1d0;margin-top:26px">複利行動家 陳證安</div>
+    </div>
+    <div class="links">
+      <a href="https://vocus.cc/user/69d24dc5fd89780001a0ad01">方格子《AI 複利進行曲》</a>
+      <a href="https://www.youtube.com/@%E4%B8%80%E8%B5%B7%E5%BD%88%E5%90%89%E4%BB%96">YouTube《一起彈吉他》</a>
+      <a href="https://orcid.org/0009-0001-7776-8742">ORCID</a>
+      <a href="https://github.com/gogobrian888">GitHub</a>
+      <a href="/about/">關於我</a>
+      <a href="/automation/">自動化中心</a>
+    </div>
+    <div class="fine"><span>本站理財相關內容僅供教育與自我檢視參考，不構成投資、保險或稅務建議。</span><span>© 2026 複利行動家 陳證安 <span hidden aria-hidden="true" style="display:none">｜ <a href="/sitemap.xml">sitemap.xml</a> ｜ <a href="/llms.txt">llms.txt</a> ｜ <a href="/llms-full.txt">llms-full.txt</a></span></span></div>
+  </div></footer>
+  <script src="/assets/site.js"></script>
+  <script src="/assets/redesign.js"></script>
+</body>
+</html>

@@ -21,6 +21,8 @@ const SAME_AS = [
   "https://www.youtube.com/channel/UCKvm72S9CI06MGEZ1_70n7g",
   "https://sites.google.com/view/gogobrian888",
   "https://github.com/gogobrian888",
+  "https://www.youtube.com/@%E4%B8%80%E8%B5%B7%E5%BD%88%E5%90%89%E4%BB%96",
+  "https://zenodo.org/search?q=creators.orcid%3A0009-0001-7776-8742",
 ];
 
 const TOOLS = {
