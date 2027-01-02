@@ -31,6 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="stylesheet" href="/assets/email-gate.css" />
   <!-- GEO-TOOL-JSONLD:START -->
   <script type="application/ld+json">
 {
@@ -184,10 +185,17 @@
             <div class="metric"><span class="k">預計達標年期</span><span class="v" id="out-years">—</span></div>
             <div class="metric"><span class="k">達標後每月可支領</span><span class="v" id="out-withdraw">—</span></div>
           </div>
+          <p class="plain-out eg-teaser">上面四個數字是摘要結果。完整的白話說明、資產軌跡圖與四種路徑對照，填 email 後免費解鎖。</p>
+        </section>
+
+        <div data-email-gate data-tool="FIRE 財務自由計算機" data-lead="上面四個數字是摘要結果。填寫 email 並勾選同意，就能看到完整的白話說明、資產軌跡圖與四種路徑對照。"></div>
+
+        <section class="tool-block" data-gate-locked>
+          <h2>白話說明</h2>
           <p class="plain-out" id="plain-summary"></p>
         </section>
 
-        <section class="tool-block">
+        <section class="tool-block" data-gate-locked>
           <h2>資產軌跡對照目標</h2>
           <div class="chart-box">
             <svg id="fire-chart" viewBox="0 0 640 280" role="img" aria-label="資產累積軌跡與財務自由目標對照圖"></svg>
@@ -195,7 +203,7 @@
           <p class="assume">曲線依目前資產、每月儲蓄與年化報酬假設逐年推估；水平線為標準 FIRE 目標。未計入通膨、稅負與市場大幅回檔。</p>
         </section>
 
-        <section class="tool-block">
+        <section class="tool-block" data-gate-locked>
           <h2>四種路徑對照</h2>
           <div style="overflow-x:auto">
             <table class="compare-table">
@@ -411,5 +419,6 @@
     })();
   </script>
   <script src="/assets/redesign.js"></script>
+  <script src="/assets/email-gate.js" defer></script>
 </body>
 </html>

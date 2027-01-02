@@ -1,0 +1,74 @@
+/* email-gate.css — 官網工具「填 email 解鎖完整結果」樣式（email-gate-20270102） */
+html.eg-locked [data-gate-locked] { display: none !important; }
+
+.eg-card {
+  background: var(--card, #fff);
+  border: 1px solid var(--border, #e7e2d8);
+  border-top: 4px solid var(--teal, #0f766e);
+  border-radius: 18px;
+  box-shadow: var(--shadow, 0 10px 30px rgba(28, 25, 23, 0.05));
+  padding: 22px;
+}
+.eg-card .eg-kicker {
+  margin: 0 0 4px;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  font-weight: 700;
+  color: var(--gold, #b45309);
+}
+.eg-card h2 { margin: 0 0 8px; font-size: 1.28rem; font-family: var(--serif, serif); }
+.eg-lead { margin: 0 0 14px; color: var(--muted, #57534e); font-size: 0.95rem; line-height: 1.7; }
+.eg-form { display: grid; gap: 10px; }
+.eg-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: end; }
+.eg-label { grid-column: 1 / -1; font-size: 0.92rem; color: var(--sea, #1f4e5f); font-weight: 700; margin-bottom: -4px; }
+.eg-input {
+  width: 100%;
+  border: 1px solid var(--border, #e7e2d8);
+  background: #fffdf8;
+  border-radius: 12px;
+  padding: 11px 12px;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink, #1c1917);
+}
+.eg-input[aria-invalid="true"] { border-color: #b91c1c; }
+.eg-btn {
+  border: 1px solid var(--teal, #0f766e);
+  background: var(--teal, #0f766e);
+  color: #fff;
+  border-radius: 12px;
+  padding: 11px 18px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.eg-btn:disabled { opacity: 0.6; cursor: progress; }
+.eg-consent { display: flex; gap: 8px; align-items: flex-start; font-size: 0.92rem; line-height: 1.6; cursor: pointer; }
+.eg-consent input { margin-top: 6px; width: 18px; height: 18px; flex: 0 0 18px; accent-color: var(--teal, #0f766e); }
+.eg-msg { margin: 0; min-height: 1.4em; color: #b91c1c; font-size: 0.9rem; }
+.eg-msg:empty { display: none; }
+.eg-notice { margin-top: 6px; font-size: 0.86rem; color: var(--muted, #57534e); line-height: 1.7; }
+.eg-notice summary { cursor: pointer; color: var(--sea, #1f4e5f); font-weight: 700; }
+.eg-notice ul { margin: 8px 0 0; padding-left: 1.2em; }
+.eg-notice li { margin: 2px 0; }
+.eg-foot { margin: 8px 0 0; font-size: 0.82rem; color: var(--muted, #57534e); }
+.eg-unlocked {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+@media (max-width: 560px) {
+  .eg-card { padding: 18px 16px; }
+  .eg-row { grid-template-columns: 1fr; }
+  .eg-btn { width: 100%; }
+}
+
+/* 摘要下方的提示：只在鎖住時顯示 */
+.eg-teaser { margin-top: 14px; }
+html:not(.eg-locked) .eg-teaser { display: none; }
