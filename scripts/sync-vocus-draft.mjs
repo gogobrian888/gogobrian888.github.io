@@ -152,6 +152,7 @@ ${JSON.stringify(jsonLd, null, 2)}
         <a href="/articles/" aria-current="page">專欄文章</a>
         <a href="/papers/">研究發表</a>
         <a href="/about/">關於我</a>
+        <a href="/platforms/">我的所有平台</a>
         <a href="/contact/">合作邀約</a>
       </nav>
     </div>
@@ -182,9 +183,10 @@ ${paras || `        <p>${escapeHtml(desc)}</p>`}
 
   <footer class="site-footer">
     <div class="site-footer-inner footer-clean">
-      <div>© 2026 複利行動家 陳證安</div>
+      <div>© 2027 複利行動家 陳證安</div>
       <div class="footer-links">
         <a href="/about/">關於我</a>
+        <a href="/platforms/">我的所有平台</a>
         <a href="/contact/">合作邀約</a>
         <a href="https://orcid.org/0009-0001-7776-8742" target="_blank" rel="noopener">ORCID</a>
       </div>

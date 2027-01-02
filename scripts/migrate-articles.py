@@ -522,7 +522,7 @@ def inject(raw: str, page: dict) -> str:
     footer = """
   <footer class="site-footer">
     <div class="site-footer-inner">
-      <div>© 2026 複利行動家 陳證安 ｜ <a href="/about/">關於我</a> ・ 原文遷自 GO GO BRIAN Google Sites</div>
+      <div>© 2027 複利行動家 陳證安 ｜ <a href="/about/">關於我</a> ・ 原文遷自 GO GO BRIAN Google Sites</div>
     </div>
   </footer>
 """
@@ -665,7 +665,7 @@ def write_index(cards: list[dict], external: list[dict]) -> None:
 
   <footer class="site-footer">
     <div class="site-footer-inner">
-      <div>© 2026 複利行動家 陳證安 <span hidden aria-hidden="true" style="display:none"><a href="/sitemap.xml">sitemap.xml</a></span></div>
+      <div>© 2027 複利行動家 陳證安 <span hidden aria-hidden="true" style="display:none"><a href="/sitemap.xml">sitemap.xml</a></span></div>
     </div>
   </footer>
   <script src="/assets/site.js"></script>

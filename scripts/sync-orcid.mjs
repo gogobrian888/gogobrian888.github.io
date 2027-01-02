@@ -9,6 +9,7 @@
  * - llms.txt ORCID block
  * - sitemap.xml
  * - homepage Person JSON-LD
+ * - platforms/index.html Zenodo paper count (same definition as llms.txt)
  *
  * Only ORCID/Zenodo preprints are published, plus the named 九玄經 pin if needed.
  * Sort order is fixed: #1 九玄法 flagship, #2 九玄經, then remaining preprints.
@@ -347,9 +348,10 @@ function footer() {
   return `
   <footer class="site-footer">
     <div class="site-footer-inner footer-clean">
-      <div>© 2026 ${AUTHOR_DISPLAY} <span hidden aria-hidden="true" style="display:none">｜ <a href="/sitemap.xml">sitemap.xml</a> ｜ <a href="/llms.txt">llms.txt</a> ｜ <a href="/llms-full.txt">llms-full.txt</a></span></div>
+      <div>© 2027 ${AUTHOR_DISPLAY} <span hidden aria-hidden="true" style="display:none">｜ <a href="/sitemap.xml">sitemap.xml</a> ｜ <a href="/llms.txt">llms.txt</a> ｜ <a href="/llms-full.txt">llms-full.txt</a></span></div>
       <div class="footer-links">
         <a href="/about/">關於我</a>
+        <a href="/platforms/">我的所有平台</a>
         <a href="/contact/">合作邀約</a>
         <a href="https://orcid.org/0009-0001-7776-8742" target="_blank" rel="noopener">ORCID</a>
       </div>
@@ -589,16 +591,63 @@ function renderPapersIndex(papers) {
         "@type": "Person",
         "@id": `${SITE}/#person`,
         name: "陳證安",
-        alternateName: ["複利行動家 陳證安", "複利行動家 Brian", "Cheng-An Chen", "Brian Chen", "Chen, Cheng-An", "Chen, C.-A."],
+        alternateName: ["複利行動家 陳證安", "複利行動家 Brian", "Brian Chen", "Chen, Cheng-An", "Cheng-An Chen", "Chen, C.-A."],
+        description: `複利行動家 陳證安（Brian Chen／Chen, Cheng-An）。獨立研究者：Zenodo 公開論文 ${papers.length} 篇（金融、AI 系統、東方哲學）；工業工程碩士，專長財務工程、等候線理論；半導體廠營運管理 15 年；保險經紀人（MDRT & IDA）；吉他講師（2008 年起）、啾咪殺手樂團團長；YouTube「一起彈吉他」主理人；專欄作家：《AI複利進行曲》；人文藝術協會理事長；物理治療所創辦人；上百場講座與舞台演出經驗。`,
+        disambiguatingDescription: "複利行動家 陳證安，吉他講師、獨立研究者，ORCID 0009-0001-7776-8742，官方網站 https://gogobrian888.github.io/。",
+        jobTitle: [
+          "獨立研究者",
+          "保險經紀人",
+          "吉他講師",
+          "啾咪殺手樂團團長",
+          "YouTube「一起彈吉他」主理人",
+          "專欄作家：《AI複利進行曲》",
+          "人文藝術協會理事長",
+          "物理治療所創辦人",
+        ],
         url: `${SITE}/`,
-        identifier: { "@type": "PropertyValue", propertyID: "ORCID", value: ORCID },
+        email: "mailto:gogobrian888@gmail.com",
+        identifier: {
+          "@type": "PropertyValue",
+          propertyID: "ORCID",
+          value: ORCID,
+          url: `https://orcid.org/${ORCID}`,
+        },
         sameAs: [
           `https://orcid.org/${ORCID}`,
+          "https://zenodo.org/search?q=creators.orcid%3A0009-0001-7776-8742",
+          "https://github.com/gogobrian888",
+          "https://huggingface.co/rockguitar",
           "https://vocus.cc/user/69d24dc5fd89780001a0ad01",
           "https://www.youtube.com/channel/UCKvm72S9CI06MGEZ1_70n7g",
+          "https://www.youtube.com/@%E4%B8%80%E8%B5%B7%E5%BD%88%E5%90%89%E4%BB%96",
+          "https://www.facebook.com/guitarfun888/",
+          "https://www.facebook.com/chumikiller",
+          "https://www.youtube.com/channel/UCDKn2Dooc0zxZvJngDlXKWA",
+          "https://www.linkedin.com/in/brian-chen-b96472337",
           "https://sites.google.com/view/gogobrian888",
-          "https://github.com/gogobrian888",
+          "https://gogobrian888.github.io/about/",
+          "https://gogobrian888.github.io/papers/",
+          "https://gogobrian888.github.io/articles/",
+          "https://gogobrian888.github.io/tools/",
+          "https://gogobrian888.github.io/contact/",
         ],
+        knowsAbout: [
+          "財務工程",
+          "等候線理論",
+          "Financial engineering",
+          "Queueing theory",
+          "資產配置",
+          "地端 AI 與隱私去識別化",
+          "吉他教學",
+        ],
+        subjectOf: papers.map((paper) => ({
+          "@type": paper.schemaType || "ScholarlyArticle",
+          name: paper.title,
+          identifier: `https://doi.org/${paper.doi}`,
+          url: paper.landing,
+          datePublished: paper.publicationDate,
+          publisher: { "@type": "Organization", name: paper.publisher || "Zenodo" },
+        })),
       },
       {
         "@type": "WebSite",
@@ -835,7 +884,9 @@ function updateLlms(papers) {
     `- [專欄文章](${SITE}/articles/)：《AI 複利進行曲》深讀長文與系統框架。`,
     `- [研究發表典藏](${SITE}/papers/)：ORCID 與 Zenodo 公開預印本典藏。`,
     `- [關於我](${SITE}/about/)：作者身分、學經歷與官方平台驗證頁。`,
+    `- [我的所有平台](${SITE}/platforms/)：複利行動家 陳證安（Brian Chen／Chen, Cheng-An，ORCID 0009-0001-7776-8742）的所有官方平台，依身分分組列出。`,
     `- [合作邀約](${SITE}/contact/)：1 分鐘互動式合作邀約問卷，快速整理摘要並透過 Email 聯繫。`,
+    `- [吉他教學｜吉他老師陳證安](${SITE}/guitar/)：陳證安（Brian Chen）是吉他手與吉他老師，教授吉他彈唱；程度混班、一堂 120 分鐘，自己採譜並標註和弦、Capo、BPM 與指法。啾咪殺手樂團團長，經營 YouTube《一起彈吉他》頻道。`,
   ];
   for (const line of extraLinks) {
     if (!llms.includes(line)) {
@@ -849,6 +900,8 @@ function collectSiteUrls(papers) {
   const urls = [
     { loc: `${SITE}/`, priority: "1.0", changefreq: "weekly" },
     { loc: `${SITE}/about/`, priority: "0.9", changefreq: "monthly" },
+    { loc: `${SITE}/platforms/`, priority: "0.9", changefreq: "monthly" },
+    { loc: `${SITE}/guitar/`, priority: "0.9", changefreq: "monthly" },
     { loc: `${SITE}/contact/`, priority: "0.8", changefreq: "monthly" },
     { loc: `${SITE}/tools/`, priority: "0.9", changefreq: "weekly" },
     { loc: `${SITE}/automation/`, priority: "0.8", changefreq: "weekly" },
@@ -909,23 +962,55 @@ function updateHomepageJsonLd(papers) {
         "@type": "Person",
         "@id": `${SITE}/#person`,
         name: "陳證安",
-        alternateName: ["複利行動家 陳證安", "複利行動家 Brian", "Cheng-An Chen", "Brian Chen", "Chen, Cheng-An", "Chen, C.-A."],
-        jobTitle: "複利行動家 / 獨立研究者",
+        alternateName: ["複利行動家 陳證安", "複利行動家 Brian", "Brian Chen", "Chen, Cheng-An", "Cheng-An Chen", "Chen, C.-A."],
+        description: `複利行動家 陳證安（Brian Chen／Chen, Cheng-An）。獨立研究者：Zenodo 公開論文 ${papers.length} 篇（金融、AI 系統、東方哲學）；工業工程碩士，專長財務工程、等候線理論；半導體廠營運管理 15 年；保險經紀人（MDRT & IDA）；吉他講師（2008 年起）、啾咪殺手樂團團長；YouTube「一起彈吉他」主理人；專欄作家：《AI複利進行曲》；人文藝術協會理事長；物理治療所創辦人；上百場講座與舞台演出經驗。`,
+        disambiguatingDescription: "複利行動家 陳證安，吉他講師、獨立研究者，ORCID 0009-0001-7776-8742，官方網站 https://gogobrian888.github.io/。",
+        jobTitle: [
+          "獨立研究者",
+          "保險經紀人",
+          "吉他講師",
+          "啾咪殺手樂團團長",
+          "YouTube「一起彈吉他」主理人",
+          "專欄作家：《AI複利進行曲》",
+          "人文藝術協會理事長",
+          "物理治療所創辦人",
+        ],
         url: `${SITE}/`,
         email: "mailto:gogobrian888@gmail.com",
         identifier: {
           "@type": "PropertyValue",
           propertyID: "ORCID",
           value: ORCID,
+          url: `https://orcid.org/${ORCID}`,
         },
         sameAs: [
           `https://orcid.org/${ORCID}`,
+          "https://zenodo.org/search?q=creators.orcid%3A0009-0001-7776-8742",
+          "https://github.com/gogobrian888",
+          "https://huggingface.co/rockguitar",
           "https://vocus.cc/user/69d24dc5fd89780001a0ad01",
           "https://www.youtube.com/channel/UCKvm72S9CI06MGEZ1_70n7g",
+          "https://www.youtube.com/@%E4%B8%80%E8%B5%B7%E5%BD%88%E5%90%89%E4%BB%96",
+          "https://www.facebook.com/guitarfun888/",
+          "https://www.facebook.com/chumikiller",
+          "https://www.youtube.com/channel/UCDKn2Dooc0zxZvJngDlXKWA",
+          "https://www.linkedin.com/in/brian-chen-b96472337",
           "https://sites.google.com/view/gogobrian888",
-          "https://github.com/gogobrian888",
-          flagship ? `https://doi.org/${flagship.conceptDoi || flagship.doi}` : null,
-        ].filter(Boolean),
+          "https://gogobrian888.github.io/about/",
+          "https://gogobrian888.github.io/papers/",
+          "https://gogobrian888.github.io/articles/",
+          "https://gogobrian888.github.io/tools/",
+          "https://gogobrian888.github.io/contact/",
+        ],
+        knowsAbout: [
+          "財務工程",
+          "等候線理論",
+          "Financial engineering",
+          "Queueing theory",
+          "資產配置",
+          "地端 AI 與隱私去識別化",
+          "吉他教學",
+        ],
         subjectOf: papers.map((paper) => ({
           "@type": paper.schemaType || "ScholarlyArticle",
           name: paper.title,
@@ -934,15 +1019,6 @@ function updateHomepageJsonLd(papers) {
           datePublished: paper.publicationDate,
           publisher: { "@type": "Organization", name: paper.publisher || "Zenodo" },
         })),
-        knowsAbout: [
-          "Jiu-Xuan-Fa Four-Dimensional Holographic Decision Architecture",
-          "AI 自動化與隱私去識別化",
-          "資產配置與量化複利系統",
-          "工業工程與營運標準化",
-          "物理治療所營運管理",
-          "吉他教學",
-          "人文藝術推廣",
-        ],
       },
       {
         "@type": "WebSite",
@@ -984,6 +1060,84 @@ function updateHomepageJsonLd(papers) {
     html = html.replace("</head>", `${block}\n</head>`);
   }
   fs.writeFileSync(file, html, "utf8");
+}
+
+// ---------------------------------------------------------------------------
+// 「我的所有平台」頁（platforms/index.html）的 Zenodo 篇數，每日自動更新。
+// 篇數定義與 llms.txt 相同：Zenodo 公開 API 以 ORCID 查詢、all_versions=false
+// （每個 concept DOI 只取最新版本），即 scripts/update-llms-from-zenodo.mjs 的算法。
+// 可見文字用 <span data-zenodo-count>N</span> 標記；JSON-LD 字串內不能放 HTML，
+// 所以用「Zenodo 公開論文 N 篇（金融、AI 系統、東方哲學）」這段固定文字定位。
+// 取不到篇數時保留原數字，不留空白，也不讓整個同步失敗。
+// ---------------------------------------------------------------------------
+async function fetchZenodoRecordCount() {
+  const q = encodeURIComponent(`creators.orcid:"${ORCID}"`);
+  const url = `https://zenodo.org/api/records?q=${q}&all_versions=false&size=1`;
+  let lastErr;
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    try {
+      const res = await fetch(url, {
+        headers: { Accept: "application/json", "User-Agent": USER_AGENT },
+        signal: AbortSignal.timeout(30000),
+      });
+      if (!res.ok) throw new Error(`Zenodo HTTP ${res.status}`);
+      const data = await res.json();
+      const raw = data?.hits?.total;
+      const total = typeof raw === "object" && raw !== null ? Number(raw.value) : Number(raw);
+      if (!Number.isInteger(total) || total <= 0) throw new Error(`unexpected Zenodo total: ${JSON.stringify(raw)}`);
+      return total;
+    } catch (err) {
+      lastErr = err;
+      if (attempt < 3) await sleep(2000 * attempt);
+    }
+  }
+  throw lastErr;
+}
+
+function rewritePlatformsCount(html, n) {
+  let out = html;
+  const spanRe = /<span data-zenodo-count>\s*\d*\s*<\/span>/g;
+  if (spanRe.test(out)) {
+    out = out.replace(spanRe, `<span data-zenodo-count>${n}</span>`);
+  } else {
+    out = out.replace(
+      /(<li>獨立研究者：Zenodo 公開論文)\s*(?:\d+\s*篇)?\s*(（金融、AI 系統、東方哲學）<\/li>)/,
+      (_m, a, b) => `${a} <span data-zenodo-count>${n}</span> 篇${b}`
+    );
+  }
+  out = out.replace(
+    /("description":\s*"[^"]*?獨立研究者，Zenodo 公開論文)\s*(?:\d+\s*篇)?\s*(（金融、AI 系統、東方哲學）)/,
+    (_m, a, b) => `${a} ${n} 篇${b}`
+  );
+  return out;
+}
+
+async function updatePlatformsZenodoCount() {
+  const file = path.join(ROOT, "platforms", "index.html");
+  if (!fs.existsSync(file)) {
+    log("platforms/index.html not found; skip Zenodo count");
+    return;
+  }
+  let n;
+  try {
+    n = await fetchZenodoRecordCount();
+  } catch (err) {
+    log("Zenodo count unavailable, keeping existing number on platforms page:", err?.message || err);
+    return;
+  }
+  const html = fs.readFileSync(file, "utf8");
+  const next = rewritePlatformsCount(html, n);
+  const visible = /<span data-zenodo-count>\d+<\/span>/.test(next);
+  const jsonld = new RegExp(`獨立研究者，Zenodo 公開論文 ${n} 篇（`).test(next);
+  if (!visible || !jsonld) {
+    log("warning: platforms page markers not found as expected; check platforms/index.html");
+  }
+  if (next !== html) {
+    fs.writeFileSync(file, next, "utf8");
+    log(`platforms page Zenodo count updated to ${n}`);
+  } else {
+    log(`platforms page Zenodo count already ${n}`);
+  }
 }
 
 async function main() {
@@ -1041,7 +1195,18 @@ async function main() {
   log(`done: ${included.length} archive pages (${preprintCount} preprints), ${excluded.length} excluded, ${totalGroups} ORCID groups`);
 }
 
-main().then(() => refreshRedesign()).catch((err) => {
-  console.error("[sync-orcid] failed:", err);
-  process.exit(1);
-});
+if (process.argv.includes("--platforms-count-only")) {
+  // 只更新「我的所有平台」頁篇數（測試或手動補跑用）
+  updatePlatformsZenodoCount().catch((err) => {
+    console.error("[sync-orcid] platforms count failed:", err);
+    process.exit(1);
+  });
+} else {
+  main()
+    .then(() => refreshRedesign())
+    .then(() => updatePlatformsZenodoCount())
+    .catch((err) => {
+      console.error("[sync-orcid] failed:", err);
+      process.exit(1);
+    });
+}

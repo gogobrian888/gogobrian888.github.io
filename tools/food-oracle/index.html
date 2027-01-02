@@ -329,7 +329,7 @@
         </div>
 
         <div class="flex flex-col items-center md:items-end gap-2 shrink-0 border-t md:border-t-0 border-amber-500/30 pt-3 md:pt-0 w-full md:w-auto">
-          <div class="text-xs text-amber-200/90 font-medium">收錄範圍：中壢平鎮・青埔・台灣・楊梅・竹北＋四大商場</div>
+          <div class="text-xs text-amber-200/90 font-medium">收錄範圍：南區生活圈・青埔・市區・西南生活圈・竹北＋四大商場</div>
           <a href="#oracleStep2Anchor" class="px-4 py-2.5 rounded-xl gold-badge font-serif-tc font-black text-sm shadow-lg hover:opacity-95 transition">
             🔮 立即起卦・問天意指路 ↓
           </a>
@@ -362,10 +362,10 @@
             <label class="block text-xs font-bold text-stone-600 mb-2">📍 用餐區域或熱門百貨賣場（點擊立即鎖定範圍）</label>
             <div id="filterDistrictGroup" class="flex flex-wrap gap-1.5">
               <button onclick="setOracleFilter('district', 'ALL')" data-val="ALL" class="oracle-filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#B93829] text-white shadow-sm">✨ 百大滿貫全選 (100)</button>
-              <button onclick="setOracleFilter('district', '中壢區')" data-val="中壢區" class="oracle-filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-stone-700 border border-stone-300 hover:bg-stone-100">中壢・平鎮 (16)</button>
+              <button onclick="setOracleFilter('district', '南區生活圈')" data-val="南區生活圈" class="oracle-filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-stone-700 border border-stone-300 hover:bg-stone-100">南區生活圈 (16)</button>
               <button onclick="setOracleFilter('district', '青埔特區')" data-val="青埔特區" class="oracle-filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-stone-700 border border-stone-300 hover:bg-stone-100">🚄 青埔特區 (14)</button>
               <button onclick="setOracleFilter('district', '市區')" data-val="市區" class="oracle-filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-stone-700 border border-stone-300 hover:bg-stone-100">市區 (16)</button>
-              <button onclick="setOracleFilter('district', '楊梅區')" data-val="楊梅區" class="oracle-filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-stone-700 border border-stone-300 hover:bg-stone-100">楊梅區 (14)</button>
+              <button onclick="setOracleFilter('district', '西南生活圈')" data-val="西南生活圈" class="oracle-filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-stone-700 border border-stone-300 hover:bg-stone-100">西南生活圈 (14)</button>
               <button onclick="setOracleFilter('district', '竹北市')" data-val="竹北市" class="oracle-filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-stone-700 border border-stone-300 hover:bg-stone-100">🏙️ 竹北市・遠百高鐵 (18)</button>
               <button onclick="setOracleFilter('district', 'ALL_MALLS')" data-val="ALL_MALLS" class="oracle-filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-amber-50 text-amber-950 border border-amber-300 hover:bg-amber-100">🏬 四大賣場全選 (22)</button>
               <button onclick="setOracleFilter('district', '大江購物中心')" data-val="大江購物中心" class="oracle-filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-stone-700 border border-stone-300 hover:bg-stone-100">🛍️ 大江購物中心 (6)</button>
@@ -677,7 +677,7 @@
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
                   <span class="px-2.5 py-1 rounded-md bg-[#B93829] text-white text-xs font-black tracking-wider">👑 食神命定首選</span>
-                  <span id="resDistrictTag" class="px-2.5 py-1 rounded-md bg-stone-800 text-amber-100 text-xs font-bold">中壢區</span>
+                  <span id="resDistrictTag" class="px-2.5 py-1 rounded-md bg-stone-800 text-amber-100 text-xs font-bold">南區生活圈</span>
                   <span id="resCategoryTag" class="px-2.5 py-1 rounded-md bg-amber-100 text-amber-950 border border-amber-300 text-xs font-bold">燒肉鐵板</span>
                   <span id="resPriceTag" class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-bold">NT$800–1,000</span>
                 </div>
@@ -693,10 +693,10 @@
               <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
                 <div>
                   <h3 id="resPlaceName" class="font-serif-tc text-2xl sm:text-3xl font-black text-stone-900 leading-tight">
-                    赤富士日式無煙燒肉鍋物-中壢店
+                    赤富士日式無煙燒肉鍋物
                   </h3>
                   <p id="resPlaceAddress" class="text-sm text-stone-600 font-medium mt-1">
-                    📍 320中壢區新生路182號2樓 ｜ 📞 03-280-5152
+                    📍 320新生路182號2樓 ｜ 📞 03-280-5152
                   </p>
                 </div>
                 <div class="bg-amber-50 border border-amber-300 rounded-xl px-3.5 py-2 flex items-center gap-2 self-start sm:self-auto shrink-0">
@@ -748,7 +748,7 @@
 
               <!-- 核心行動按鈕：Google Maps 導航 + 商家社群媒體 + 查看完整資訊 -->
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-                <a id="resGoogleMapLink" href="https://www.google.com/maps/search/?api=1&query=%E8%B5%A4%E5%AF%8C%E5%A3%AB%E6%97%A5%E5%BC%8F%E7%84%A1%E7%85%99%E7%87%92%E8%82%89%E9%8D%8B%E7%89%A9-%E4%B8%AD%E5%A3%A2%E5%BA%97&query_place_id=ChIJww1EQGEjaDQRMoDEEshSjYM" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-[#1B6B58] hover:bg-[#145344] text-white font-bold text-sm sm:text-base shadow flex items-center justify-center gap-2 transition">
+                <a id="resGoogleMapLink" href="https://www.google.com/maps/search/?api=1&query=%E8%B5%A4%E5%AF%8C%E5%A3%AB%E6%97%A5%E5%BC%8F%E7%84%A1%E7%85%99%E7%87%92%E8%82%89%E9%8D%8B%E7%89%A9&query_place_id=ChIJww1EQGEjaDQRMoDEEshSjYM" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-[#1B6B58] hover:bg-[#145344] text-white font-bold text-sm sm:text-base shadow flex items-center justify-center gap-2 transition">
                   <span>📍 開啟 Google Maps 導航</span>
                 </a>
                 <a id="resSocialLink" href="https://www.facebook.com/akafuji.zl" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-[#1877F2] hover:bg-[#1460C7] text-white font-bold text-sm sm:text-base shadow flex items-center justify-center gap-2 transition">
@@ -905,7 +905,7 @@
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <h2 class="font-serif-tc text-2xl font-black text-stone-900">📖 桃竹百大名店＆四大賣場 美食全圖鑑</h2>
-            <p class="text-sm text-stone-600">完整收錄 100 間高評價實測餐廳（中壢平鎮、青埔、台灣、楊梅、竹北＋四大賣場），每間皆附 Google Maps 導航與官方社群連結</p>
+            <p class="text-sm text-stone-600">完整收錄 100 間高評價實測餐廳（南區生活圈、青埔、市區、西南生活圈、竹北＋四大賣場），每間皆附 Google Maps 導航與官方社群連結</p>
           </div>
           <div class="flex items-center gap-2">
             <button onclick="switchMainView('oracle')" class="px-4 py-2 rounded-xl vermilion-btn text-sm font-bold">
@@ -924,10 +924,10 @@
             <label for="dirDistrictFilter" class="block text-xs font-bold text-stone-600 mb-1">📍 行政區</label>
             <select id="dirDistrictFilter" onchange="renderDirectory()" class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-sm font-bold">
               <option value="ALL">全部百大名店 (100)</option>
-              <option value="中壢區">中壢・平鎮區 (16)</option>
+              <option value="南區生活圈">南區生活圈 (16)</option>
               <option value="青埔特區">🚄 青埔高鐵特區 (14)</option>
               <option value="市區">市區 (16)</option>
-              <option value="楊梅區">楊梅區 (14)</option>
+              <option value="">西南生活圈 (14)</option>
               <option value="竹北市">🏙️ 竹北市・遠百高鐵 (18)</option>
               <option value="ALL_MALLS">🏬 四大賣場全選 (22)</option>
               <option value="大江購物中心">🛍️ 大江購物中心 (6)</option>
@@ -976,7 +976,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
             <div>
               <h2 class="font-serif-tc text-2xl font-black text-stone-900">❤️ 我的美食口袋名單</h2>
-              <p class="text-sm text-stone-600">收藏想吃的台灣・中壢・楊梅店家，下次聚餐直接從口袋名單抽籤或導航！</p>
+              <p class="text-sm text-stone-600">收藏想吃的精選百大名店，下次聚餐直接從口袋名單抽籤或導航！</p>
             </div>
             <button onclick="drawFromFavorites()" class="px-4 py-2 rounded-xl vermilion-btn text-xs sm:text-sm font-bold shadow">
               🎲 從口袋名單抽一間
@@ -1006,10 +1006,10 @@
               <div>
                 <label for="custDistrict" class="block text-xs font-bold text-stone-700 mb-1">所在行政區 *</label>
                 <select id="custDistrict" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm font-bold bg-white">
-                  <option value="中壢區">中壢・平鎮區</option>
+                  <option value="南區生活圈">南區生活圈</option>
                   <option value="青埔特區">青埔高鐵特區</option>
                   <option value="市區">市區</option>
-                  <option value="楊梅區">楊梅區</option>
+                  <option value="西南生活圈">西南生活圈</option>
                   <option value="竹北市">竹北市</option>
                   <option value="大江購物中心">大江購物中心</option>
                   <option value="華泰名品城">華泰名品城 OUTLET</option>
@@ -1046,7 +1046,7 @@
 
             <div>
               <label for="custAddress" class="block text-xs font-bold text-stone-700 mb-1">地址或地標（將自動產生 Google Maps 連結）*</label>
-              <input id="custAddress" type="text" required placeholder="例如：中壢區中央西路二段..." class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm font-medium" />
+              <input id="custAddress" type="text" required placeholder="例如：中央西路二段..." class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm font-medium" />
             </div>
 
             <div>
@@ -1177,15 +1177,15 @@
   <!-- 核心互動邏輯與真實商家資料庫 -->
   <script>
     // ====================================================
-    // 1. 台灣・中壢（平鎮）・楊梅 27間真實店家資料庫
+    // 1. 南區生活圈・市區・西南生活圈 27間真實店家資料庫
     // ====================================================
     var INITIAL_PLACES = [
-      // --- 中壢區（含平鎮龍岡生活圈）10間 ---
+      // --- 南區生活圈（含龍岡生活圈）10間 ---
       {
         id: 'zl-1',
-        name: '赤富士日式無煙燒肉鍋物-中壢店',
-        district: '中壢區',
-        areaDetail: '中壢SOGO／威尼斯商圈',
+        name: '赤富士日式無煙燒肉鍋物',
+        district: '南區生活圈',
+        areaDetail: 'SOGO／威尼斯商圈',
         category: '燒肉鐵板',
         budgetTier: '犒賞大餐',
         priceRange: 'NT$800–1,000',
@@ -1195,22 +1195,22 @@
         vibes: ['雙人約會', '親友聚餐'],
         rating: 4.9,
         reviewCount: 7329,
-        address: '320中壢區新生路182號2樓',
+        address: '320新生路182號2樓',
         phone: '03-280-5152',
         hours: '週一至週五 11:30–14:30, 17:00–22:30；週六日 11:30–22:30',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E8%B5%A4%E5%AF%8C%E5%A3%AB%E6%97%A5%E5%BC%8F%E7%84%A1%E7%85%99%E7%87%92%E8%82%89%E9%8D%8B%E7%89%A9-%E4%B8%AD%E5%A3%A2%E5%BA%97&query_place_id=ChIJww1EQGEjaDQRMoDEEshSjYM',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E8%B5%A4%E5%AF%8C%E5%A3%AB%E6%97%A5%E5%BC%8F%E7%84%A1%E7%85%99%E7%87%92%E8%82%89%E9%8D%8B%E7%89%A9&query_place_id=ChIJww1EQGEjaDQRMoDEEshSjYM',
         socialUrl: 'https://www.facebook.com/akafuji.zl',
         socialType: 'Facebook 官方粉專',
         dishes: ['極選霜降牛燒肉片', '蔥鹽牛舌', '花枝與蛤蜊', '火鍋自助蔬菜吧', '啤酒暢飲'],
-        praise: '中壢超人氣火烤兩吃吃到飽！牛舌與霜降牛品質出色，服務人員態度非常親切且重視顧客感受，還設有親子友善的兒童遊戲休息室。',
+        praise: '超人氣火烤兩吃吃到飽！牛舌與霜降牛品質出色，服務人員態度非常親切且重視顧客感受，還設有親子友善的兒童遊戲休息室。',
         note: '僅收現金；用餐尖峰時段人潮眾多務必提前預約，熱門冰淇淋口味偶爾較快見底。',
-        quote: '「中壢最好吃的燒肉火鍋店，牛舌最高！服務生跟店長非常注重客人的感受，食材也很新鮮，還有小朋友玩耍的遊戲室。」'
+        quote: '「超好吃的燒肉火鍋店，牛舌最高！服務生跟店長非常注重客人的感受，食材也很新鮮，還有小朋友玩耍的遊戲室。」'
       },
       {
         id: 'zl-2',
-        name: '時辣苑 • 和牛麻辣鍋 中壢店',
-        district: '中壢區',
-        areaDetail: '中壢區公所／環北路商圈',
+        name: '時辣苑 • 和牛麻辣鍋',
+        district: '南區生活圈',
+        areaDetail: '區公所／環北路商圈',
         category: '火鍋暖湯',
         budgetTier: '犒賞大餐',
         priceRange: 'NT$1,000–1,600',
@@ -1220,10 +1220,10 @@
         vibes: ['雙人約會', '親友聚餐'],
         rating: 4.9,
         reviewCount: 5584,
-        address: '320中壢區興平里環北路210號',
+        address: '320興平里環北路210號',
         phone: '03-422-6164',
         hours: '每日 11:00–00:00（宵夜場營業至午夜）',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%99%82%E8%BE%A3%E8%8B%91%E5%92%8C%E7%89%9B%E9%BA%BB%E8%BE%A3%E9%8D%8B%E4%B8%AD%E5%A3%A2%E5%BA%97&query_place_id=ChIJeTyFXVMjaDQRsy51ICquNU0',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%99%82%E8%BE%A3%E8%8B%91%E5%92%8C%E7%89%9B%E9%BA%BB%E8%BE%A3%E9%8D%8B&query_place_id=ChIJeTyFXVMjaDQRsy51ICquNU0',
         socialUrl: 'https://www.facebook.com/profile.php?id=100081370299785',
         socialType: 'Facebook 官方粉專',
         dishes: ['日本A5和牛雪花肉片', '澳洲和牛與牛小排', '松葉蟹腳', '深海大蝦與角蝦', '手工布朗尼'],
@@ -1233,9 +1233,9 @@
       },
       {
         id: 'zl-3',
-        name: '鍋泰暖。泰式南洋火鍋-台灣中壢店',
-        district: '中壢區',
-        areaDetail: '中原商圈／中山東路',
+        name: '鍋泰暖。泰式南洋火鍋',
+        district: '南區生活圈',
+        areaDetail: '大學城商圈／中山東路',
         category: '火鍋暖湯',
         budgetTier: '日常聚餐',
         priceRange: 'NT$400–600',
@@ -1245,21 +1245,21 @@
         vibes: ['一人獨享', '雙人約會', '親友聚餐'],
         rating: 4.9,
         reviewCount: 1864,
-        address: '320中壢區普仁里中山東路一段323號',
+        address: '320普仁里中山東路一段323號',
         phone: '03-456-1105',
         hours: '週一至週五 11:30–14:30, 17:00–22:00；週六日 11:00–22:00',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E9%8D%8B%E6%B3%B0%E6%9A%96%E6%B3%B0%E5%BC%8F%E5%8D%97%E6%B4%8B%E7%81%AB%E9%8D%8B%E6%A1%83%E5%9C%92%E4%B8%AD%E5%A3%A2%E5%BA%97&query_place_id=ChIJ1fSYSgcjaDQRoUvZ_2IQl8k',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E9%8D%8B%E6%B3%B0%E6%9A%96%E6%B3%B0%E5%BC%8F%E5%8D%97%E6%B4%8B%E7%81%AB%E9%8D%8B&query_place_id=ChIJ1fSYSgcjaDQRoUvZ_2IQl8k',
         socialUrl: 'https://gotarzen.com/',
         socialType: '官方網站與菜單',
         dishes: ['泰暖冬陰功湯頭', '胡椒肉骨茶湯頭', '蔬菜與火鍋料自助吧', '打拋豬飯', '泰國明果冰淇淋'],
-        praise: '中壢極推的泰式南洋個人鍋物！冬陰功湯底濃郁道地，時蔬與配料自助吧可無限夾取，當月壽星「幾歲送幾片肉」超有誠意，且為寵物友善餐廳。',
+        praise: '極推的泰式南洋個人鍋物！冬陰功湯底濃郁道地，時蔬與配料自助吧可無限夾取，當月壽星「幾歲送幾片肉」超有誠意，且為寵物友善餐廳。',
         note: '南洋叻沙咖哩湯底口味較溫和清淡，喜愛濃郁酸辣者首推冬陰功湯頭。',
         quote: '「泰暖冬陰功的味道真的很不錯，濃郁又很有泰味，當月壽星幾歲送幾片肉很貼心，青菜有自助吧台可以夾取吃到飽，很棒！」'
       },
       {
         id: 'zl-4',
         name: '飽島滿鍋',
-        district: '中壢區',
+        district: '南區生活圈',
         areaDetail: '中美路／SOGO商圈',
         category: '火鍋暖湯',
         budgetTier: '犒賞大餐',
@@ -1270,7 +1270,7 @@
         vibes: ['一人獨享', '雙人約會', '親友聚餐'],
         rating: 4.8,
         reviewCount: 687,
-        address: '320中壢區興國里中美路二段128號1樓',
+        address: '320興國里中美路二段128號1樓',
         phone: '03-280-7375',
         hours: '週二至週五 17:30–00:00；週六日 12:00–15:00, 17:00–23:00（週一公休）',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E9%A3%BD%E5%B3%B6%E6%BA%80%E9%8D%8B&query_place_id=ChIJ_dKmQ2cjaDQR5CaPeck-q4A',
@@ -1279,13 +1279,13 @@
         dishes: ['古早味個人石頭火鍋', '秘製爆香湯底', '嚴選鮮切肉盤', '懷舊手工火鍋料'],
         praise: '結合90年代音樂卡帶、可樂玻璃罐收藏的摩登懷舊個人石頭火鍋，一個人也能輕鬆開鍋，湯頭爆香醇厚，營業至午夜12點。',
         note: '週一固定公休，平日僅營業晚間與宵夜時段，建議事先透過 inline 訂位。',
-        quote: '「很好吃，湯頭超級好喝，食材都很新鮮，新舊文化交融的復古氛圍超棒，應該是目前在中壢吃過最喜歡的石頭火鍋。」'
+        quote: '「很好吃，湯頭超級好喝，食材都很新鮮，新舊文化交融的復古氛圍超棒，應該是目前吃過最喜歡的石頭火鍋。」'
       },
       {
         id: 'zl-5',
         name: 'Punjabi Grill 旁賈彼印度料理',
-        district: '中壢區',
-        areaDetail: '中壢民生路／市區商圈',
+        district: '南區生活圈',
+        areaDetail: '民生路／市區商圈',
         category: '泰越印異國料理',
         budgetTier: '日常聚餐',
         priceRange: 'NT$400–600',
@@ -1295,7 +1295,7 @@
         vibes: ['一人獨享', '雙人約會', '親友聚餐'],
         rating: 4.8,
         reviewCount: 4221,
-        address: '320中壢區中壢里民生路105號2樓',
+        address: '320市區民生路105號2樓',
         phone: '0981-313-000',
         hours: '週一至週五 11:00–15:00, 17:00–23:00；週六日 11:00–23:00',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=Punjabi+Grill+%E6%97%81%E8%B3%88%E5%BD%BC%E5%8D%B0%E5%BA%A6%E6%96%99%E7%90%86&query_place_id=ChIJP67le_cjaDQRo8TDFPOjhcU',
@@ -1304,13 +1304,13 @@
         dishes: ['菠菜鮮蝦咖哩', '慢燉軟嫩羊肉咖哩', '現烤蒜味印度烤餅 (Naan)', '薑黃香米飯', '香料薯條'],
         praise: '被許多雙北與台灣老饕譽為北台灣最頂尖的北印度料理！濃郁道地的菠菜鮮蝦咖哩與軟嫩無腥味的羊肉咖哩，配現烤印度烤餅令人驚艷，亦有豐富蔬食選擇。',
         note: '僅收現金；餐點現點現做需耐心等候，道地香料帶有微辣感。',
-        quote: '「最喜歡菠菜鮮蝦咖哩，不怕羊味的也推薦羊肉類，又軟嫩又入味，再搭配印度烤餅真的人間美味！每次都要特地來中壢才吃得到。」'
+        quote: '「最喜歡菠菜鮮蝦咖哩，不怕羊味的也推薦羊肉類，又軟嫩又入味，再搭配印度烤餅真的人間美味！每次都要特地專程來才吃得到。」'
       },
       {
         id: 'zl-6',
         name: '紅瓦越式碳烤 Gạch Ngói',
-        district: '中壢區',
-        areaDetail: '中壢火車站前站／元化路',
+        district: '南區生活圈',
+        areaDetail: '火車站前站／元化路',
         category: '泰越印異國料理',
         budgetTier: '犒賞大餐',
         priceRange: 'NT$600–800',
@@ -1320,21 +1320,21 @@
         vibes: ['雙人約會', '親友聚餐'],
         rating: 4.7,
         reviewCount: 4545,
-        address: '320中壢區石頭里元化路2-24號',
+        address: '320石頭里元化路2-24號',
         phone: '0905-951-956',
         hours: '每日 11:00–23:00',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E7%B4%85%E7%93%A6%E8%B6%8A%E5%BC%8F%E7%A2%B3%E7%83%A4&query_place_id=ChIJFZTk4_AjaDQRynp5izDq3jE',
         socialUrl: 'https://www.gachngoibbq.com/',
         socialType: '官方網站',
         dishes: ['越式紅瓦片燒烤吃到飽', '越式生春捲與炸春捲', '紅燒牛腩配米線', '越南草莓酸奶飲', '椰香斑斕糕'],
-        praise: '全台首創越式瓦片燒烤結合火鍋吃到飽！距離中壢火車站步行即達，自助區有道地生春捲、紅燒牛腩米線、椰香斑斕糕與多款越南進口鋁箔包飲品。',
+        praise: '全台首創越式瓦片燒烤結合火鍋吃到飽！距離火車站步行即達，自助區有道地生春捲、紅燒牛腩米線、椰香斑斕糕與多款越南進口鋁箔包飲品。',
         note: '僅收現金；假日晚上人潮極多較為熱鬧，建議提前訂位。',
-        quote: '「在中壢火車站附近很方便，春捲涼拌跟炸的都很好吃，米線搭配紅燒牛腩也很讚，還有越南特色草莓酸奶與椰香斑斕糕！」'
+        quote: '「在火車站附近很方便，春捲涼拌跟炸的都很好吃，米線搭配紅燒牛腩也很讚，還有越南特色草莓酸奶與椰香斑斕糕！」'
       },
       {
         id: 'zl-7',
         name: '傣傣 泰式料理',
-        district: '中壢區',
+        district: '南區生活圈',
         areaDetail: '中山東路三段／健行與南亞周邊',
         category: '泰越印異國料理',
         budgetTier: '日常聚餐',
@@ -1345,21 +1345,21 @@
         vibes: ['一人獨享', '雙人約會', '親友聚餐'],
         rating: 4.6,
         reviewCount: 1939,
-        address: '320中壢區中堅里中山東路三段335號',
+        address: '320中堅里中山東路三段335號',
         phone: '03-456-0110',
         hours: '週一至週五 11:00–14:00, 17:00–20:30；週六日 11:00–14:30, 17:00–20:30',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%82%A3%E5%82%A3&query_place_id=ChIJ-VPqKCkjaDQR_L35bj9ysYw',
         socialUrl: 'https://www.facebook.com/%E5%82%A3%E5%82%A3-110830481556618/',
         socialType: 'Facebook 官方粉專',
         dishes: ['泰式炒河粉 (炒金邊)', '打拋葉炒肉蓋飯加蛋', '黃金虎皮燒肉飯', '月亮蝦餅', '泰式粉紅凍奶'],
-        praise: '來自泰國的老闆娘親自掌廚，環境明亮乾淨！老饕狂推全中壢最好吃的「炒金邊（泰式炒河粉）」與黃金虎皮燒肉飯，百元價位卻有餐廳級水準。',
+        praise: '來自泰國的老闆娘親自掌廚，環境明亮乾淨！老饕狂推在地最好吃的「炒金邊（泰式炒河粉）」與黃金虎皮燒肉飯，百元價位卻有餐廳級水準。',
         note: '僅收現金；個人簡餐份量適中，大食量朋友建議多點一份月亮蝦餅或涼拌青木瓜。',
-        quote: '「很少會有店家讓我覺得越吃越好吃的，最愛炒金邊，全中壢最好吃的泰式炒河粉，辣炒牛肉蓋飯、涼拌海鮮及烤豬肉都水準之上！」'
+        quote: '「很少會有店家讓我覺得越吃越好吃的，最愛炒金邊，在地最好吃的泰式炒河粉，辣炒牛肉蓋飯、涼拌海鮮及烤豬肉都水準之上！」'
       },
       {
         id: 'zl-8',
         name: '好貳咖啡 x 熊空茶作',
-        district: '中壢區',
+        district: '南區生活圈',
         areaDetail: '中正公園／元化路商圈',
         category: '早午餐＆咖啡',
         budgetTier: '日常聚餐',
@@ -1370,22 +1370,22 @@
         vibes: ['一人獨享', '雙人約會'],
         rating: 4.5,
         reviewCount: 1655,
-        address: '32043中壢區中央里元化路155號',
+        address: '32043中央里元化路155號',
         phone: '03-422-3288',
         hours: '每日 08:00–15:00（14:30最後點餐）',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%A5%BD%E8%B2%B3%E5%92%96%E5%95%A1+x+%E7%86%8A%E7%A9%BA%E8%8C%B6%E4%BD%9C&query_place_id=ChIJyegTChMjaDQRUjlFBet-86s',
         socialUrl: 'https://m.facebook.com/goodx2/',
         socialType: 'Facebook 官方粉專',
         dishes: ['銷魂椒香紅油皮蛋麵', '塔香烤肉軟蛋餅', '炙燒松露菇菇拌麵', '阿里山手採金萱厚奶'],
-        praise: '中壢中正公園旁超人氣文青早午餐！木質調裝潢溫馨好拍，將台式創意「銷魂椒香皮蛋麵」與軟Q蛋餅結合台灣精品茶飲，口味獨樹一幟。',
+        praise: '中正公園旁超人氣文青早午餐！木質調裝潢溫馨好拍，將台式創意「銷魂椒香皮蛋麵」與軟Q蛋餅結合台灣精品茶飲，口味獨樹一幟。',
         note: '僅收現金；店內空間較小巧，週末早午餐尖峰時段通常需現場候位。',
         quote: '「好貳咖啡 x 熊空茶作環境帶有文青風格與溫馨感，銷魂椒香紅油皮蛋麵與塔香烤肉蛋餅超受歡迎，搭配金萱厚奶非常順口！」'
       },
       {
         id: 'zl-9',
         name: '異域 Mortar & Pestle',
-        district: '中壢區',
-        areaDetail: '龍岡忠貞商圈（中壢平鎮交界）',
+        district: '南區生活圈',
+        areaDetail: '龍岡忠貞商圈',
         category: '泰越印異國料理',
         budgetTier: '日常聚餐',
         priceRange: 'NT$400–600',
@@ -1395,7 +1395,7 @@
         vibes: ['雙人約會', '親友聚餐'],
         rating: 4.5,
         reviewCount: 1571,
-        address: '320中壢區龍平里龍德路27號',
+        address: '320龍平里龍德路27號',
         phone: '03-466-3888',
         hours: '週四至週二 11:00–21:00（週三公休）',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E7%95%B0%E5%9F%9FMortar%26Pestle&query_place_id=ChIJm5sy8YUiaDQRY5P7B5aGiew',
@@ -1408,9 +1408,9 @@
       },
       {
         id: 'zl-10',
-        name: '阿美米干 旗艦店（平鎮忠貞商圈）',
-        district: '中壢區',
-        areaDetail: '平鎮／中壢交界・忠貞新村商圈',
+        name: '阿美米干 旗艦店（忠貞商圈）',
+        district: '南區生活圈',
+        areaDetail: '忠貞新村商圈',
         category: '在地麵食＆客家台菜',
         budgetTier: '銅板平價',
         priceRange: 'NT$100–200',
@@ -1420,14 +1420,14 @@
         vibes: ['一人獨享', '雙人約會', '親友聚餐'],
         rating: 4.3,
         reviewCount: 10150,
-        address: '324平鎮區中山路142號',
+        address: '324中山路142號',
         phone: '03-456-7399',
         hours: '每日 06:00–21:00（早午晚餐全時段營業）',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E9%98%BF%E7%BE%8E%E7%B1%B3%E5%B9%B2+%E6%97%97%E8%89%A6%E5%BA%97&query_place_id=ChIJN-S4QIciaDQRJ3Gex8_dr1c',
         socialUrl: 'http://www.amay.com.tw/',
         socialType: '阿美米干官方網站',
         dishes: ['招牌阿美米干（肉片+豬肝+蛋）', '碗豆粉', '雲南大薄片', '破酥包', '普洱奶茶'],
-        praise: '累積超過1萬則評論的平鎮龍岡忠貞商圈傳奇老店！每日凌晨五點現做純米米干，搭配溫體黑豬大骨濃湯、鮮嫩豬肝與自製辣油，早上6點就能開吃。',
+        praise: '累積超過1萬則評論的龍岡忠貞商圈傳奇老店！每日凌晨五點現做純米米干，搭配溫體黑豬大骨濃湯、鮮嫩豬肝與自製辣油，早上6點就能開吃。',
         note: '假日人潮極多需先抽號碼牌候位；入座後須先至櫃檯排隊夾取滷味小菜並結帳。',
         quote: '「招牌米干有豬肉、豬肝和蛋，湯頭濃郁有層次，除了米干外超推薦豌豆粉、大薄片和普洱奶茶，走進店裡就像走入眷村藝文空間！」'
       },
@@ -1525,7 +1525,7 @@
         address: '330同安里同德五街67號2樓',
         phone: '0908-089-398',
         hours: '每日 11:30–21:00',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E8%A6%93%E6%99%8C+%E6%A1%83%E5%9C%92%E8%97%9D%E6%96%87%E5%BA%97&query_place_id=ChIJI-gmmH0faDQRUQJhDPRPQp0',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E8%A6%93%E6%99%8C+%E8%97%9D%E6%96%87%E5%BA%97&query_place_id=ChIJI-gmmH0faDQRUQJhDPRPQp0',
         socialUrl: 'https://instagram.com/meatup_tw',
         socialType: 'Instagram 官方帳號',
         dishes: ['軟殼蟹黑松露燉飯佐水波蛋', '辣味明太子花枝義大利麵', '招牌舒芙蕾鬆餅', '紅心皇后草莓奶昔', '松露薯條'],
@@ -1659,12 +1659,12 @@
         quote: '「台灣難得好喜歡的鐵板燒店！雙人套餐可以吃到脆皮雞腿、菲力牛排、鮭魚三種肉品，青菜、豆腐、剝皮辣椒雞湯跟甜點都超好吃！」'
       },
 
-      // --- 楊梅區 8間 ---
+      // --- 西南生活圈 8間 ---
       {
         id: 'ym-1',
         name: '参鐵燒肉吧',
-        district: '楊梅區',
-        areaDetail: '楊梅埔心商圈／萬福街',
+        district: '西南生活圈',
+        areaDetail: '埔心商圈／萬福街',
         category: '燒肉鐵板',
         budgetTier: '犒賞大餐',
         priceRange: 'NT$600–1,400',
@@ -1674,22 +1674,22 @@
         vibes: ['一人獨享', '雙人約會', '親友聚餐'],
         rating: 4.9,
         reviewCount: 1995,
-        address: '326楊梅區瑞塘里萬福街30號',
+        address: '326瑞塘里萬福街30號',
         phone: '03-431-3302',
         hours: '週二至週五 17:00–22:30；週六日 11:30–15:00, 17:00–22:30（週一公休）',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%8F%82%E9%90%B5%E7%87%92%E8%82%89%E5%90%A7&query_place_id=ChIJzQfPIxIjaDQRX5bv7Kna6NQ',
         socialUrl: 'https://www.facebook.com/profile.php?id=61572171485224',
         socialType: 'Facebook 官方粉專',
         dishes: ['極品和牛小排', '海味鮮鮑魚', '蔥花牛肉碎拌飯', '特調冬瓜檸檬茶'],
-        praise: '楊梅埔心近2千則評論、4.9顆星的高質感日式燒肉吧！「一個人吃剛剛好，一群人吃好熱鬧」，肉質嚴選、米飯香Q，日式氛圍極佳。',
+        praise: '埔心近2千則評論、4.9顆星的高質感日式燒肉吧！「一個人吃剛剛好，一群人吃好熱鬧」，肉質嚴選、米飯香Q，日式氛圍極佳。',
         note: '走精緻單點與套餐路線，份量偏巧緻，大食量者建議加點主食飯類。',
-        quote: '「楊梅埔心難得的燒肉店，服務好、肉質佳，環境是濃厚的日式風格，非常適合三五好友或夫妻約會吃喝聚餐！」'
+        quote: '「埔心難得的燒肉店，服務好、肉質佳，環境是濃厚的日式風格，非常適合三五好友或夫妻約會吃喝聚餐！」'
       },
       {
         id: 'ym-2',
         name: '麥売 珈琲・洋食・菓子',
-        district: '楊梅區',
-        areaDetail: '楊梅火車站商圈／新成路',
+        district: '西南生活圈',
+        areaDetail: '火車站商圈／新成路',
         category: '早午餐＆咖啡',
         budgetTier: '日常聚餐',
         priceRange: 'NT$200–400',
@@ -1699,22 +1699,22 @@
         vibes: ['一人獨享', '雙人約會', '親友聚餐'],
         rating: 4.9,
         reviewCount: 1230,
-        address: '326楊梅區楊梅里新成路23號',
+        address: '326站前新成路23號',
         phone: '03-488-4905',
         hours: '每日 11:00–20:00（最後點餐19:30或售完）',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E9%BA%A5%E5%A3%B2%E7%8F%88%E7%90%B2%E6%B4%8B%E9%A3%9F%E8%8F%93%E5%AD%90&query_place_id=ChIJjX2I51glaDQRWnOKwTUjjeE',
         socialUrl: 'https://www.facebook.com/groups/maimaicoffee',
         socialType: 'Facebook 官方社團專頁',
         dishes: ['激辛鹽麴松阪豬義大利麵', '青醬舒肥雞義大利麵', '極・牛肉定食', '手作千層蛋糕', '自家烘焙精品手沖咖啡'],
-        praise: '楊梅站前4.9星日系咖啡洋食館，店內別有洞天設有和室包廂與半隔間座位，免收服務費且提供插座！正餐的鹽麴松阪豬義大利麵、牛肉定食與甜點千層蛋糕水準極高。',
+        praise: '站前4.9星日系咖啡洋食館，店內別有洞天設有和室包廂與半隔間座位，免收服務費且提供插座！正餐的鹽麴松阪豬義大利麵、牛肉定食與甜點千層蛋糕水準極高。',
         note: '單點飲品價格稍高（主餐加購飲品可折抵），彈性公休日會公告於 FB / IG。',
         quote: '「店內空間別有洞天，餐點完全不是隨便煮煮！激辛鹽麴豬義大利麵用的是松阪豬肉片，牛肉定食、咖哩飯與千層蛋糕都值得再訪！」'
       },
       {
         id: 'ym-3',
         name: '八方園百年三合院景觀客家餐廳',
-        district: '楊梅區',
-        areaDetail: '楊梅永寧里／校前路（揚昇高爾夫方向）',
+        district: '西南生活圈',
+        areaDetail: '永寧里／校前路（揚昇高爾夫方向）',
         category: '在地麵食＆客家台菜',
         budgetTier: '犒賞大餐',
         priceRange: 'NT$600–1,200',
@@ -1724,22 +1724,22 @@
         vibes: ['雙人約會', '親友聚餐'],
         rating: 4.8,
         reviewCount: 11159,
-        address: '326楊梅區永寧里校前路580號',
+        address: '326永寧里校前路580號',
         phone: '03-478-4735',
         hours: '週二至週五 11:00–14:00, 16:30–19:30；週六日 11:00–14:30, 16:30–19:30（週一公休）',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%85%AB%E6%96%B9%E5%9C%92%E7%99%BE%E5%B9%B4%E4%B8%89%E5%90%88%E9%99%A2%E6%99%AF%E8%A7%80%E5%AE%A2%E5%AE%B6%E9%A4%90%E5%BB%B3&query_place_id=ChIJ27u5SkA7aDQRNZ-Rs8hmPuY',
         socialUrl: 'https://www.facebook.com/bafung8',
         socialType: 'Facebook 官方粉專',
         dishes: ['招牌八方燜鴨', '客家玉米白斬雞', '傳統客家小炒', '仙草養生雞湯', '三合院精品咖啡與甜點'],
-        praise: '突破1.1萬則評論的楊梅代表性景觀名店！保存完整的百年傳統紅磚三合院，擁有大草皮、湖景與附設精品咖啡屋，無味精傳統客家菜連外國賓客都讚不絕口。',
+        praise: '突破1.1萬則評論的代表性景觀名店！保存完整的百年傳統紅磚三合院，擁有大草皮、湖景與附設精品咖啡屋，無味精傳統客家菜連外國賓客都讚不絕口。',
         note: '僅收現金，週一公休；招牌八方燜鴨與合菜建議提前電話預訂。',
-        quote: '「一家在楊梅山區的百年客家三合院餐廳，客家小炒超道地，白斬雞很香不柴，八方燜鴨入口即化，吃完還能在三合院喝精品咖啡！」'
+        quote: '「一家在山區的百年客家三合院餐廳，客家小炒超道地，白斬雞很香不柴，八方燜鴨入口即化，吃完還能在三合院喝精品咖啡！」'
       },
       {
         id: 'ym-4',
-        name: '木村堂 楊梅店',
-        district: '楊梅區',
-        areaDetail: '楊梅中山北路二段（愛買商圈周邊）',
+        name: '木村堂',
+        district: '西南生活圈',
+        areaDetail: '中山北路二段（愛買商圈周邊）',
         category: '燒肉鐵板',
         budgetTier: '犒賞大餐',
         priceRange: 'NT$800–1,200',
@@ -1749,22 +1749,22 @@
         vibes: ['一人獨享', '雙人約會', '親友聚餐'],
         rating: 4.8,
         reviewCount: 2638,
-        address: '326楊梅區三民里中山北路二段23巷2號',
+        address: '326三民里中山北路二段23巷2號',
         phone: '03-482-3136',
         hours: '週一至週五 11:30–22:30；週六日 11:00–22:30',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%9C%A8%E6%9D%91%E5%A0%82+%E6%A5%8A%E6%A2%85%E5%BA%97&query_place_id=ChIJJW6EeoMlaDQRPuwLNdepYZw',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%9C%A8%E6%9D%91%E5%A0%82&query_place_id=ChIJJW6EeoMlaDQRPuwLNdepYZw',
         socialUrl: 'https://www.facebook.com/profile.php?id=100090473407693',
         socialType: 'Facebook 官方粉專',
         dishes: ['日本和牛霜降吃到飽', '泰國蝦與大蛤蜊海鮮拼盤', '秘製蔥鹽牛丼', '哈根達斯冰淇淋無限供應'],
-        praise: '超有肉集團旗下的楊梅人氣日式燒肉吃到飽！周邊停車便利，主打日本和牛霜降、泰國蝦與哈根達斯冰淇淋無限供應，熟食的燉牛丼配蔥鹽也大受好評。',
+        praise: '超有肉集團旗下的人氣日式燒肉吃到飽！周邊停車便利，主打日本和牛霜降、泰國蝦與哈根達斯冰淇淋無限供應，熟食的燉牛丼配蔥鹽也大受好評。',
         note: '部分顧客反映炭火烤爐邊緣受熱較慢，燒烤時建議將肉片集中於爐心區域。',
         quote: '「日本和牛霜降與泰國蝦吃到飽超滿足，冰淇淋升級為哈根達斯無限供應，牛丼也燉得很夠味、蔥鹽好吃不會太鹹！」'
       },
       {
         id: 'ym-5',
         name: '珍合味麵飯館',
-        district: '楊梅區',
-        areaDetail: '楊梅中山北路一段',
+        district: '西南生活圈',
+        areaDetail: '中山北路一段',
         category: '在地麵食＆客家台菜',
         budgetTier: '銅板平價',
         priceRange: 'NT$100–200',
@@ -1774,22 +1774,22 @@
         vibes: ['一人獨享', '雙人約會', '親友聚餐'],
         rating: 4.8,
         reviewCount: 415,
-        address: '326楊梅區中山北路一段28號',
+        address: '326中山北路一段28號',
         phone: '03-485-6388',
         hours: '週一至週六 10:30–14:00, 16:30–19:30（週日公休）',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E7%8F%8D%E5%90%88%E5%91%B3%E9%BA%B5%E9%A3%AF%E9%A4%A8&query_place_id=ChIJKcQPXEo7aDQRFwEKZtOjgU4',
         socialUrl: 'https://g.page/O34856388',
         socialType: 'Google 官方商家專頁',
         dishes: ['招牌牛筋牛肉麵', '客家香蔥新埔炒粄條', '猛火鍋氣牛肉炒飯/炒麵', '瓜仔滷肉飯便當'],
-        praise: '楊梅在地深耕40年的實力派麵飯館，高達4.8顆星！老饕一致盛讚炒飯與炒麵「鍋氣十足」，牛骨牛筋慢熬的牛肉麵肉質軟嫩，店內乾淨且冷氣涼爽。',
+        praise: '在地深耕40年的實力派麵飯館，高達4.8顆星！老饕一致盛讚炒飯與炒麵「鍋氣十足」，牛骨牛筋慢熬的牛肉麵肉質軟嫩，店內乾淨且冷氣涼爽。',
         note: '僅收現金，週日固定公休。',
-        quote: '「這家可能是楊梅我吃過最頂的！炒飯跟炒麵的鍋氣很足、非常入味，牛肉麵肉很嫩湯頭濃郁，環境乾淨冷氣也夠，絕對會再訪！」'
+        quote: '「這家可能是我吃過最頂的！炒飯跟炒麵的鍋氣很足、非常入味，牛肉麵肉很嫩湯頭濃郁，環境乾淨冷氣也夠，絕對會再訪！」'
       },
       {
         id: 'ym-6',
         name: "萃99'Caffee 水美店",
-        district: '楊梅區',
-        areaDetail: '楊梅楊新路一段／水美里',
+        district: '西南生活圈',
+        areaDetail: '楊新路一段／水美里',
         category: '早午餐＆咖啡',
         budgetTier: '日常聚餐',
         priceRange: 'NT$400–600',
@@ -1799,22 +1799,22 @@
         vibes: ['一人獨享', '雙人約會', '親友聚餐'],
         rating: 4.7,
         reviewCount: 1479,
-        address: '326楊梅區楊新路一段308號',
+        address: '326楊新路一段308號',
         phone: '03-478-0267',
         hours: '每日 10:00–20:00（14:00–17:00下午茶時段不供麵飯，最後點餐18:15）',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E8%90%8399%27Caffee+%E6%B0%B4%E7%BE%8E%E5%BA%97&query_place_id=ChIJSYhMbeYlaDQRYCxxV4og5kg',
         socialUrl: 'https://inline.app/booking/-NYwGwjn1cQvKAGHl4b-:inline-live-3',
         socialType: 'inline 線上訂位與菜單',
         dishes: ['羅勒青醬燉飯', '炙燒骰子牛肉佐泰雅馬告溫沙拉', '酥炸稻草馬鈴薯絲', '黑梨莓果鬆餅', '阿法奇朵 Affogato'],
-        praise: '楊梅最美竹林綠意景觀咖啡廳，挑高書牆與極佳採光宛如精品圖書館，附設免費停車場！義大利麵與燉飯醬汁均為自家精製（非商用料理包），寵物友善。',
+        praise: '最美竹林綠意景觀咖啡廳，挑高書牆與極佳採光宛如精品圖書館，附設免費停車場！義大利麵與燉飯醬汁均為自家精製（非商用料理包），寵物友善。',
         note: '14:00–17:00 為下午茶時段（不供應麵飯正餐），晚餐最後點餐為 18:15，建議先線上訂位。',
         quote: '「不說還以為來到圖書館，有免費停車場超方便！門口以竹子打造綠意，義大利麵跟燉飯香氣精緻配料實在，非常物有所值！」'
       },
       {
         id: 'ym-7',
         name: '参好鍋物廚房',
-        district: '楊梅區',
-        areaDetail: '楊梅埔心商圈／萬福街',
+        district: '西南生活圈',
+        areaDetail: '埔心商圈／萬福街',
         category: '火鍋暖湯',
         budgetTier: '日常聚餐',
         priceRange: 'NT$400–600',
@@ -1824,22 +1824,22 @@
         vibes: ['一人獨享', '雙人約會', '親友聚餐'],
         rating: 4.6,
         reviewCount: 1212,
-        address: '326楊梅區萬福街32號',
+        address: '326萬福街32號',
         phone: '03-431-3303',
         hours: '週二至週四 11:30–15:00, 17:00–22:00；週五至日延長至22:30（週一公休）',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%8F%82%E5%A5%BD%E9%8D%8B%E7%89%A9%E5%BB%9A%E6%88%BF&query_place_id=ChIJmwZ1HbwjaDQRSCtx0If5NVY',
         socialUrl: 'https://www.facebook.com/%E5%8F%82%E5%A5%BD%E9%8D%8B%E7%89%A9%E5%BB%9A%E6%88%BF-100456038731837',
         socialType: 'Facebook 官方粉專',
         dishes: ['熟成牛五花鍋', '嚴選梅花豬肉鍋', '百鮮蔬食蕈菇鍋（素食友善）', '彩虹蕎麥麵與手工Q粄條', '現調冬瓜檸檬手搖飲'],
-        praise: '楊梅埔心高顏值網美火鍋店！桌距寬敞舒適，每份鍋物套餐直接包含炸物、火鍋、主食（必點彩虹蕎麥麵或手工Q粄條）、甜點以及媲美專賣店的手搖飲。',
+        praise: '埔心高顏值網美火鍋店！桌距寬敞舒適，每份鍋物套餐直接包含炸物、火鍋、主食（必點彩虹蕎麥麵或手工Q粄條）、甜點以及媲美專賣店的手搖飲。',
         note: '週一固定公休，假日用餐尖峰時段建議提前預約。',
         quote: '「名副其實的網美火鍋店，桌距寬敞舒適，每一份套餐都包含炸物、火鍋、甜點、彩虹蕎麥麵，還有最令人驚豔的特調手搖飲！」'
       },
       {
         id: 'ym-8',
         name: '老莊園 Laozhuang Garden',
-        district: '楊梅區',
-        areaDetail: '楊梅永寧里／老莊路景觀園區',
+        district: '西南生活圈',
+        areaDetail: '永寧里／老莊路景觀園區',
         category: '在地麵食＆客家台菜',
         budgetTier: '犒賞大餐',
         priceRange: 'NT$400–1,200',
@@ -1849,19 +1849,19 @@
         vibes: ['雙人約會', '親友聚餐'],
         rating: 4.4,
         reviewCount: 2514,
-        address: '326楊梅區永寧里老莊路400巷15號',
+        address: '326永寧里老莊路400巷15號',
         phone: '03-478-3002',
         hours: '週二至週日 11:00–14:00, 17:00–20:00（週一公休）',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E8%80%81%E8%8E%8A%E5%9C%92+Laozhuang+Garden&query_place_id=ChIJDwBGK107aDQRMUTO8rGeZDA',
         socialUrl: 'https://www.laozhuang-garden.com/',
         socialType: '老莊園官方網站',
         dishes: ['莊園仙草燉雞湯', '紹興藥膳陶板蝦', '老饕金沙豆腐', '客家悶桂筍', '薑絲炒大腸'],
-        praise: '被落羽松林與潺潺溪流環繞的楊梅生態景觀客家園區！前方有超大免費停車場與餵魚池，設有獨立包廂，非常適合帶長輩、親子家庭聚餐與散步。',
+        praise: '被落羽松林與潺潺溪流環繞的生態景觀客家園區！前方有超大免費停車場與餵魚池，設有獨立包廂，非常適合帶長輩、親子家庭聚餐與散步。',
         note: '僅收現金，週一公休；點餐建議優先選擇主廚推薦的傳統客家熱炒與仙草燉雞湯。',
         quote: '「餐廳前方有一大片落羽松免費停車場，旁邊就是溪流，環境清幽雅致，有包廂適合帶長輩或親子用餐，仙草燉雞湯與金沙豆腐必點！」'
       },
 
-      // --- 新增：青埔高鐵特區（中壢/大園交界・高鐵站/Xpark/華泰生活圈）14間 ---
+      // --- 新增：青埔高鐵特區（高鐵站/Xpark/華泰生活圈）14間 ---
       {
         id: 'qp-1',
         name: '超有肉涮涮屋-青埔店',
@@ -1876,7 +1876,7 @@
         vibes: ['一人獨享', '雙人約會', '親友聚餐'],
         rating: 4.8,
         reviewCount: 3388,
-        address: '320中壢區領航北路二段58號',
+        address: '320領航北路二段58號',
         phone: '03-287-6563',
         hours: '每日 11:30–21:00',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E8%B6%85%E6%9C%89%E8%82%89%E6%B6%AE%E6%B6%AE%E5%B1%8B-%E9%9D%92%E5%9F%94%E5%BA%97&query_place_id=ChIJH-0tDz4haDQREfAYlmnc05I',
@@ -1901,7 +1901,7 @@
         vibes: ['一人獨享', '雙人約會', '親友聚餐'],
         rating: 4.9,
         reviewCount: 2254,
-        address: '320中壢區青埔里青松街319號',
+        address: '320青埔里青松街319號',
         phone: '0958-592-252',
         hours: '週六至週三 10:00–18:00（週四、週五公休）',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%8B%BC%E9%A3%9FPuzzle+Brunch&query_place_id=ChIJLfk2grshaDQRjes9kA1VPJg',
@@ -1926,7 +1926,7 @@
         vibes: ['雙人約會', '親友聚餐'],
         rating: 4.6,
         reviewCount: 1924,
-        address: '320中壢區青埔里青溪路一段383號',
+        address: '320青埔里青溪路一段383號',
         phone: '03-287-1171',
         hours: '週一至週五 11:30–15:00, 17:00–22:00；週六日 11:30–22:00',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%80%8E%E9%BA%BB%E8%BE%A3%E9%A0%82%E7%B4%9A%E9%B4%9B%E9%B4%A6%E9%8D%8B&query_place_id=ChIJTwX_63chaDQR6Cvefa3Xue4',
@@ -1951,11 +1951,11 @@
         vibes: ['一人獨享', '雙人約會', '親友聚餐'],
         rating: 4.7,
         reviewCount: 5719,
-        address: '320中壢區青埔里高鐵站前東路一段1號',
+        address: '320青埔里高鐵站前東路一段1號',
         phone: '03-287-7395',
         hours: '每日 11:00–22:00',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%B8%AF%E9%BB%9E%E5%A4%A7%E5%B8%AB+%E6%A1%83%E5%9C%92%E9%AB%98%E9%90%B5%E5%BA%97&query_place_id=ChIJyQJESSwfaDQRO00FQT3BClo',
-        socialUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%B8%AF%E9%BB%9E%E5%A4%A7%E5%B8%AB+%E6%A1%83%E5%9C%92%E9%AB%98%E9%90%B5%E5%BA%97&query_place_id=ChIJyQJESSwfaDQRO00FQT3BClo',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%B8%AF%E9%BB%9E%E5%A4%A7%E5%B8%AB+%E9%AB%98%E9%90%B5%E5%BA%97&query_place_id=ChIJyQJESSwfaDQRO00FQT3BClo',
+        socialUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%B8%AF%E9%BB%9E%E5%A4%A7%E5%B8%AB+%E9%AB%98%E9%90%B5%E5%BA%97&query_place_id=ChIJyQJESSwfaDQRO00FQT3BClo',
         socialType: 'Google 商家專頁',
         dishes: ['鮮蝦水晶餃与蟹黃燒賣', '廣式臘味蒸飯', '特調麻辣鍋與海鮮盤', '養生銀耳湯'],
         praise: '位於高鐵站前 IKEA 青埔商場內，累積超過5,700則評論！手工現蒸鮮蝦水晶餃、燒賣與道地廣式臘味蒸飯深受家庭客喜愛，室內地下停車場極為方便。',
@@ -1964,7 +1964,7 @@
       },
       {
         id: 'qp-5',
-        name: '桃金鍋物｜中壢青埔門市',
+        name: '桃金鍋物｜青埔門市',
         district: '青埔特區',
         areaDetail: '青埔青昇路（深夜營業至凌晨1:30）',
         category: '火鍋暖湯',
@@ -1976,10 +1976,10 @@
         vibes: ['一人獨享', '雙人約會', '親友聚餐'],
         rating: 4.7,
         reviewCount: 1055,
-        address: '320中壢區青昇路310號',
+        address: '320青昇路310號',
         phone: '03-287-8936',
         hours: '每日 11:00–凌晨 01:30（全時段含宵夜場）',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%A1%83%E9%87%91%E9%8D%8B%E7%89%A9%E4%B8%AD%E5%A3%A2%E9%9D%92%E5%9F%94%E9%96%80%E5%B8%82&query_place_id=ChIJGxZk8e4haDQR88FMrDAlUp0',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%A1%83%E9%87%91%E9%8D%8B%E7%89%A9+%E9%9D%92%E5%9F%94%E9%96%80%E5%B8%82&query_place_id=ChIJGxZk8e4haDQR88FMrDAlUp0',
         socialUrl: 'https://www.facebook.com/midashotpot',
         socialType: 'Facebook 官方粉專',
         dishes: ['招牌金湯系鍋物', '嚴選油花牛肉盛合', '豐富蔬菜與火鍋配料自助吧', '多款秘製沾醬'],
@@ -2001,7 +2001,7 @@
         vibes: ['一人獨享', '雙人約會', '親友聚餐'],
         rating: 4.6,
         reviewCount: 1134,
-        address: '320中壢區青埔里青峰路一段63號',
+        address: '320青埔里青峰路一段63號',
         phone: '03-287-3626',
         hours: '週一至週五 11:00–20:30；週六日 10:30–20:30',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%97%A9%E6%96%B9%E6%B3%95+%E9%9D%92%E5%9F%94%E5%BA%97&query_place_id=ChIJs844k_ghaDQRsFMNqPOs-FA',
@@ -2026,7 +2026,7 @@
         vibes: ['雙人約會', '親友聚餐'],
         rating: 4.6,
         reviewCount: 1185,
-        address: '320中壢區青埔里青溪路一段381號',
+        address: '320青埔里青溪路一段381號',
         phone: '03-287-5665',
         hours: '每日 18:00–凌晨 01:00',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=TOBU%E9%A3%9B%E3%81%B6+%E5%B1%85%E9%85%92%E5%B1%8B&query_place_id=ChIJY-B6NCQhaDQRpE0sBt3-hpU',
@@ -2051,7 +2051,7 @@
         vibes: ['雙人約會', '親友聚餐'],
         rating: 4.7,
         reviewCount: 1099,
-        address: '320中壢區青埔里領航南路三段470號',
+        address: '320青埔里領航南路三段470號',
         phone: '03-453-1969',
         hours: '週一至週五 18:00–01:00；週六日 17:00–01:00',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E7%87%92%E7%A9%B6%E9%A3%9F%E5%AF%93+%E9%9D%92%E5%9F%94%E5%BA%97&query_place_id=ChIJB_KqI0chaDQRNp5v8h1WTvA',
@@ -2076,7 +2076,7 @@
         vibes: ['一人獨享', '雙人約會', '親友聚餐'],
         rating: 4.8,
         reviewCount: 950,
-        address: '320中壢區青埔里青峰路一段59號',
+        address: '320青埔里青峰路一段59號',
         phone: '03-287-7013',
         hours: '週三至週五 11:00–16:00, 17:30–01:30；週六日 10:00–16:00, 17:30–01:30；週一二 17:30–01:30',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%A4%9C%E6%9B%B4%E3%81%8B%E3%81%97Bar&query_place_id=ChIJpWFiEp4haDQRpNq15724mCg',
@@ -2101,10 +2101,10 @@
         vibes: ['雙人約會', '親友聚餐'],
         rating: 4.6,
         reviewCount: 920,
-        address: '320中壢區青溪里民權路四段510號',
+        address: '320青溪里民權路四段510號',
         phone: '03-427-7510',
         hours: '每日 11:30–15:00, 17:30–21:00',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E5%B3%B6%E9%A3%9F%E5%A0%82+%E6%A1%83%E5%9C%92%E9%9D%92%E5%9F%94%E5%BA%97&query_place_id=ChIJfzBRGp0haDQR3b_mIIFR_Uc',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E5%B3%B6%E9%A3%9F%E5%A0%82+%E9%9D%92%E5%9F%94%E5%BA%97&query_place_id=ChIJfzBRGp0haDQR3b_mIIFR_Uc',
         socialUrl: 'https://inline.app/booking/-MV0c8lZQgENxzULVqYS:inline-live-2?language=zh-tw',
         socialType: 'inline 線上訂位',
         dishes: ['韓式半半炸雞', '暖心韓式雞湯鍋（可加點底料粥）', '酥脆海鮮煎餅', '韓式辣炒豬肉'],
@@ -2126,11 +2126,11 @@
         vibes: ['一人獨享', '雙人約會', '親友聚餐'],
         rating: 4.5,
         reviewCount: 903,
-        address: '320中壢區青埔里高鐵站前東路一段1號 (IKEA 1樓)',
+        address: '320青埔里高鐵站前東路一段1號 (IKEA 1樓)',
         phone: '03-287-8986',
         hours: '每日 11:00–22:00',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E4%BA%8C%E6%97%AD%E9%8D%8B%E6%A1%83%E5%9C%92%E9%9D%92%E5%9F%94%E5%BA%97&query_place_id=ChIJ4xQQIgAhaDQRxiGlUAMv9dU',
-        socialUrl: 'https://www.google.com/maps/search/?api=1&query=%E4%BA%8C%E6%97%AD%E9%8D%8B%E6%A1%83%E5%9C%92%E9%9D%92%E5%9F%94%E5%BA%97&query_place_id=ChIJ4xQQIgAhaDQRxiGlUAMv9dU',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E4%BA%8C%E6%97%AD%E9%8D%8B+%E9%9D%92%E5%9F%94%E5%BA%97&query_place_id=ChIJ4xQQIgAhaDQRxiGlUAMv9dU',
+        socialUrl: 'https://www.google.com/maps/search/?api=1&query=%E4%BA%8C%E6%97%AD%E9%8D%8B+%E9%9D%92%E5%9F%94%E5%BA%97&query_place_id=ChIJ4xQQIgAhaDQRxiGlUAMv9dU',
         socialType: 'Google 商家專頁',
         dishes: ['松露起司牛奶鍋與精燉牛清湯', '現炸酥脆雞翅無限吃', '搖搖快樂薯條', '自製泰奶雪花冰與黑糖厚奶霜淇淋', '60種野菜副食自助吧'],
         praise: '鬥牛士集團於青埔 IKEA 1樓打造的高CP值個人鍋物！距離台灣高鐵站步行僅4分鐘，除豐富蔬菜火鍋料自助吧外，還有現炸雞翅、薯條與泰奶雪花冰無限供應。',
@@ -2176,7 +2176,7 @@
         vibes: ['一人獨享', '雙人約會', '親友聚餐'],
         rating: 4.7,
         reviewCount: 775,
-        address: '320中壢區青埔里高鐵站前東路一段1號1樓',
+        address: '320青埔里高鐵站前東路一段1號1樓',
         phone: '03-287-8363',
         hours: '每日 11:00–22:00',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E7%87%92%E8%82%89%E4%BE%861%E5%96%80&query_place_id=ChIJ6QODQykhaDQRDkIlDFVOIXo',
@@ -2201,7 +2201,7 @@
         vibes: ['一人獨享', '雙人約會', '親友聚餐'],
         rating: 4.6,
         reviewCount: 710,
-        address: '320中壢區青溪里文智路185號',
+        address: '320青溪里文智路185號',
         phone: '0911-165-771',
         hours: '週日至週四 17:00–00:00；週五、週六 17:00–01:00',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E4%BB%8A%E6%9C%9D%E9%85%92%E5%B1%85+%E9%9D%92%E5%9F%94&query_place_id=ChIJI6cq540haDQRZCa2LwQoXkU',
@@ -2213,12 +2213,12 @@
         quote: '「平常在台北吃過很多居酒屋，超喜歡今朝酒居的食物跟氣氛！串燒、明太子烏龍麵跟炸牛排三明治都超好吃，服務非常貼心！」'
       },
 
-      // --- 新增：中壢・平鎮區 6間（合計 16間）---
+      // --- 新增：南區生活圈 6間（合計 16間）---
       {
         id: 'zl-11',
         name: '國旗屋米干店',
-        district: '中壢區',
-        areaDetail: '龍岡忠貞新村地標（中壢平鎮交界）',
+        district: '南區生活圈',
+        areaDetail: '龍岡忠貞新村地標',
         category: '在地麵食＆客家台菜',
         budgetTier: '銅板平價',
         priceRange: 'NT$100–200',
@@ -2228,7 +2228,7 @@
         vibes: ['一人獨享', '雙人約會', '親友聚餐'],
         rating: 4.2,
         reviewCount: 6482,
-        address: '320中壢區龍平里龍平路215號',
+        address: '320龍平里龍平路215號',
         phone: '03-466-6879',
         hours: '週一至週三、週五 05:00–15:00；週六日 05:00–19:00（週四公休）',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%9C%8B%E6%97%97%E5%B1%8B%E7%B1%B3%E5%B9%B2%E5%BA%97&query_place_id=ChIJa__4ILh_DhQR3_8A4gEJ_Bw',
@@ -2242,8 +2242,8 @@
       {
         id: 'zl-12',
         name: '大象泰式美食館ช้างไทย',
-        district: '中壢區',
-        areaDetail: '中壢火車站前站／元化路',
+        district: '南區生活圈',
+        areaDetail: '火車站前站／元化路',
         category: '泰越印異國料理',
         budgetTier: '犒賞大餐',
         priceRange: 'NT$600–1,000',
@@ -2253,22 +2253,22 @@
         vibes: ['雙人約會', '親友聚餐'],
         rating: 4.3,
         reviewCount: 5719,
-        address: '320中壢區元化路2-27號',
+        address: '320元化路2-27號',
         phone: '03-425-0886',
         hours: '週一至週五 10:00–22:00；週六日 09:00–22:00',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E8%B1%A1%E6%B3%B0%E5%BC%8F%E7%BE%8E%E9%A3%9F%E9%A4%A8&query_place_id=ChIJlYBtWkgiaDQRspbQAMjFO1U',
         socialUrl: 'http://www.changthai-mookata.com/',
         socialType: '官方網站',
         dishes: ['二樓泰式傳統炭火燒烤火鍋吃到飽', '現夾流水蝦碳烤', '一樓單點泰式熱炒（打拋皮蛋/涼拌青木瓜）', '手標泰式奶茶'],
-        praise: '破5,700則評論的中壢站前道地泰式炭烤名店！一樓為單點泰式熱炒，二樓為引進泰國烤盤的泰式火烤兩吃與流水蝦吃到飽，充滿濃厚泰國街頭氛圍。',
+        praise: '破5,700則評論的站前道地泰式炭烤名店！一樓為單點泰式熱炒，二樓為引進泰國烤盤的泰式火烤兩吃與流水蝦吃到飽，充滿濃厚泰國街頭氛圍。',
         note: '僅收現金；假日東南亞移工與在地饕客眾多，建議提前預約二樓座位。',
         quote: '「一樓是單點泰式熱炒，二樓是泰式燒烤火鍋吃到飽免收一成服務費！現夾流水蝦在炭火上烤配泰式辣醬超有置身泰國的感覺。」'
       },
       {
         id: 'zl-13',
         name: '忠貞誠米干－本店',
-        district: '中壢區',
-        areaDetail: '平鎮／中壢交界・忠貞市場前龍街',
+        district: '南區生活圈',
+        areaDetail: '忠貞市場前龍街',
         category: '在地麵食＆客家台菜',
         budgetTier: '銅板平價',
         priceRange: 'NT$100–200',
@@ -2278,22 +2278,22 @@
         vibes: ['一人獨享', '雙人約會', '親友聚餐'],
         rating: 4.2,
         reviewCount: 2653,
-        address: '320中壢區龍平里前龍街38號',
+        address: '320龍平里前龍街38號',
         phone: '03-465-8818',
         hours: '週二至週五 06:00–13:30；週六日 06:00–14:00（週一公休）',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%BF%A0%E8%B2%9E%E8%AA%A0%E7%B1%B3%E5%B9%B2&query_place_id=ChIJ922kYn0iaDQRUbKR_AN0wws',
         socialUrl: 'https://www.facebook.com/%E5%BF%A0%E8%B2%9E%E8%AA%A0%E5%8E%9F%E5%BF%A0%E8%B2%9E%E5%B8%82%E5%A0%B4%E7%84%A1%E5%90%8D%E7%B1%B3%E5%B9%B2-215541561805852/',
         socialType: 'Facebook 官方粉專',
         dishes: ['招牌綜合米干（豬肝+肉片+半熟蛋包）', '豌豆粉與涼拌洋菜', '涼米干', '特製韓式泡菜'],
-        praise: '原忠貞市場內傳奇「無名米干」！在地平鎮與中壢老饕公認湯頭最醇厚濃郁的米干代表之一，米干滑Q大碗、豬肝鮮嫩，配一盤豌豆粉與洋菜超滿足。',
+        praise: '原忠貞市場內傳奇「無名米干」！在地老饕公認湯頭最醇厚濃郁的米干代表之一，米干滑Q大碗、豬肝鮮嫩，配一盤豌豆粉與洋菜超滿足。',
         note: '僅營業早午餐時段至下午1點半（週一公休），內用與外帶分兩側排隊請看準指標。',
         quote: '「原忠貞市場無名米干，招牌米干湯頭醇厚、肉蛋料多，米干順口入味份量很大，記得內用與外帶分兩邊排隊別排錯囉！」'
       },
       {
         id: 'zl-14',
         name: '暹羅鍋',
-        district: '中壢區',
-        areaDetail: '中壢火車站前站／元化路',
+        district: '南區生活圈',
+        areaDetail: '火車站前站／元化路',
         category: '泰越印異國料理',
         budgetTier: '日常聚餐',
         priceRange: 'NT$200–400',
@@ -2303,22 +2303,22 @@
         vibes: ['一人獨享', '雙人約會', '親友聚餐'],
         rating: 4.9,
         reviewCount: 1303,
-        address: '320中壢區石頭里元化路2之15號',
+        address: '320石頭里元化路2之15號',
         phone: '0916-686-548',
         hours: '週二至週五 12:00–16:00, 17:00–20:00；週六日 11:00–20:30（週一公休）',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%9A%B9%E7%BE%85%E9%8D%8B&query_place_id=ChIJq6IzfyAjaDQRKAg_57d254E',
         socialUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%9A%B9%E7%BE%85%E9%8D%8B&query_place_id=ChIJq6IzfyAjaDQRKAg_57d254E',
         socialType: 'Google 商家專頁',
         dishes: ['泰式酸辣個人/雙人火鍋', '泰式酸辣生蝦', '炙烤松阪豬', '泰式鮮蝦炒飯与炒河粉', '生菜米線'],
-        praise: '中壢高達4.9顆星、破1,300則評論的隱藏版泰式火鍋與泰菜小館！泰式生蝦、松阪豬與濃郁泰式火鍋連泰國人都大讚道地，價格親民實惠。',
+        praise: '高達4.9顆星、破1,300則評論的隱藏版泰式火鍋與泰菜小館！泰式生蝦、松阪豬與濃郁泰式火鍋連泰國人都大讚道地，價格親民實惠。',
         note: '僅收現金，週一公休；晚餐時段建議提早前往或電話確認座位。',
-        quote: '「中壢超頂的泰式料理！泰式生蝦和松阪豬超好吃，泰式火鍋湯頭也超讚，連在台泰國人都認證的家鄉味！」'
+        quote: '「超頂的泰式料理！泰式生蝦和松阪豬超好吃，泰式火鍋湯頭也超讚，連在台泰國人都認證的家鄉味！」'
       },
       {
         id: 'zl-15',
-        name: '默野森林咖啡（平鎮忠貞店）',
-        district: '中壢區',
-        areaDetail: '平鎮區中正一路（忠貞市場旁）',
+        name: '默野森林咖啡（忠貞店）',
+        district: '南區生活圈',
+        areaDetail: '中正一路（忠貞市場旁）',
         category: '早午餐＆咖啡',
         budgetTier: '日常聚餐',
         priceRange: 'NT$400–600',
@@ -2328,22 +2328,22 @@
         vibes: ['一人獨享', '雙人約會', '親友聚餐'],
         rating: 4.5,
         reviewCount: 1062,
-        address: '324028平鎮區中正里中正一路24號',
+        address: '324028中正里中正一路24號',
         phone: '03-466-5640',
         hours: '每日 10:00–18:30',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E9%BB%98%E9%87%8E%E6%A3%AE%E6%9E%97%E5%92%96%E5%95%A1&query_place_id=ChIJ4V032p8jaDQRE_qI_rS8whs',
         socialUrl: 'http://www.moyeforest.com/',
         socialType: '默野咖啡官方網站',
         dishes: ['日式熟成牛肉咖哩飯', '豐盛森林早午餐拼盤', '自家烘焙手沖精品咖啡', '招牌手工布丁與巴斯克蛋糕', '藍莓慕斯蛋糕'],
-        praise: '坐落於平鎮龍岡忠貞商圈旁的森林系唯美咖啡館！旁有2座收費停車場與機車格非常好停車，手沖咖啡、抹茶、早午餐與手工布丁水準出色，寵物友善。',
+        praise: '坐落於龍岡忠貞商圈旁的森林系唯美咖啡館！旁有2座收費停車場與機車格非常好停車，手沖咖啡、抹茶、早午餐與手工布丁水準出色，寵物友善。',
         note: '僅收現金，假日無開放訂位需現場候位；建議優先選擇室內冷氣座位區。',
-        quote: '「位於平鎮龍岡的森林系美店，旁邊有停車場超方便！早午餐系列、手沖咖啡與甜點布丁都非常棒，環境優雅放鬆。」'
+        quote: '「位於龍岡的森林系美店，旁邊有停車場超方便！早午餐系列、手沖咖啡與甜點布丁都非常棒，環境優雅放鬆。」'
       },
       {
         id: 'zl-16',
         name: '旿野曜初Café Bruch小餐館',
-        district: '中壢區',
-        areaDetail: '中壢龍岡／龍文街（社宅地下停車場旁）',
+        district: '南區生活圈',
+        areaDetail: '龍岡／龍文街（社宅地下停車場旁）',
         category: '早午餐＆咖啡',
         budgetTier: '日常聚餐',
         priceRange: 'NT$400–600',
@@ -2353,7 +2353,7 @@
         vibes: ['一人獨享', '雙人約會', '親友聚餐'],
         rating: 4.5,
         reviewCount: 779,
-        address: '320中壢區龍文街103號',
+        address: '320龍文街103號',
         phone: '03-466-5428',
         hours: '週四至週二 10:00–19:00（週三公休）',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%97%BF%E9%87%8E%E6%9B%9C%E5%88%9DCaf%C3%A9+Bruch%E5%B0%8F%E9%A4%90%E9%A4%A8&query_place_id=ChIJLbC3ahIjaDQRmoindqQfRg8',
@@ -2361,7 +2361,7 @@
         socialType: 'Instagram 官方帳號',
         dishes: ['韓國辣雞脆皮燒肉奶油麵', '法式豬排自家青醬燉飯', '燻鮭魚班尼迪克蛋與可頌拼盤', '抹茶巴斯克蛋糕', '海鹽焦糖拿鐵'],
         praise: '龍岡地區100%寵物友善的歐法早午餐小餐館，還有乖巧店犬「冰豆」坐鎮！韓國辣雞脆皮燒肉奶油麵與自家打製的青醬豬排燉飯份量十足、香氣四溢。',
-        note: '週三公休，目前未接待未滿4歲幼童；開車請停放「中壢一號社宅地下停車場」最安全便利。',
+        note: '週三公休，目前未接待未滿4歲幼童；開車請停放「社宅地下停車場」最安全便利。',
         quote: '「韓國辣雞脆皮燒肉奶油麵超順口好吃，脆皮燒肉又酥又脆！法式豬排青醬燉飯是老闆自己打的青醬，海鹽焦糖拿鐵也超香！」'
       },
 
@@ -2383,8 +2383,8 @@
         address: '330中平里壽昌街20巷21號',
         phone: '0933-854-925',
         hours: '週一至週五 11:30–14:30, 17:00–00:00；週六日 11:30–00:00',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%A5%BD%E9%A3%9F%E5%B1%8B+%E6%B0%B4%E6%9E%9C%E5%92%96%E5%93%A9%E9%A3%AF+%E6%A1%83%E5%9C%92%E4%B8%AD%E5%B9%B3%E5%BA%97&query_place_id=ChIJOfkhfkofaDQRUirMKz2acHw',
-        socialUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%A5%BD%E9%A3%9F%E5%B1%8B+%E6%B0%B4%E6%9E%9C%E5%92%96%E5%93%A9%E9%A3%AF+%E6%A1%83%E5%9C%92%E4%B8%AD%E5%B9%B3%E5%BA%97&query_place_id=ChIJOfkhfkofaDQRUirMKz2acHw',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%A5%BD%E9%A3%9F%E5%B1%8B+%E6%B0%B4%E6%9E%9C%E5%92%96%E5%93%A9%E9%A3%AF+%E4%B8%AD%E5%B9%B3%E5%BA%97&query_place_id=ChIJOfkhfkofaDQRUirMKz2acHw',
+        socialUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%A5%BD%E9%A3%9F%E5%B1%8B+%E6%B0%B4%E6%9E%9C%E5%92%96%E5%93%A9%E9%A3%AF+%E4%B8%AD%E5%B9%B3%E5%BA%97&query_place_id=ChIJOfkhfkofaDQRUirMKz2acHw',
         socialType: 'Google 商家專頁',
         dishes: ['厚切豬排與炸蝦水果咖哩飯', 'Q彈讚岐豬排烏龍麵', '生食級明太子溫泉蛋', '柴魚蘿蔔湯与香濃奶茶'],
         praise: '台灣中平商圈突破3,700則評論、4.8顆星的平價高CP值食堂！水果熬煮的日式咖哩濃郁回甘，讚岐烏龍麵極為Q彈，一路營業到午夜12點超適合晚下班族。',
@@ -2408,8 +2408,8 @@
         address: '330慈文里慈德街59號',
         phone: '03-358-6389',
         hours: '週一、三、四 11:00–14:30, 16:00–21:00；週五至日 11:00–21:00（週二公休）',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E7%BE%8E%E8%A1%93%E7%B3%BB%E7%83%A4%E6%BA%80%E5%88%86%E7%87%92%E8%82%89+%E6%A1%83%E5%9C%92%E5%BA%97&query_place_id=ChIJKyQF7tEfaDQR1p06ckAqJ1U',
-        socialUrl: 'https://www.google.com/maps/search/?api=1&query=%E7%BE%8E%E8%A1%93%E7%B3%BB%E7%83%A4%E6%BA%80%E5%88%86%E7%87%92%E8%82%89+%E6%A1%83%E5%9C%92%E5%BA%97&query_place_id=ChIJKyQF7tEfaDQR1p06ckAqJ1U',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E7%BE%8E%E8%A1%93%E7%B3%BB%E7%83%A4%E6%BA%80%E5%88%86%E7%87%92%E8%82%89&query_place_id=ChIJKyQF7tEfaDQR1p06ckAqJ1U',
+        socialUrl: 'https://www.google.com/maps/search/?api=1&query=%E7%BE%8E%E8%A1%93%E7%B3%BB%E7%83%A4%E6%BA%80%E5%88%86%E7%87%92%E8%82%89&query_place_id=ChIJKyQF7tEfaDQR1p06ckAqJ1U',
         socialType: 'Google 商家專頁',
         dishes: ['單人式A5日本鹿兒島和牛板腱燒肉', '美術系牛肉盛合', '澳洲蔥鹽牛舌與黃金松阪豬', '綜合壽司生魚片與炸豬排定食'],
         praise: '結合「烤滿分單人燒肉」與「美術系壽司」的複合式日料名店，累積逾3,500則好評！一個人想吃和牛燒肉或壽司定食都能滿足，內用汽水與冰淇淋無限供應。',
@@ -2483,7 +2483,7 @@
         address: '330同安里新埔八街36號',
         phone: '03-325-6897',
         hours: '週二至週五 17:00–23:00；週六日 11:30–15:00, 17:00–23:00（週一公休）',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%96%99%E9%9F%93%E7%94%B74%E8%99%9F%E5%BA%97+%E6%A1%83%E5%9C%92%E8%97%9D%E6%96%87%E5%BA%97&query_place_id=ChIJXWnN1SAfaDQR2gNB8NYERKs',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%96%99%E9%9F%93%E7%94%B74%E8%99%9F%E5%BA%97+%E8%97%9D%E6%96%87%E5%BA%97&query_place_id=ChIJXWnN1SAfaDQR2gNB8NYERKs',
         socialUrl: 'https://inline.app/booking/-M4Mo8Y0HRth76gEAC0B:inline-live-1/-NTQzysbmoUHpZ-VRU63',
         socialType: 'inline 線上訂位',
         dishes: ['專人代烤厚切韓式五花肉與豬頸肉', '韭菜煎餅與玉米煎餅', '韓式大醬湯与豬肉湯飯', '辣炒年糕與拌冷麵'],
@@ -2542,37 +2542,37 @@
         quote: '「松露貝塩雞豚拉麵湯頭超讚，重點是厚切叉燒在台灣拉麵裡算數一數二好吃的，不用花力氣咬就能入口即化，老闆也非常有禮貌！」'
       },
 
-      // --- 新增：楊梅區 6間（合計 14間）---
+      // --- 新增：西南生活圈 6間（合計 14間）---
       {
         id: 'ym-9',
         name: '我想想咖啡早午餐',
-        district: '楊梅區',
-        areaDetail: '楊梅後火車站／光前街',
+        district: '西南生活圈',
+        areaDetail: '後火車站／光前街',
         category: '早午餐＆咖啡',
         budgetTier: '日常聚餐',
         priceRange: 'NT$200–400',
         priceAvg: 260,
         element: '木',
-        hexagram: '【巽風書香卦】楊梅後站・大叔豐盛拼盤',
+        hexagram: '【巽風書香卦】後站・大叔豐盛拼盤',
         vibes: ['一人獨享', '雙人約會', '親友聚餐'],
         rating: 4.3,
         reviewCount: 2098,
-        address: '326楊梅區光前街46號',
+        address: '326光前街46號',
         phone: '03-485-6838',
         hours: '每日 08:00–16:00（最後點餐14:30）',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%88%91%E6%83%B3%E6%83%B3%E5%92%96%E5%95%A1%E6%97%A9%E5%8D%88%E9%A4%90&query_place_id=ChIJbwiw_cokaDQRikm05PhfJRg',
         socialUrl: 'https://store.dudooeat.com/order/store/942635e2829043839f3de3391b1f5026',
         socialType: '線上點餐與菜單頁',
         dishes: ['大叔早午餐拼盤', '我想來點義大利麵系列', '藍莓法式吐司配濃湯', '拿鐵咖啡與手作甜點'],
-        praise: '累積超過2千則評論的楊梅後火車站人氣早午餐！店門與鄰近農會皆好停車，空間寬敞提供書籍閱讀，義大利麵與法式吐司早午餐深受在地家庭喜愛。',
+        praise: '累積超過2千則評論的後火車站人氣早午餐！店門與鄰近農會皆好停車，空間寬敞提供書籍閱讀，義大利麵與法式吐司早午餐深受在地家庭喜愛。',
         note: '僅收現金，最後點餐時間為 14:30，建議點義大利麵或法式吐司系列最受好評。',
-        quote: '「交通鄰近楊梅車站且停車方便，店內寬敞舒適還有書可以看，家人光顧多次，特別推薦他們家的義大利麵與法式吐司拼盤！」'
+        quote: '「交通鄰近車站且停車方便，店內寬敞舒適還有書可以看，家人光顧多次，特別推薦他們家的義大利麵與法式吐司拼盤！」'
       },
       {
         id: 'ym-10',
         name: '首烏客家海鮮餐廳',
-        district: '楊梅區',
-        areaDetail: '楊梅火車站商圈／新成路',
+        district: '西南生活圈',
+        areaDetail: '火車站商圈／新成路',
         category: '在地麵食＆客家台菜',
         budgetTier: '日常聚餐',
         priceRange: 'NT$400–600',
@@ -2582,22 +2582,22 @@
         vibes: ['親友聚餐'],
         rating: 4.2,
         reviewCount: 1923,
-        address: '326楊梅區楊梅里新成路61號',
+        address: '326站前新成路61號',
         phone: '03-485-3158',
         hours: '週三至週一 11:00–14:00, 17:00–21:00（週二公休）',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E9%A6%96%E7%83%8F%E5%AE%A2%E5%AE%B6%E6%B5%B7%E9%AD%9A%E9%A4%90%E5%BB%B3&query_place_id=ChIJK8FVtsokaDQRnKDHlI1qaAs',
         socialUrl: 'https://www.google.com/maps/search/?api=1&query=%E9%A6%96%E7%83%8F%E5%AE%A2%E5%AE%B6%E6%B5%B7%E9%AD%9A%E9%A4%90%E5%BB%B3&query_place_id=ChIJK8FVtsokaDQRnKDHlI1qaAs',
         socialType: 'Google 商家專頁',
         dishes: ['招牌何首烏雞湯', '客家鹽水鵝肉', '手工蔬菜麵疙瘩', '金沙豆腐與酥炸豬腳', '南乳龍鬚菜'],
-        praise: '楊梅火車站附近近2千則評論的老字號客家海鮮合菜餐廳！溫補甘甜的何首烏雞湯、鮮嫩鵝肉與Q彈手工麵疙瘩讓許多外地客專程下交流道品嚐。',
+        praise: '火車站附近近2千則評論的老字號客家海鮮合菜餐廳！溫補甘甜的何首烏雞湯、鮮嫩鵝肉與Q彈手工麵疙瘩讓許多外地客專程下交流道品嚐。',
         note: '主力接待多人家庭與團體合菜聚餐（2人以下尖峰時段較難安排圓桌），建議4人以上預約前往。',
-        quote: '「專程從台北至楊梅吃客家料理，朋友介紹的鵝肉、手工麵疙瘩、金沙豆腐與何首烏雞湯真的非常道地值得推薦！」'
+        quote: '「專程從台北南下吃客家料理，朋友介紹的鵝肉、手工麵疙瘩、金沙豆腐與何首烏雞湯真的非常道地值得推薦！」'
       },
       {
         id: 'ym-11',
-        name: '山究燒肉-日式燒肉專門店（楊梅店）',
-        district: '楊梅區',
-        areaDetail: '楊梅梅高路',
+        name: '山究燒肉-日式燒肉專門店',
+        district: '西南生活圈',
+        areaDetail: '梅高路',
         category: '燒肉鐵板',
         budgetTier: '犒賞大餐',
         priceRange: 'NT$400–800',
@@ -2607,22 +2607,22 @@
         vibes: ['雙人約會', '親友聚餐'],
         rating: 4.7,
         reviewCount: 919,
-        address: '326楊梅區楊梅里梅高路86-3號',
+        address: '326站前梅高路86-3號',
         phone: '03-488-2885',
         hours: '週一、週三至週五 11:30–14:30, 17:00–23:00；週六日 11:30–15:00, 17:00–23:00（週二公休）',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E7%A9%B6%E7%87%92%E8%82%89+%E6%A5%8A%E6%A2%85%E5%BA%97&query_place_id=ChIJHXAIPwAlaDQRsYFZ0ev4bb0',
-        socialUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E7%A9%B6%E7%87%92%E8%82%89+%E6%A5%8A%E6%A2%85%E5%BA%97&query_place_id=ChIJHXAIPwAlaDQRsYFZ0ev4bb0',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E7%A9%B6%E7%87%92%E8%82%89&query_place_id=ChIJHXAIPwAlaDQRsYFZ0ev4bb0',
+        socialUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E7%A9%B6%E7%87%92%E8%82%89&query_place_id=ChIJHXAIPwAlaDQRsYFZ0ev4bb0',
         socialType: 'Google 商家專頁',
         dishes: ['頂級和牛雙拼燒肉套餐', '暖胃剝皮辣椒雞湯', '套餐滷肉飯与韓式泡菜', '自助沙拉吧與DIY棉花糖/霜淇淋', '烤日式麻糬'],
-        praise: '主打「將就的是日子，講究的是生活」的楊梅高CP值日式燒肉套餐店！不用跑中壢就能享用和牛雙拼、剝皮辣椒雞湯與自助沙拉吧，還有受小朋友喜愛的棉花糖機。',
+        praise: '主打「將就的是日子，講究的是生活」的高CP值日式燒肉套餐店！不用跑遠就能享用和牛雙拼、剝皮辣椒雞湯與自助沙拉吧，還有受小朋友喜愛的棉花糖機。',
         note: '僅收現金，週二公休；梅高路周邊汽車位較少，建議提早找車位或騎車前往。',
-        quote: '「在楊梅不用跑遠就能吃到高品質日式燒肉！和牛雙拼、剝皮辣椒雞湯跟滷肉飯都很棒，孩子們超愛自助吧的霜淇淋跟棉花糖！」'
+        quote: '「不用跑遠就能吃到高品質日式燒肉！和牛雙拼、剝皮辣椒雞湯跟滷肉飯都很棒，孩子們超愛自助吧的霜淇淋跟棉花糖！」'
       },
       {
         id: 'ym-12',
-        name: '野也 Café（楊梅透天秘境咖啡）',
-        district: '楊梅區',
-        areaDetail: '楊梅裕成路（老宅透天咖啡）',
+        name: '野也 Café（透天秘境咖啡）',
+        district: '西南生活圈',
+        areaDetail: '裕成路（老宅透天咖啡）',
         category: '早午餐＆咖啡',
         budgetTier: '日常聚餐',
         priceRange: 'NT$200–400',
@@ -2632,22 +2632,22 @@
         vibes: ['一人獨享', '雙人約會'],
         rating: 4.4,
         reviewCount: 477,
-        address: '326楊梅區裕成路139號',
+        address: '326裕成路139號',
         phone: '03-481-5783',
         hours: '週一至週五 11:00–18:00；週六日 11:00–19:00（不定休請看 IG）',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E9%87%8E%E4%B9%9F+%E6%A5%8A%E6%A2%85&query_place_id=ChIJ47mrj587aDQRfvq-3YmAc1Y',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E9%87%8E%E4%B9%9F&query_place_id=ChIJ47mrj587aDQRfvq-3YmAc1Y',
         socialUrl: 'https://www.instagram.com/tkcc139',
         socialType: 'Instagram 官方帳號',
         dishes: ['香烤鮭魚飯糰', '秘製香料咖哩飯与塔可飯', '私房大份量牛肉麵', '巴斯克乳酪蛋糕', '精緻拉花熱拿鐵'],
-        praise: '由透天民宅改造的楊梅秘境咖啡廳，有超親人可愛的店狗陪伴！除了拉花拿鐵與巴斯克蛋糕外，烤鮭魚飯糰、塔可飯與份量十足的牛肉麵也深獲好評。',
+        praise: '由透天民宅改造的秘境咖啡廳，有超親人可愛的店狗陪伴！除了拉花拿鐵與巴斯克蛋糕外，烤鮭魚飯糰、塔可飯與份量十足的牛肉麵也深獲好評。',
         note: '僅收現金；裕成路巷弄汽車較難停放，建議騎機車或停放外圍再步行入內。',
         quote: '「透天厝改建的舒服秘境咖啡廳，有親人可愛的狗狗！烤鮭魚飯糰、香料咖哩飯、牛肉麵與巴斯克蛋糕都很好吃！」'
       },
       {
         id: 'ym-13',
         name: '善緣客家小館',
-        district: '楊梅區',
-        areaDetail: '楊梅楊新路',
+        district: '西南生活圈',
+        areaDetail: '楊新路',
         category: '在地麵食＆客家台菜',
         budgetTier: '日常聚餐',
         priceRange: 'NT$200–400',
@@ -2657,22 +2657,22 @@
         vibes: ['雙人約會', '親友聚餐'],
         rating: 4.6,
         reviewCount: 305,
-        address: '326楊梅區楊梅里楊新路101號',
+        address: '326站前楊新路101號',
         phone: '03-478-6131',
         hours: '週四至週二 11:00–14:00, 16:30–20:00（週三公休）',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%96%84%E7%B7%A3%E5%AE%A2%E5%AE%B6%E5%B0%8F%E9%A4%A8&query_place_id=ChIJSbG3HsskaDQRqo5gxnHEbKY',
         socialUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%96%84%E7%B7%A3%E5%AE%A2%E5%AE%B6%E5%B0%8F%E9%A4%A8&query_place_id=ChIJSbG3HsskaDQRqo5gxnHEbKY',
         socialType: 'Google 商家專頁',
         dishes: ['招牌白斬雞', '酸香薑絲大腸', '客家糖醋魚', '客家小炒與炒米苔目', '福菜肚片湯'],
-        praise: '楊梅在地人私藏的高CP值客家家常菜小館！每道菜皆現點現炒，老闆娘還能貼心依照用餐人數調整菜量大小（2人也能輕鬆點菜），內用白飯免費供應。',
+        praise: '在地人私藏的高CP值客家家常菜小館！每道菜皆現點現炒，老闆娘還能貼心依照用餐人數調整菜量大小（2人也能輕鬆點菜），內用白飯免費供應。',
         note: '僅收現金，週三固定公休，附近設有收費停車場。',
         quote: '「小而美的聚餐好地方，可以依人數調整份量，白斬雞、糖醋魚跟薑絲大腸超道地，每道菜都是現炒現出而且白飯免費！」'
       },
       {
         id: 'ym-14',
         name: '橘貓小廚~早午餐&焗烤義大利麵司康',
-        district: '楊梅區',
-        areaDetail: '楊梅埔心／四維路文化街巷弄',
+        district: '西南生活圈',
+        areaDetail: '埔心／四維路文化街巷弄',
         category: '早午餐＆咖啡',
         budgetTier: '日常聚餐',
         priceRange: 'NT$200–400',
@@ -2682,7 +2682,7 @@
         vibes: ['一人獨享', '雙人約會', '親友聚餐'],
         rating: 4.7,
         reviewCount: 213,
-        address: '326楊梅區四維路238巷10號',
+        address: '326四維路238巷10號',
         phone: '0922-620-917',
         hours: '週三至週日 09:00–17:00（週一、週二公休，售完提早打烊）',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%A9%98%E8%B2%93%E5%B0%8F%E5%BB%9A&query_place_id=ChIJteMzLjQjaDQRBVvIzzK_4pg',
@@ -2694,12 +2694,12 @@
         quote: '「店內有三隻超可愛的巨胖橘貓！早午餐大圓盤份量超多，生菜沙拉配自製塔塔醬與新鮮水果很有誠意，青醬嫩雞義大利麵也超香！」'
       },
 
-      // --- 新增：大江購物中心 MetroWalk（中壢區中園路二段501號・全年免費停車）6間 ---
+      // --- 新增：大江購物中心 MetroWalk（中園路二段501號・全年免費停車）6間 ---
       {
         id: 'dj-1',
         name: '大師兄銷魂麵舖-台灣大江店',
         district: '大江購物中心',
-        areaDetail: '中壢大江購物中心 GBF (B1)',
+        areaDetail: '大江購物中心 GBF (B1)',
         category: '在地麵食＆客家台菜',
         budgetTier: '日常聚餐',
         priceRange: 'NT$200–400',
@@ -2709,10 +2709,10 @@
         vibes: ['一人獨享', '雙人約會', '親友聚餐'],
         rating: 4.8,
         reviewCount: 1460,
-        address: '320中壢區中園路二段501號GBF (大江購物中心B1)',
+        address: '320中園路二段501號GBF (大江購物中心B1)',
         phone: '03-468-0439',
         hours: '週日至週四 11:00–21:00；週五、週六 11:00–21:30',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E5%B8%AB%E5%85%84%E9%8A%B7%E9%AD%82%E9%BA%B5%E8%88%96-%E6%A1%83%E5%9C%92%E5%A4%A7%E6%B1%9F%E5%BA%97&query_place_id=ChIJZfhLkGQhaDQRBeSsb2vsHQA',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E5%B8%AB%E5%85%84%E9%8A%B7%E9%AD%82%E9%BA%B5%E8%88%96-%E5%A4%A7%E6%B1%9F%E5%BA%97&query_place_id=ChIJZfhLkGQhaDQRBeSsb2vsHQA',
         socialUrl: 'http://www.masterspicy.com/',
         socialType: '大師兄銷魂麵舖官網',
         dishes: ['麻辣半筋半肉湯＋銷魂乾拌麵', '清燉牛肉湯＋銷魂麵', '招牌麻辣鴨血與老豆腐', '黃金泡菜'],
@@ -2724,7 +2724,7 @@
         id: 'dj-2',
         name: '檀島香港餐廳_大江店',
         district: '大江購物中心',
-        areaDetail: '中壢大江購物中心 GBF (B1)',
+        areaDetail: '大江購物中心 GBF (B1)',
         category: '在地麵食＆客家台菜',
         budgetTier: '日常聚餐',
         priceRange: 'NT$400–600',
@@ -2734,7 +2734,7 @@
         vibes: ['一人獨享', '雙人約會', '親友聚餐'],
         rating: 4.6,
         reviewCount: 2784,
-        address: '320中壢區內定里中園路二段501號GBF (大江購物中心B1)',
+        address: '320內定里中園路二段501號GBF (大江購物中心B1)',
         phone: '03-263-1861',
         hours: '週日至週四 11:00–16:00, 17:00–21:00；週五、週六延長至21:30',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%AA%80%E5%B3%B6%E9%A6%99%E6%B8%AF%E9%A4%90%E5%BB%B3_%E5%A4%A7%E6%B1%9F%E5%BA%97&query_place_id=ChIJQ2BetX4haDQRHIAsSMMoJ1o',
@@ -2747,9 +2747,9 @@
       },
       {
         id: 'dj-3',
-        name: 'YABI KITCHEN 中壢大江店',
+        name: 'YABI KITCHEN 大江店',
         district: '大江購物中心',
-        areaDetail: '中壢大江購物中心 4樓',
+        areaDetail: '大江購物中心 4樓',
         category: '泰越印異國料理',
         budgetTier: '日常聚餐',
         priceRange: 'NT$400–600',
@@ -2759,10 +2759,10 @@
         vibes: ['雙人約會', '親友聚餐'],
         rating: 4.6,
         reviewCount: 412,
-        address: '320中壢區中園路二段501號 (大江購物中心4樓)',
+        address: '320中園路二段501號 (大江購物中心4樓)',
         phone: '03-433-3096',
         hours: '週一至週四 11:00–15:00, 17:30–22:00；週五 11:00–15:00, 17:30–22:30；週六日全天營業',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=YABI+KITCHEN+%E4%B8%AD%E5%A3%A2%E5%A4%A7%E6%B1%9F%E5%BA%97&query_place_id=ChIJGcb_fpghaDQR3dwn4U5VjSI',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=YABI+KITCHEN+%E5%A4%A7%E6%B1%9F%E5%BA%97&query_place_id=ChIJGcb_fpghaDQR3dwn4U5VjSI',
         socialUrl: 'https://inline.app/booking/-LUmi1gySkE40tD7WoyA:inline-live-2a466/-OuFd3jURi8qY3DpgmSg',
         socialType: 'inline 線上訂位',
         dishes: ['新加坡海南雞飯', '越香咖啡排骨', '馬來西亞仁當牛肉', 'YABI拉餅與爆紅泡菜松阪豬', '特製冰磚烏龍氣泡飲'],
@@ -2772,9 +2772,9 @@
       },
       {
         id: 'dj-4',
-        name: 'Mo-Mo-Paradise 中壢大江牧場',
+        name: 'Mo-Mo-Paradise 大江牧場',
         district: '大江購物中心',
-        areaDetail: '中壢大江購物中心 4樓',
+        areaDetail: '大江購物中心 4樓',
         category: '火鍋暖湯',
         budgetTier: '日常聚餐',
         priceRange: 'NT$400–600',
@@ -2784,10 +2784,10 @@
         vibes: ['雙人約會', '親友聚餐'],
         rating: 4.4,
         reviewCount: 3476,
-        address: '320中壢區內定里中園路二段509號4樓 (大江購物中心4樓)',
+        address: '320內定里中園路二段509號4樓 (大江購物中心4樓)',
         phone: '03-468-0738',
         hours: '週日至週四 11:00–22:00；週五、週六 11:00–22:30',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=Mo-Mo-Paradise+%E4%B8%AD%E5%A3%A2%E5%A4%A7%E6%B1%9F%E7%89%A7%E5%A0%B4&query_place_id=ChIJOXR22rwhaDQRk9t0xWxv6oI',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=Mo-Mo-Paradise+%E5%A4%A7%E6%B1%9F%E7%89%A7%E5%A0%B4&query_place_id=ChIJOXR22rwhaDQRk9t0xWxv6oI',
         socialUrl: 'http://www.mo-mo.com.tw/',
         socialType: 'Mo-Mo-Paradise 官網',
         dishes: ['日本直輸經典壽喜燒與和風辛味噌鍋', '無限供應牛豬肉片与桌邊蔬菜車', '讚岐烏龍麵與日式年糕', '焦糖雞蛋布丁'],
@@ -2799,7 +2799,7 @@
         id: 'dj-5',
         name: '點點心台灣 大江店',
         district: '大江購物中心',
-        areaDetail: '中壢大江購物中心 GBF (B1)',
+        areaDetail: '大江購物中心 GBF (B1)',
         category: '在地麵食＆客家台菜',
         budgetTier: '日常聚餐',
         priceRange: 'NT$400–600',
@@ -2809,7 +2809,7 @@
         vibes: ['一人獨享', '雙人約會', '親友聚餐'],
         rating: 4.4,
         reviewCount: 2086,
-        address: '320中壢區內定里中園路二段501號GB樓 (大江購物中心B1)',
+        address: '320內定里中園路二段501號GB樓 (大江購物中心B1)',
         phone: '03-468-0345',
         hours: '週日至週四 11:00–22:00；週五、週六 11:00–22:30',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E9%BB%9E%E9%BB%9E%E5%BF%83%E5%8F%B0%E7%81%A3+%E5%A4%A7%E6%B1%9F%E5%BA%97&query_place_id=ChIJ13fPbUAhaDQRqx0Id30hV2g',
@@ -2818,13 +2818,13 @@
         dishes: ['招牌豬仔流沙包', '韭黃腐皮蝦蛋捲與晶瑩蝦餃', '千層叉燒酥與奶油焗白菜', '黯然銷魂雞飯', '港式凍檸茶与凍奶茶'],
         praise: '大江 GBF 超人氣港式點心專門店！現點現蒸的豬仔流沙包、韭黃腐皮蝦蛋捲與奶油焗白菜非常合台灣人口味，下雨天來大江免費停車吃港點超輕鬆。',
         note: '例假日用餐時段人潮眾多，建議一抵達大江就先去抽號碼牌。',
-        quote: '「位於中壢大江購物中心內免費停車超方便，餐點現點現做，豬仔流沙包、腐皮蝦蛋捲跟千層叉燒酥每一道都好吃！」'
+        quote: '「位於大江購物中心內免費停車超方便，餐點現點現做，豬仔流沙包、腐皮蝦蛋捲跟千層叉燒酥每一道都好吃！」'
       },
       {
         id: 'dj-6',
-        name: '時時香 中壢大江店',
+        name: '時時香 大江店',
         district: '大江購物中心',
-        areaDetail: '中壢大江購物中心 4樓',
+        areaDetail: '大江購物中心 4樓',
         category: '在地麵食＆客家台菜',
         budgetTier: '犒賞大餐',
         priceRange: 'NT$400–1,000',
@@ -2834,10 +2834,10 @@
         vibes: ['雙人約會', '親友聚餐'],
         rating: 4.3,
         reviewCount: 1975,
-        address: '320中壢區內定里中園路二段501號4樓 (大江購物中心4樓)',
+        address: '320內定里中園路二段501號4樓 (大江購物中心4樓)',
         phone: '03-468-0128',
         hours: '週一至週四 11:00–15:00, 17:30–22:00；週五至22:30；週六日全天營業',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%99%82%E6%99%82%E9%A6%99+%E4%B8%AD%E5%A3%A2%E5%A4%A7%E6%B1%9F%E5%BA%97&query_place_id=ChIJ3fEXIQchaDQRzHi_4aM8IpQ',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%99%82%E6%99%82%E9%A6%99+%E5%A4%A7%E6%B1%9F%E5%BA%97&query_place_id=ChIJ3fEXIQchaDQRzHi_4aM8IpQ',
         socialUrl: 'https://ricebar.com.tw/tw',
         socialType: '時時香 RICE BAR 官網',
         dishes: ['阿婆紅燒肉', '3.5杯雞與超級麻婆豆腐', '霸王甘蔗蝦', '蒜泥白肉瀑布与老皮嫩肉', '精選台灣好米無限享用'],
@@ -2861,10 +2861,10 @@
         vibes: ['一人獨享', '雙人約會', '親友聚餐'],
         rating: 4.6,
         reviewCount: 4101,
-        address: '320中壢區高鐵站前東路一段1號1F (華泰名品城生活圈)',
+        address: '320高鐵站前東路一段1號1F (華泰名品城生活圈)',
         phone: '03-287-8400',
         hours: '每日 11:00–22:00（最後點餐21:00）',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=M%C3%B6venpick+Caf%C3%A9+-%E8%8E%AB%E5%87%A1%E5%BD%BC%E6%A1%83%E5%9C%92%E9%9D%92%E5%9F%94%E5%BA%97&query_place_id=ChIJxXmvrQchaDQR6oKS-9TC0Uk',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=M%C3%B6venpick+Caf%C3%A9+-%E8%8E%AB%E5%87%A1%E5%BD%BC+%E9%9D%92%E5%9F%94%E5%BA%97&query_place_id=ChIJxXmvrQchaDQR6oKS-9TC0Uk',
         socialUrl: 'https://shop.mvp-icecream.com.tw/?lang=zh-TW',
         socialType: '莫凡彼官方網站',
         dishes: ['比利時水果莫凡彼冰淇淋麻糬鬆餅', '黑松露蕈菇燉飯与綜合野菜義大利麵', '戰斧豬排與烤德式香腸', '青醬燻雞烤餅'],
@@ -2886,10 +2886,10 @@
         vibes: ['一人獨享', '雙人約會', '親友聚餐'],
         rating: 4.5,
         reviewCount: 1416,
-        address: '320中壢區青埔里春德路189號一期3樓 (華泰名品城)',
+        address: '320青埔里春德路189號一期3樓 (華泰名品城)',
         phone: '03-287-7633',
         hours: '週一至週四 11:00–21:00；週五至週日 11:00–22:00',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E8%B2%B3%E6%A8%93+%E6%A1%83%E5%9C%92%E8%8F%AF%E6%B3%B0%E5%BA%97&query_place_id=ChIJC9Y_wcMhaDQRi-YzvFPGlY8',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E8%B2%B3%E6%A8%93+%E8%8F%AF%E6%B3%B0%E5%BA%97&query_place_id=ChIJC9Y_wcMhaDQRi-YzvFPGlY8',
         socialUrl: 'https://www.secondfloorcafe.com/index.php',
         socialType: '貳樓官方網站與線上訂位',
         dishes: ['橙香法式丹麥舒肥牛排早午餐', '燻鮭魚奶油炒菇班尼迪克蛋', '香蒜白酒蛤蜊墨魚麵', '安妞洋釀辣炸雞', '毛孩專屬嫩炒蛋招待'],
@@ -2911,7 +2911,7 @@
         vibes: ['雙人約會', '親友聚餐'],
         rating: 4.5,
         reviewCount: 1309,
-        address: '320中壢區春德路189號 (華泰名品城一期3F)',
+        address: '320春德路189號 (華泰名品城一期3F)',
         phone: '03-287-2186',
         hours: '週一至週五 11:00–21:00；週六、週日 11:00–22:00',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%99%82%E6%99%82%E9%A6%99+%E8%8F%AF%E6%B3%B0%E5%90%8D%E5%93%81%E5%9F%8E%E5%BA%97&query_place_id=ChIJH0_SUkwhaDQRwBgR1iBo3P4',
@@ -2936,7 +2936,7 @@
         vibes: ['一人獨享', '雙人約會', '親友聚餐'],
         rating: 4.4,
         reviewCount: 1430,
-        address: '32056中壢區春德路159號三期1F (華泰名品城830櫃位)',
+        address: '32056春德路159號三期1F (華泰名品城830櫃位)',
         phone: '03-287-5535',
         hours: '週一至週四 11:00–20:00；週五至週日 11:00–20:30',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=gonnaEAT+%E8%8F%AF%E6%B3%B0%E5%BA%97&query_place_id=ChIJYRqB7NkhaDQRt-AD48Cc8gM',
@@ -2961,7 +2961,7 @@
         vibes: ['雙人約會', '親友聚餐'],
         rating: 4.2,
         reviewCount: 2114,
-        address: '320中壢區青埔里春德路189號3樓 (華泰名品城)',
+        address: '320青埔里春德路189號3樓 (華泰名品城)',
         phone: '03-287-6056',
         hours: '週一至週五 11:00–21:00；週六、週日 11:00–22:00',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=Siam+Siam+%E6%B3%B0%E5%BC%8F%E6%96%99%E7%90%86-%E8%8F%AF%E6%B3%B0%E5%BA%97&query_place_id=ChIJYwnJBPMhaDQRtakGXB8-4Kc',
@@ -2991,7 +2991,7 @@
         address: '33859蘆竹區錦中里南崁路一段112號6樓 (台茂購物中心6F)',
         phone: '03-322-3522',
         hours: '週一至週五 11:00–14:00, 17:00–21:00；週六日 11:00–15:00, 16:30–21:00',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E8%8E%86%E7%94%B0+%E6%A1%83%E5%9C%92%E5%8F%B0%E8%8C%82%E5%BA%97&query_place_id=ChIJfRpHIuehQjQRwcLP_mgoAqk',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E8%8E%86%E7%94%B0+%E5%8F%B0%E8%8C%82%E5%BA%97&query_place_id=ChIJfRpHIuehQjQRwcLP_mgoAqk',
         socialUrl: 'https://www.putien.com.tw/index.php',
         socialType: '王品莆田官方網站與線上訂位',
         dishes: ['莆田海鮮滷麵', '紫菜海蠣酥與酥炒芋心', '星洲肉骨茶', '金絲麥片蝦與荔枝肉', '黃金馬來糕'],
@@ -3016,7 +3016,7 @@
         address: '338蘆竹區錦中里南崁路一段112號6樓 (台茂購物中心6F)',
         phone: '03-286-8081',
         hours: '週一至週四 11:30–14:30, 17:30–21:00；週五至週日含下午茶共三餐期',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%B3%B6%E8%AA%9E+%E6%A1%83%E5%9C%92%E5%8F%B0%E8%8C%82%E5%BA%97&query_place_id=ChIJ7SAcbwChQjQRdanbbD0WL1I',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%B3%B6%E8%AA%9E+%E5%8F%B0%E8%8C%82%E5%BA%97&query_place_id=ChIJ7SAcbwChQjQRdanbbD0WL1I',
         socialUrl: 'https://www.hilai-foods.com/brand-content/41',
         socialType: '漢來島語官方網站與訂位',
         dishes: ['松葉蟹腳與現流生魚片刺身', '海膽干貝手捲与香煎干貝', '現烤牛排與掛爐片皮鴨', '廣島炸牡蠣與現煮鮮魚湯', '精緻法式甜點與佐餐調酒/白酒'],
@@ -3041,7 +3041,7 @@
         address: '338蘆竹區錦中里南崁路一段112號5F (台茂購物中心5F)',
         phone: '03-311-2022',
         hours: '週一至週五 11:30–15:00, 17:00–21:30；週六日 11:00–15:30, 17:00–21:30',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%BC%A2%E4%BE%86%E4%B8%8A%E6%B5%B7%E6%B9%AF%E5%8C%85+%E6%A1%83%E5%9C%92%E5%8F%B0%E8%8C%82%E5%BA%97&query_place_id=ChIJ4W1tttahQjQRLNmOlke538M',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%BC%A2%E4%BE%86%E4%B8%8A%E6%B5%B7%E6%B9%AF%E5%8C%85+%E5%8F%B0%E8%8C%82%E5%BA%97&query_place_id=ChIJ4W1tttahQjQRLNmOlke538M',
         socialUrl: 'https://www.hilai-foods.com/brand-content/8#branch-32',
         socialType: '漢來美食官方網站',
         dishes: ['招牌18摺小籠湯包與松露雞肉湯包', '脆底生煎湯包', '排骨蛋炒飯', '川味擔擔麵與酸辣湯', '乾煸四季豆'],
@@ -3066,7 +3066,7 @@
         address: '338蘆竹區錦中里南崁路一段112號1樓 (台茂購物中心1F)',
         phone: '03-212-1233',
         hours: '週日至週五 11:00–22:00；週六 11:00–22:30',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=Second+Floor+%E8%B2%B3%E6%A8%93%E6%A1%83%E5%9C%92%E5%8F%B0%E8%8C%82%E5%BA%97&query_place_id=ChIJiUmzzDehQjQRilMKDrml7cw',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=Second+Floor+%E8%B2%B3%E6%A8%93+%E5%8F%B0%E8%8C%82%E5%BA%97&query_place_id=ChIJiUmzzDehQjQRilMKDrml7cw',
         socialUrl: 'https://www.secondfloorcafe.com/index.php',
         socialType: '貳樓官方網站與訂位',
         dishes: ['奶油松露野菇寬麵', '椒麻炸雞柳義大利麵', '台式鹽水雞沙拉', '酪梨哈里薩嫩雞塔可碗', '舊金山蒜香薯條'],
@@ -3737,8 +3737,8 @@
       {
         id: 'ch-2',
         name: '泰饗正宗泰式料理',
-        district: '中壢區',
-        areaDetail: '中原夜市商圈／實踐路',
+        district: '南區生活圈',
+        areaDetail: '大學城夜市商圈／實踐路',
         category: '泰越印異國料理',
         budgetTier: '銅板平價',
         priceRange: 'NT$100–200',
@@ -3748,14 +3748,14 @@
         vibes: ['一人獨享', '雙人約會', '親友聚餐'],
         rating: 4.9,
         reviewCount: 803,
-        address: '320中壢區普仁里實踐路270號',
+        address: '320普仁里實踐路270號',
         phone: '03-465-8586',
         hours: '週四至週二 11:00–20:30（週三公休）',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%B3%B0%E9%A5%97%E6%AD%A3%E5%AE%97%E6%B3%B0%E5%BC%8F%E6%96%99%E7%90%86&query_place_id=ChIJz2bgIaMjaDQR6fqIsWxbB3Y',
         socialUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%B3%B0%E9%A5%97%E6%AD%A3%E5%AE%97%E6%B3%B0%E5%BC%8F%E6%96%99%E7%90%86&query_place_id=ChIJz2bgIaMjaDQR6fqIsWxbB3Y',
         socialType: 'Google 商家專頁',
         dishes: ['打拋脆皮豬飯', '綠咖哩雞肉飯', '海鮮酸辣湯', '泰式涼拌豬肉'],
-        praise: '中原商圈高達4.9顆星的正宗平價泰式料理！打拋脆皮豬酥香開胃，百元價位就能吃到道地泰國街頭手藝。',
+        praise: '大學城商圈高達4.9顆星的正宗平價泰式料理！打拋脆皮豬酥香開胃，百元價位就能吃到道地泰國街頭手藝。',
         note: '現點現做且人手精簡，尖峰時段需稍作等候，週三公休。',
         quote: '「菜色非常豐富，從經典的海鮮酸辣湯、打拋脆皮豬到綠咖哩都非常道地好吃！」'
       },
@@ -3773,7 +3773,7 @@
         vibes: ['雙人約會', '親友聚餐'],
         rating: 4.8,
         reviewCount: 1143,
-        address: '320中壢區青埔里青松街205號',
+        address: '320青埔里青松街205號',
         phone: '03-287-7877',
         hours: '週四至週一 11:00–14:00, 17:00–21:00（週二、週三公休）',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%B7%9D%E6%B3%B0%E9%8C%A6%E6%9D%B1%E6%96%B9%E7%95%B0%E5%9C%8B%E6%96%99%E7%90%86&query_place_id=ChIJXdzHbQMhaDQRdbcA58cFW34',
@@ -3798,7 +3798,7 @@
         vibes: ['一人獨享', '雙人約會', '親友聚餐'],
         rating: 4.8,
         reviewCount: 1709,
-        address: '320中壢區青溪里洽溪路357號',
+        address: '320青溪里洽溪路357號',
         phone: '03-287-8383',
         hours: '週一至週五 16:30–23:30；週六日 11:00–23:30（週四公休）',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E7%9B%88%E9%A3%9F%E5%A4%A7%E6%B9%AF%E5%9C%93+%E9%9D%92%E5%9F%94%E5%BA%97&query_place_id=ChIJcxS6uQQhaDQRG2NCpKNjLoY',
@@ -3912,8 +3912,8 @@
       {
         id: 'ch-9',
         name: '泰熱 THAI HOT',
-        district: '中壢區',
-        areaDetail: '中壢SOGO商圈／元化路二段',
+        district: '南區生活圈',
+        areaDetail: 'SOGO商圈／元化路二段',
         category: '火鍋暖湯',
         budgetTier: '日常聚餐',
         priceRange: 'NT$200–400',
@@ -3923,22 +3923,22 @@
         vibes: ['一人獨享', '雙人約會', '親友聚餐'],
         rating: 4.8,
         reviewCount: 102,
-        address: '320中壢區興國里元化路二段57號',
+        address: '320興國里元化路二段57號',
         phone: '03-422-3222',
         hours: '每日 11:30–14:30, 17:30–22:00',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%B3%B0%E7%86%B1+THAI+HOT&query_place_id=ChIJm3AjHIEjaDQRWHvPev5QPcU',
         socialUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%B3%B0%E7%86%B1+THAI+HOT&query_place_id=ChIJm3AjHIEjaDQRWHvPev5QPcU',
         socialType: 'Google 商家專頁',
         dishes: ['泰式酸辣湯鍋', '南洋椰奶湯鍋', '原塊鮮切肉片與大蝦', '王子麵與自助吧無限享'],
-        praise: '中壢 SOGO 旁低調卻高達4.8顆星的寶藏泰式火鍋店！泰式酸辣與椰奶湯頭讓人驚豔，肉片堅持不用組合肉，環境一塵不染且佛心免收10%服務費。',
+        praise: 'SOGO 商圈旁低調卻高達4.8顆星的寶藏泰式火鍋店！泰式酸辣與椰奶湯頭讓人驚豔，肉片堅持不用組合肉，環境一塵不染且佛心免收10%服務費。',
         note: '僅收現金，店內桌數精巧，建議提早入座或電話預約。',
         quote: '「泰式酸辣跟椰奶湯頭是會驚豔的好喝！肉片不是組合肉、蝦子大隻，店內乾淨到不行，重點是居然不收一成服務費！」'
       },
       {
         id: 'ch-10',
         name: '日光書房（陽光山林私廚）',
-        district: '楊梅區',
-        areaDetail: '楊梅陽光山林社區（台灣十大美食）',
+        district: '西南生活圈',
+        areaDetail: '陽光山林社區（台灣十大美食）',
         category: '在地麵食＆客家台菜',
         budgetTier: '日常聚餐',
         priceRange: 'NT$200–400',
@@ -3948,14 +3948,14 @@
         vibes: ['雙人約會', '親友聚餐'],
         rating: 4.8,
         reviewCount: 339,
-        address: '326楊梅區迎旭二街119號 (導航請設陽光山林社區大門)',
+        address: '326迎旭二街119號 (導航請設陽光山林社區大門)',
         phone: '03-431-1110',
         hours: '週三至週六 10:00–15:00（週日至週二公休）',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%97%A5%E5%85%89%E6%9B%B8%E6%88%BF+%E6%A5%8A%E6%A2%85&query_place_id=ChIJZdDoUF87aDQRgOi0qcjZepk',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%97%A5%E5%85%89%E6%9B%B8%E6%88%BF&query_place_id=ChIJZdDoUF87aDQRgOi0qcjZepk',
         socialUrl: 'https://www.facebook.com/sunlightbooks/',
         socialType: 'Facebook 官方粉專',
         dishes: ['招牌宮保雞丁', '蔥爆牛肉与橙汁排骨', '蒜酥滿滿香蒜大蝦', '清炒圓櫛瓜', '手作紅麴餅乾與烘豆咖啡'],
-        praise: '楊梅陽光山林社區內高達4.8顆星的溫馨故事餐廳！主廚手藝精湛，宮保雞丁、蔥爆牛肉、香蒜大蝦與橙汁排骨被老饕譽為私房極品，附設免費停車場。',
+        praise: '陽光山林社區內高達4.8顆星的溫馨故事餐廳！主廚手藝精湛，宮保雞丁、蔥爆牛肉、香蒜大蝦與橙汁排骨被老饕譽為私房極品，附設免費停車場。',
         note: '僅營業週三至週六白天（10:00–15:00），導航請先設定「陽光山林社區大門」。',
         quote: '「宮保雞丁是我吃過最好吃的沒有之一！蔥爆牛肉滑嫩、香蒜大蝦配生菜超對味，橙汁排骨與清炒圓櫛瓜都超驚艷！」'
       },
@@ -3980,7 +3980,7 @@
         socialUrl: 'https://www.facebook.com/ZaoYakinikuWine2',
         socialType: 'Facebook 官方粉專',
         dishes: ['日本A5和牛肋眼上蓋', '松葉蟹膏拌飯', '台灣香草豚老饕', '焦糖烤布蕾甜點'],
-        praise: '中壢知名藏王燒肉插旗青埔！充滿濃厚日本居酒屋與餐酒館氛圍，提供專人桌邊代烤服務，師傅精修的日本A5和牛與松葉蟹膏拌飯令人大呼過癮。',
+        praise: '知名藏王燒肉插旗青埔！充滿濃厚日本居酒屋與餐酒館氛圍，提供專人桌邊代烤服務，師傅精修的日本A5和牛與松葉蟹膏拌飯令人大呼過癮。',
         note: '平日僅營業晚間至午夜，慶生約會建議提前訂位。',
         quote: '「一踏進店以為來到日本！專人桌邊烤肉完全不用怕把和牛烤太熟，每片肉都修得超漂亮，松葉蟹膏拌飯必點！」'
       },
@@ -4001,7 +4001,7 @@
         address: '338蘆竹區錦中里南崁路一段112號5樓 (台茂購物中心5F)',
         phone: '03-322-2966',
         hours: '週日至週四 11:00–22:00；週五、週六 11:00–22:30',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%B8%95%E6%B3%B0%E5%AE%B6Baan+Phadthai+%E6%A1%83%E5%9C%92%E5%8F%B0%E8%8C%82%E5%BA%97&query_place_id=ChIJD-HhN9ChQjQRfq1OSgus7gk',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%B8%95%E6%B3%B0%E5%AE%B6Baan+Phadthai+%E5%8F%B0%E8%8C%82%E5%BA%97&query_place_id=ChIJD-HhN9ChQjQRfq1OSgus7gk',
         socialUrl: 'https://www.baanphadthai.com.tw/index.html',
         socialType: '帕泰家官方網站與訂位',
         dishes: ['招牌泰式炒河粉 (Phadthai)', '帕泰家甘藍手卷', '泰式綠咖哩雞肉配香茅飯', '酥脆泰式蝦餅與香蕉煎餅'],
@@ -5576,9 +5576,10 @@
       <a href="https://orcid.org/0009-0001-7776-8742">ORCID</a>
       <a href="https://github.com/gogobrian888">GitHub</a>
       <a href="/about/">關於我</a>
+      <a href="/platforms/">我的所有平台</a>
       <a href="/automation/">自動化中心</a>
     </div>
-    <div class="fine"><span>本站理財相關內容僅供教育與自我檢視參考，不構成投資、保險或稅務建議。</span><span>© 2026 複利行動家 陳證安 <span hidden aria-hidden="true" style="display:none">｜ <a href="/sitemap.xml">sitemap.xml</a> ｜ <a href="/llms.txt">llms.txt</a> ｜ <a href="/llms-full.txt">llms-full.txt</a></span></span></div>
+    <div class="fine"><span>本站理財相關內容僅供教育與自我檢視參考，不構成投資、保險或稅務建議。</span><span>© 2027 複利行動家 陳證安 <span hidden aria-hidden="true" style="display:none">｜ <a href="/sitemap.xml">sitemap.xml</a> ｜ <a href="/llms.txt">llms.txt</a> ｜ <a href="/llms-full.txt">llms-full.txt</a></span></span></div>
   </div></footer>
   <script src="/assets/redesign.js"></script>
 </body>

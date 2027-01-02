@@ -110,7 +110,7 @@ function write(p, s) {
 const log = (...a) => console.log("[redesign-refresh]", ...a);
 
 function headerHtml(cur) {
-  const items = [["/", "首頁"], ["/articles/", "專欄文章"], ["/papers/", "典藏研究"], ["/tools/", "AI 小工具"], ["/automation/", "自動化中心"], ["/#show", "Shorts"], ["/contact/", "合作邀約"]];
+  const items = [["/", "首頁"], ["/articles/", "專欄文章"], ["/papers/", "典藏研究"], ["/tools/", "AI 小工具"], ["/automation/", "自動化中心"], ["/guitar/", "吉他教學"], ["/#show", "Shorts"], ["/contact/", "合作邀約"]];
   const nav = items.map(([h, t]) => `<a href="${h}"${h === "/contact/" ? ' class="nav-cta"' : ""}${h === cur ? ' aria-current="page"' : ""}>${t}</a>`).join("");
   return `<header class="site-head"><div class="wrap">\n    <a class="brand" href="/">複利行動家 陳證安</a>\n    <button class="menu-btn" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="nav">☰</button>\n    <nav class="nav" id="nav">${nav}</nav>\n  </div></header>`;
 }
@@ -127,9 +127,10 @@ const FOOTER = `<footer class="site-foot"><div class="wrap">
       <a href="https://orcid.org/0009-0001-7776-8742">ORCID</a>
       <a href="https://github.com/gogobrian888">GitHub</a>
       <a href="/about/">關於我</a>
+      <a href="/platforms/">我的所有平台</a>
       <a href="/automation/">自動化中心</a>
     </div>
-    <div class="fine"><span>本站理財相關內容僅供教育與自我檢視參考，不構成投資、保險或稅務建議。</span><span>© 2026 複利行動家 陳證安 <span hidden aria-hidden="true" style="display:none">｜ <a href="/sitemap.xml">sitemap.xml</a> ｜ <a href="/llms.txt">llms.txt</a> ｜ <a href="/llms-full.txt">llms-full.txt</a></span></span></div>
+    <div class="fine"><span>本站理財相關內容僅供教育與自我檢視參考，不構成投資、保險或稅務建議。</span><span>© 2027 複利行動家 陳證安 <span hidden aria-hidden="true" style="display:none">｜ <a href="/sitemap.xml">sitemap.xml</a> ｜ <a href="/llms.txt">llms.txt</a> ｜ <a href="/llms-full.txt">llms-full.txt</a></span></span></div>
   </div></footer>`;
 
 function sectionOf(rel) {
@@ -138,6 +139,7 @@ function sectionOf(rel) {
   if (rel.startsWith("tools/")) return "/tools/";
   if (rel.startsWith("automation/")) return "/automation/";
   if (rel === "about/index.html") return "/about/";
+  if (rel === "guitar/index.html") return "/guitar/";
   return null;
 }
 

@@ -165,7 +165,7 @@ def inject(html: str, page: dict) -> str:
     footer = """
   <footer class="site-footer">
     <div class="site-footer-inner">
-      <div>© 2026 複利行動家 陳證安 ・ 原文遷自 GO GO BRIAN Google Sites</div>
+      <div>© 2027 複利行動家 陳證安 ・ 原文遷自 GO GO BRIAN Google Sites</div>
     </div>
   </footer>
 """

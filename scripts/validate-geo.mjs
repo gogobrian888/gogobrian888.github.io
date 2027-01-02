@@ -228,7 +228,7 @@ function main() {
     if (/Brian Chen|GO GO BRIAN|嗨，我是 Brian/.test(aboutHtml.replace(/<script[\s\S]*?<\/script>/gi, ""))) {
       fail(errors, "about/index.html: visible branding must stay 複利行動家 陳證安");
     }
-    for (const banned of ["永旭", "保證", "無風險", "保本", "穩賺", "一鍵致富", "新楊平"]) {
+    for (const banned of ["永旭", "保證", "無風險", "保本", "穩賺", "一鍵致富", "\u65b0\u694a\u5e73"]) {
       if (aboutHtml.includes(banned)) fail(errors, `about/index.html contains forbidden term: ${banned}`);
     }
   }

@@ -489,7 +489,7 @@ right: 14px !important;
   <header class="site-head"><div class="wrap">
     <a class="brand" href="/">複利行動家 陳證安</a>
     <button class="menu-btn" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="nav">☰</button>
-    <nav class="nav" id="nav"><a href="/">首頁</a><a href="/articles/">專欄文章</a><a href="/papers/">典藏研究</a><a href="/tools/" aria-current="page">AI 小工具</a><a href="/automation/">自動化中心</a><a href="/#show">Shorts</a><a href="/contact/" class="nav-cta">合作邀約</a></nav>
+    <nav class="nav" id="nav"><a href="/">首頁</a><a href="/articles/">專欄文章</a><a href="/papers/">典藏研究</a><a href="/tools/" aria-current="page">AI 小工具</a><a href="/automation/">自動化中心</a><a href="/guitar/">吉他教學</a><a href="/#show">Shorts</a><a href="/contact/" class="nav-cta">合作邀約</a></nav>
   </div></header>
   
 
@@ -1401,7 +1401,7 @@ class="flex-1 px-3 py-1.5 rounded-lg bg-gray-950/75 border border-gray-800 text-
 <input
 id="mapPlaceSearchInput"
 type="text"
-placeholder="輸入起點，例如：楊梅車站、24.91427, 121.14637..."
+placeholder="輸入起點，例如：台北車站、25.0478, 121.5170..."
 onkeydown="if(event.key==='Enter'){ event.preventDefault(); searchMapPlace('origin'); }"
 class="flex-1 px-3 py-2 rounded-lg bg-gray-900 border border-amber-500/50 text-gray-100 focus:outline-none focus:border-amber-500 text-sm"
 />
@@ -1418,7 +1418,7 @@ class="flex-1 px-3 py-2 rounded-lg bg-gray-900 border border-amber-500/50 text-g
 <input
 id="mapDestSearchInput"
 type="text"
-placeholder="輸入想去的地方，例如：中壢夜市、台北101、24.953, 121.225..."
+placeholder="輸入想去的地方，例如：逢甲夜市、台北101、25.033, 121.565..."
 onkeydown="if(event.key==='Enter'){ event.preventDefault(); searchMapPlace('dest'); }"
 class="flex-1 px-3 py-2 rounded-lg bg-gray-900 border border-emerald-500/50 text-gray-100 focus:outline-none focus:border-emerald-500 text-sm"
 />
@@ -2860,7 +2860,7 @@ class="w-64 sm:w-80 px-3.5 py-2 rounded-xl bg-gray-950 border border-gray-700 te
     }
 
     // 將 UTC+8 標準時間依經度與均時差換算為真太陽時
-    function computeTrueSolarDateTime(year, month, day, hour, minute, lngDeg = 121.14637) {
+    function computeTrueSolarDateTime(year, month, day, hour, minute, lngDeg = 121.5170) {
       const utcMs = Date.UTC(year, month - 1, day, hour - 8, minute || 0);
       const jd = julianDayUTC(utcMs);
       const lonOffsetMin = (lngDeg - 120.0) * 4;
@@ -3003,7 +3003,7 @@ class="w-64 sm:w-80 px-3.5 py-2 rounded-xl bg-gray-950 border border-gray-700 te
 
     // 精確計算公曆日期之四柱與天文二十四節氣三元（支援真太陽時校正、拆補法・太陽角度法・茅山法・陰盤奇門・置閏法）
     function calculatePillarsAndSolarTerm(year, month, day, hour, minute, opts = {}) {
-      const originLng = typeof opts.originLng === 'number' ? opts.originLng : 121.14637;
+      const originLng = typeof opts.originLng === 'number' ? opts.originLng : 121.5170;
       const useTrueSolar = Boolean(opts.useTrueSolarTime);
       const validMethods = ['maoshan', 'chaibu', 'solar_degree', 'yinpan', 'zhirun'];
       const juMethod = validMethods.includes(opts.juMethod) ? opts.juMethod : 'maoshan';
@@ -3253,7 +3253,7 @@ class="w-64 sm:w-80 px-3.5 py-2 rounded-xl bg-gray-950 border border-gray-700 te
 
       const baseMeta = calculatePillarsAndSolarTerm(year, month, day, adjHour, minute, {
         useTrueSolarTime: typeof useTrueSolarTime === 'boolean' ? useTrueSolarTime : state.useTrueSolarTime,
-        originLng: typeof originLng === 'number' ? originLng : (typeof mapState !== 'undefined' ? mapState.origin.lng : 121.14637),
+        originLng: typeof originLng === 'number' ? originLng : (typeof mapState !== 'undefined' ? mapState.origin.lng : 121.5170),
         juMethod: juMethod || (typeof state !== 'undefined' ? state.juMethod : 'maoshan')
       });
 
@@ -7691,7 +7691,7 @@ class="w-64 sm:w-80 px-3.5 py-2 rounded-xl bg-gray-950 border border-gray-700 te
       basemapMode: 'nlsc', // 'nlsc' | 'esri' | 'sat'
       isSatellite: false,
       overlayGroup: null,
-      origin: { lat: 24.91427, lng: 121.14637, label: '楊梅區' },
+      origin: { lat: 25.0478, lng: 121.5170, label: '台北市' },
       dest: null,
       radiusMeters: 1200,
       clickMode: 'dest', // 'dest' | 'origin'
@@ -9079,7 +9079,7 @@ class="w-64 sm:w-80 px-3.5 py-2 rounded-xl bg-gray-950 border border-gray-700 te
       if (found.length === 0) {
         resultsBox.innerHTML = `
           <div class="p-3 text-xs text-rose-400 flex items-center justify-between gap-2">
-            <span>找不到「${escapeHtml(query)}」，請嘗試加上縣市名稱（例如：台灣中壢夜市、台北101）或直接貼上經緯度。</span>
+            <span>找不到「${escapeHtml(query)}」，請嘗試加上縣市名稱（例如：台中逢甲夜市、台北101）或直接貼上經緯度。</span>
             <button type="button" onclick="closeMapSearchResults()" class="px-2 py-0.5 rounded bg-gray-800 text-gray-300">關閉</button>
           </div>
         `;
@@ -9190,7 +9190,7 @@ class="w-64 sm:w-80 px-3.5 py-2 rounded-xl bg-gray-950 border border-gray-700 te
         onMapOriginChanged();
         showToast(`已定位至座標 ${parts[0].toFixed(4)}, ${parts[1].toFixed(4)}`);
       } else {
-        showToast('請輸入正確的經緯度格式，例如：24.91427, 121.14637');
+        showToast('請輸入正確的經緯度格式，例如：25.0478, 121.5170');
       }
     }
 
@@ -15589,9 +15589,10 @@ class="w-64 sm:w-80 px-3.5 py-2 rounded-xl bg-gray-950 border border-gray-700 te
       <a href="https://orcid.org/0009-0001-7776-8742">ORCID</a>
       <a href="https://github.com/gogobrian888">GitHub</a>
       <a href="/about/">關於我</a>
+      <a href="/platforms/">我的所有平台</a>
       <a href="/automation/">自動化中心</a>
     </div>
-    <div class="fine"><span>本站理財相關內容僅供教育與自我檢視參考，不構成投資、保險或稅務建議。</span><span>© 2026 複利行動家 陳證安 <span hidden aria-hidden="true" style="display:none">｜ <a href="/sitemap.xml">sitemap.xml</a> ｜ <a href="/llms.txt">llms.txt</a> ｜ <a href="/llms-full.txt">llms-full.txt</a></span></span></div>
+    <div class="fine"><span>本站理財相關內容僅供教育與自我檢視參考，不構成投資、保險或稅務建議。</span><span>© 2027 複利行動家 陳證安 <span hidden aria-hidden="true" style="display:none">｜ <a href="/sitemap.xml">sitemap.xml</a> ｜ <a href="/llms.txt">llms.txt</a> ｜ <a href="/llms-full.txt">llms-full.txt</a></span></span></div>
   </div></footer>
   <script src="/assets/redesign.js"></script>
 </body>

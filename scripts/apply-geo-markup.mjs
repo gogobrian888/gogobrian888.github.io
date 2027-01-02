@@ -17,10 +17,22 @@ const WEBSITE_ID = `${SITE}/#website`;
 
 const SAME_AS = [
   "https://orcid.org/0009-0001-7776-8742",
+  "https://zenodo.org/search?q=creators.orcid%3A0009-0001-7776-8742",
+  "https://github.com/gogobrian888",
+  "https://huggingface.co/rockguitar",
   "https://vocus.cc/user/69d24dc5fd89780001a0ad01",
   "https://www.youtube.com/channel/UCKvm72S9CI06MGEZ1_70n7g",
+  "https://www.youtube.com/@%E4%B8%80%E8%B5%B7%E5%BD%88%E5%90%89%E4%BB%96",
+  "https://www.facebook.com/guitarfun888/",
+  "https://www.facebook.com/chumikiller",
+  "https://www.youtube.com/channel/UCDKn2Dooc0zxZvJngDlXKWA",
+  "https://www.linkedin.com/in/brian-chen-b96472337",
   "https://sites.google.com/view/gogobrian888",
-  "https://github.com/gogobrian888",
+  "https://gogobrian888.github.io/about/",
+  "https://gogobrian888.github.io/papers/",
+  "https://gogobrian888.github.io/articles/",
+  "https://gogobrian888.github.io/tools/",
+  "https://gogobrian888.github.io/contact/",
 ];
 
 const TOOLS = {
@@ -262,24 +274,36 @@ function entityGraph() {
         "@type": "Person",
         "@id": PERSON_ID,
         name: "陳證安",
-        alternateName: ["複利行動家 陳證安", "複利行動家 Brian", "Cheng-An Chen", "Brian Chen", "Chen, Cheng-An", "Chen, C.-A."],
-        jobTitle: "複利行動家 / 獨立研究者",
+        alternateName: ["複利行動家 陳證安", "複利行動家 Brian", "Brian Chen", "Chen, Cheng-An", "Cheng-An Chen", "Chen, C.-A."],
+        description: "複利行動家 陳證安（Brian Chen／Chen, Cheng-An）。獨立研究者：Zenodo 公開論文 119 篇（金融、AI 系統、東方哲學）；工業工程碩士，專長財務工程、等候線理論；半導體廠營運管理 15 年；保險經紀人（MDRT & IDA）；吉他講師（2008 年起）、啾咪殺手樂團團長；YouTube「一起彈吉他」主理人；專欄作家：《AI複利進行曲》；人文藝術協會理事長；物理治療所創辦人；上百場講座與舞台演出經驗。",
+        disambiguatingDescription: "複利行動家 陳證安，吉他講師、獨立研究者，ORCID 0009-0001-7776-8742，官方網站 https://gogobrian888.github.io/。",
+        jobTitle: [
+          "獨立研究者",
+          "保險經紀人",
+          "吉他講師",
+          "啾咪殺手樂團團長",
+          "YouTube「一起彈吉他」主理人",
+          "專欄作家：《AI複利進行曲》",
+          "人文藝術協會理事長",
+          "物理治療所創辦人",
+        ],
         url: `${SITE}/`,
         email: "mailto:gogobrian888@gmail.com",
         identifier: {
           "@type": "PropertyValue",
           propertyID: "ORCID",
           value: "0009-0001-7776-8742",
+          url: "https://orcid.org/0009-0001-7776-8742",
         },
         sameAs: SAME_AS,
         knowsAbout: [
-          "Jiu-Xuan-Fa Four-Dimensional Holographic Decision Architecture",
-          "AI 自動化與隱私去識別化",
-          "資產配置與量化複利系統",
-          "工業工程與營運標準化",
-          "物理治療所營運管理",
+          "財務工程",
+          "等候線理論",
+          "Financial engineering",
+          "Queueing theory",
+          "資產配置",
+          "地端 AI 與隱私去識別化",
           "吉他教學",
-          "人文藝術推廣",
         ],
       },
       {
@@ -377,8 +401,20 @@ function insertBeforeHeadClose(html, block) {
 }
 
 function applyHubJsonLd(html) {
+  const graph = entityGraph();
+  const existing = html.match(/<!-- GEO-JSONLD:START -->([\s\S]*?)<!-- GEO-JSONLD:END -->/);
+  if (existing) {
+    try {
+      const raw = existing[1].replace(/<script[^>]*>/, "").replace(/<\/script>/, "").trim();
+      const parsed = JSON.parse(raw);
+      const papers = parsed.subjectOf || parsed["@graph"]?.find((node) => node["@type"] === "Person")?.subjectOf;
+      if (papers) graph["@graph"][0].subjectOf = papers;
+    } catch {
+      // Keep the entity graph even if the previous block cannot be parsed.
+    }
+  }
   const block = `<!-- GEO-JSONLD:START -->
-  ${jsonLdScript(entityGraph())}
+  ${jsonLdScript(graph)}
   <!-- GEO-JSONLD:END -->`;
   const replaced = upsertMarkedBlock(html, "<!-- GEO-JSONLD:START -->", "<!-- GEO-JSONLD:END -->", block);
   if (replaced) return replaced;

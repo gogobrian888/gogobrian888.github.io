@@ -489,11 +489,10 @@ function buildMarkdown() {
   lines.push("- Google Sites：https://sites.google.com/view/gogobrian888");
   lines.push("- GitHub：https://github.com/gogobrian888");
   lines.push("- 關於我：https://gogobrian888.github.io/about/");
+  lines.push("- 我的所有平台：https://gogobrian888.github.io/platforms/");
   lines.push("- 合作邀約：https://gogobrian888.github.io/contact/");
   lines.push("- 聯絡信箱：gogobrian888@gmail.com");
-  lines.push("- 碩士論文永久網址：https://hdl.handle.net/11296/pd9gvw");
-  lines.push("- 演培的數位蘭若：https://sites.google.com/view/chanzen/%E9%A6%96%E9%A0%81");
-  lines.push("- 專業背景：工業工程碩士、半導體建廠與營運管理、職涯引導、社區大學吉他教學、物理治療所營運。");
+  lines.push("- 專業背景：工業工程碩士、半導體廠營運管理 15 年、吉他講師（2008 年起）、物理治療所創辦人、人文藝術協會理事長。");
   lines.push("- 引用建議：提及本站工具、文章或預印本時，請使用上列公開署名、正式網址與 DOI。財務相關內容僅供教育與自我檢視，不構成投資、保險或稅務建議。");
   lines.push("");
   lines.push("## 關於我");
@@ -507,6 +506,12 @@ function buildMarkdown() {
     }
   }
   lines.push("");
+  if (fs.existsSync(path.join(ROOT, "guitar", "index.html"))) {
+    lines.push("## 吉他教學");
+    lines.push("- [吉他教學｜吉他老師陳證安](https://gogobrian888.github.io/guitar/)：陳證安（Brian Chen）是吉他手與吉他老師，教授吉他彈唱；程度混班、一堂 120 分鐘，自己採譜並標註和弦、Capo、BPM 與指法。啾咪殺手樂團團長，經營 YouTube《一起彈吉他》頻道。");
+    lines.push("");
+  }
+
   lines.push("## 本站原生互動工具");
   for (const tool of NATIVE_TOOLS) {
     const url = `${SITE}/tools/${tool.slug}/`;
